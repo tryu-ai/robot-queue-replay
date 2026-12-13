@@ -1,0 +1,29 @@
+Robot Queue Replay · 2026
+Independent open research, software and writing with AI assistance.
+The original software in this repository is offered under the Apache License, Version 2.0.
+
+Source for the adapted timing data and derived simulation outputs
+BodenAI (2026). RW-RL-HIL-Dataset: Real-World Reinforcement Learning Dataset With Human Intervention.
+https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset
+Revision 9290f5a96dc91ea58256e81d9ce2dd9621890b51
+https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset/tree/9290f5a96dc91ea58256e81d9ce2dd9621890b51
+
+Parent collection
+Boden Intelligence, Junpu Innovation Center and MINT Lab (SJTU), 2026.
+RW-RL Dataset: Real-World Reinforcement Learning Dataset.
+https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset
+https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset/blob/7fe64eb2c43346f3aea587d4e25e50fbb04ee7df/LICENSE
+
+Both datasets carry the Creative Commons Attribution 4.0 International license.
+https://creativecommons.org/licenses/by/4.0/
+The adapted timings in data/tapes.json and their copy in index.html, the derived
+results in data/primary.csv and data/results.json, and the chart based on these
+results in preview.png are provided under CC BY 4.0 with these credits.
+Changes include selecting the normalized episode metadata, converting inclusive
+ranges to start positions and counts, shortening and translating task labels,
+shuffling episodes onto simulated clocks, computing queue statistics, and plotting.
+The fictional timing example was constructed independently.
+No robot video, camera data, commands, sensor traces or model weights are included.
+
+No endorsement by the authors or their organizations. No warranty. Use the
+results as counterfactual illustrations, with independent site validation.

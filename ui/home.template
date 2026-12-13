@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Replay 6,408 recorded interventions on simulated work lanes. Compare waits, timing and extra hands in one offline page, or use two anonymous CSV columns.">
+<meta property="og:title" content="One operator, six robots?"><meta property="og:description" content="The average fits. Does the queue? Replay 6,408 intervention segments. Simulated lanes, open methods, local CSV.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://tryu-ai.github.io/robot-queue-replay/preview.png">
+<link rel="icon" href="data:,"><title>One operator, six robots? · Robot Queue Replay</title><style>__CSS__</style></head>
+<body>
+<header><div class="wrap nav"><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#153e43"/><path d="M8 11h11 M23 11h5 M8 18h5 M17 18h11 M8 25h18" fill="none" stroke="#f0f5e3" stroke-width="3.5"/><path d="M8 25h10M23 11h5" stroke="#f2a06b" stroke-width="3.5"/></svg>Robot Queue Replay</div>
+<div class="navR"><a href="#method" id="how" data-i="how"></a><a href="https://github.com/tryu-ai/robot-queue-replay" class="repo">GitHub ↗</a><button id="language"></button></div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="over" data-i="intro"></div><h1 data-i="heading"></h1><p data-i="lede"></p></div>
+<div class="finding"><span data-i="baseStudy"></span><div class="result"><b>27.3%</b><i>→</i><b>1.4%</b></div><div class="hint" data-i="band"></div></div></section>
+<div class="tabs" role="group" id="modes"><button data-mode="tape" data-i="tape"></button><button data-mode="burst" data-i="burst"></button><button data-mode="own" data-i="own"></button></div>
+<section class="layout">
+<aside class="controls">
+<div class="row"><h2 data-i="scenario"></h2><button class="quiet" id="defaults" data-i="reset"></button></div>
+<div id="mini" aria-live="polite"></div>
+<div id="tapeControls">
+<label><span data-i="task"></span><select id="task"></select></label>
+<div class="range"><label for="lanes" data-i="lanes"></label><output for="lanes" id="laneValue"></output></div><input id="lanes" type="range" min="1" max="12" value="6">
+</div>
+<div id="burstControls" hidden><p class="sm" data-i="burstNote"></p><div class="pill"><button id="compressed" data-i="compressed"></button><button id="even" data-i="even"></button></div></div>
+<div id="ownControls" hidden>
+<p class="sm" data-i="only"></p><div class="row"><button id="sample" data-i="sample"></button><button id="choose" data-i="choose"></button></div>
+<input type="file" hidden id="file" accept=".csv,text/csv">
+<label for="raw" data-i="paste"></label><textarea id="raw" rows="4" maxlength="2000000" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="arrival_s,service_s&#10;0,8.2&#10;1,4"></textarea>
+<div class="row"><button id="apply" data-i="apply"></button><button class="quiet" id="wipe" data-i="clear"></button></div><p id="validation" role="status"></p>
+</div>
+<div class="duo">
+<label><span data-i="poolA"></span><select id="poolA"></select></label>
+<label><span data-i="poolB"></span><select id="poolB"></select></label>
+</div>
+<div class="duo"><label><span data-i="cut"></span><select id="limit"></select></label>
+<label><span data-i="setup"></span><select id="pad"></select></label></div>
+<div id="tapeTail" class="duo"><label><span data-i="gap"></span><select id="gap"></select></label>
+<label><span data-i="shuffle"></span><select id="seed"></select></label></div>
+<div class="tips" id="tips"></div>
+<p class="sm" data-i="privacy"></p></aside>
+<article class="panel" id="outputs" aria-live="polite">
+<div id="empty" hidden><div class="over" data-i="held"></div><h2 data-i="empty"></h2><p data-i="example"></p><button id="loadsample" data-i="loadsample"></button><p class="sm" data-i="scopeOwn"></p></div>
+<div id="full">
+<div class="row"><div id="context"></div><button id="csv" class="quiet" data-i="export"></button></div>
+<h2 id="outTitle"></h2>
+<div class="twostats" id="stats"></div>
+<div id="scope"></div>
+<div class="timeBox"><div class="row"><h3 data-i="peek"></h3><div id="legend"><span data-i="waiting"></span><span data-i="busy"></span></div></div>
+<div id="trace"></div><p id="traceNote"></p></div>
+<details id="more"><summary data-i="compare"></summary><div class="overflow"><table id="table"></table></div><p class="sm" data-i="seconds"></p></details>
+<details id="price"><summary data-i="money"></summary>
+<div class="moneyGrid"><label><span data-i="budget"></span><input id="cost" type="number" min="0" max="100000000" step="any" placeholder="0"></label>
+<div><output id="value"></output><p data-i="calc" class="sm"></p></div></div>
+</details></div></article></section>
+<section class="lower" id="method"><div><div class="over" data-i="one"></div><h2 data-i="why"></h2><p data-i="whyText"></p><p data-i="whyText2"></p></div>
+<div><div class="over" data-i="two"></div><h2 data-i="scopeTitle"></h2><p data-i="caution"></p><p data-i="scopeOwn"></p></div>
+<div><div class="over" data-i="three"></div><h2 data-i="source"></h2><p data-i="credit"></p><div class="footlinks"><a href="https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset/tree/9290f5a96dc91ea58256e81d9ce2dd9621890b51">BodenAI ↗</a><a href="https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset">RW-RL ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><a href="https://github.com/tryu-ai/robot-queue-replay/blob/main/STUDY.md" data-i="report"></a></div></div></section>
+<footer><span>Robot Queue Replay · 1.0</span><span data-i="footer"></span></footer></main>
+<script>
+const DATA=__TAPES__;
+__ENGINE__
+__APP__
+</script></body></html>

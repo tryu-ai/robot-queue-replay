@@ -1,0 +1,20 @@
+{
+  "clean_stains_off_tabletop/meta/info.json": "ad12495a26dc27ca8e48250ae66176591fc5746a11032436fec3ccb5ea313b00",
+  "clean_stains_off_tabletop/meta/episodes.jsonl": "780a1712f20666d629a291d36c3d5d3d393ed5fdbe109b03dce763a910e20c8a",
+  "fold_and_stack_scattered_clothes_neatly/meta/info.json": "2fe1cb9c134988e099929b60c98d82293d18c4f051d7dda5789d2f9204b15ce5",
+  "fold_and_stack_scattered_clothes_neatly/meta/episodes.jsonl": "7399be86da4a97ca11153f9bbacc956e0c65f5c6aa91ceffa5e52f6902cc9cc9",
+  "hang_clothes_on_drying_rack/meta/info.json": "8abd660c46da0802ed996fd25c856bb92a44c2ab8c74215ea0e311df15c7e1a1",
+  "hang_clothes_on_drying_rack/meta/episodes.jsonl": "a5802acd9bb2acc3584f751e52b0964df78533d8b27f25fd1ef10b0babf6cddb",
+  "install_spray_nozzle_onto_bottle/meta/info.json": "8ee9f6daecfc5987d76a0d3f9fb84bc85553f552d04f9da068763242dfa2a1ef",
+  "install_spray_nozzle_onto_bottle/meta/episodes.jsonl": "42a5ef2e39332b7260eae029fb26c20f19c8c34ba643434f0a412290e0051d3c",
+  "line_trash_can_with_trash_bag/meta/info.json": "55232ec1982bc00db4dd62008358d3c15cbac89ce385f2cbb038601ad8fd7118",
+  "line_trash_can_with_trash_bag/meta/episodes.jsonl": "56549ec4da1bf7d68d49bad80f1e993451b22a60e0e026105e95a2ab8e71c7f9",
+  "plug_charger_into_power_strip/meta/info.json": "cc9b0c6b460cd27ad8f0b2e2c500010097b0d7db2117e854a307a6d558a60506",
+  "plug_charger_into_power_strip/meta/episodes.jsonl": "d40449e98c6ba7bda0f6e616355d06cf4d114db68316ad369d1445491ea7a6a7",
+  "pour_water_from_kettle_to_make_tea/meta/info.json": "1469eab11d201b11250d8a3cc82c2f25731f143079b8e9b66fbf107a6e49dc04",
+  "pour_water_from_kettle_to_make_tea/meta/episodes.jsonl": "0f4a0b1f6a1f23c6371d1cedee5c386d12aab7976a7c73413c2003f48c49a39a",
+  "replace_tissue_box_and_pull_out_first_tissue/meta/info.json": "7757a2da0409a83022ecf23fe7866e80bb32475cd4c1d9fffd69d791cbe3c603",
+  "replace_tissue_box_and_pull_out_first_tissue/meta/episodes.jsonl": "471db6a3024fbfef0809196ce94745a2a6db68d98f212cea213ce33cb1d59be0",
+  "scoop_cat_litter_into_trash_can/meta/info.json": "92662c40493c0f9011437ccb55e5112771222fa86475c53ec399d296ecd0a60a",
+  "scoop_cat_litter_into_trash_can/meta/episodes.jsonl": "819de925dac59b9a88c5284c9fc687f8cd220e550a6f015ff48053a0aaa229ea"
+}

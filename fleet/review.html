@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none';object-src 'none';img-src data:;connect-src 'none'">
+<link rel="icon" href="data:,"><title>车队方案复测单 · Fleet review</title><style>*{box-sizing:border-box}body{--ink:#142d39;--green:#006c5c;--pale:#edf4ef;--light:#586c76;--line:#d2dedb;--alert:#a63725;color:var(--ink);font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif;font-size:14px;line-height:1.48;background:#eaf0ed;margin:0;font-variant-numeric:tabular-nums}
+h1,p{margin:0}header,header div,.bar,.bar div,.row,.fields,.metrics,footer{display:flex;align-items:center;justify-content:space-between}
+.bar,main{width:min(100%,794px);margin:auto}.bar{padding:18px 0;font-size:14px;gap:10px;flex-wrap:wrap}.bar div{gap:8px}
+button,input{color:inherit;font:inherit;background:#fff;border:1px solid #becdca;border-radius:6px;cursor:pointer;padding:7px 14px}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #4285b1;outline-offset:1px}button#print{background:var(--green);color:#fff;border-color:var(--green)}button:disabled{opacity:.4}
+main{background:#fff;padding:38px 44px 25px;margin-bottom:36px;box-shadow:0 7px 30px #2542351b}
+header{border-bottom:2px solid var(--ink);padding-bottom:13px;font-size:13px;letter-spacing:.8px;font-weight:700}header div{gap:12px}header svg{width:31px;flex-shrink:0}output{color:var(--green);letter-spacing:0}
+h1{font-size:39px;line-height:1.15;letter-spacing:-1.1px;margin:24px 0 10px}
+.sub,#read,small,li,footer{color:var(--light)}.sub{font-size:14.2px;margin-bottom:20px}
+.metrics{display:grid;grid-template-columns:1.2fr .92fr 1fr;background:var(--ink);color:white;border-radius:12px;padding:17px 14px;gap:0}
+section{padding:0 14px;min-width:0}section+section{border-left:1px solid #486069}
+section span{display:block;font-weight:550;font-size:14px;color:#d0e0e5}strong{display:block;line-height:1.25;letter-spacing:-.75px;font-size:27px;margin:7px 0 6px;overflow-wrap:anywhere}section:nth-child(3) strong{color:#cbf29c}
+section small{color:#d1e1e6;display:block;font-size:12px}.row{margin:23px 0 10px;font-size:18px}.row span{color:var(--alert);font-size:13px}
+.fields{justify-content:flex-start;flex-wrap:wrap;gap:6px 23px;font-size:13.5px;margin-bottom:10px}
+input{width:60px;text-align:center;margin:0 3px;font-weight:600;border-color:#cbdcd5;padding:4px 0;cursor:text;font-variant-numeric:tabular-nums;color:var(--green)}input:focus,input:hover{background:#eaffef}
+input+span{display:none}.costs input{margin-left:9px;width:88px}
+table{border-collapse:collapse;text-align:center;width:100%;white-space:nowrap;min-width:625px;font-size:14px}
+th{background:var(--pale);font-weight:620;font-size:13px;padding:5px 6px}td,th{border-bottom:1px solid var(--line)}
+td{padding:4px 0}td input{width:60px;font-size:14px;border:1px solid transparent;font-weight:510;margin:0;background:#f8faf9}
+td:nth-child(even):not(:last-child){border-right:1px solid var(--line)}
+td.fail,td.fail input,td.fail .copy{background:#fff0eb;color:var(--alert);font-weight:700}
+td.ok{font-weight:620;color:var(--green)}td:first-child{color:var(--light);font-size:13px}td:last-child,td:nth-last-child(2){width:56px}
+.overflow{overflow:auto}
+#read{font-size:14px;margin-top:10px}.money{border-left:4px solid #19987b;background:#f1f7f4;padding:11px 16px}
+.money b{display:block;color:var(--green);font-size:19px;letter-spacing:.15px}.money p{font-size:14px;margin-top:3px}
+ul{padding-left:18px;font-size:14px;margin:7px 0 20px}li{margin-bottom:5px}
+footer{gap:12px;border-top:1px solid #809591;padding:13px 0 5px;font-size:12px}
+footer small{display:block;font-size:12px;margin-top:3px}a{color:var(--green);font-weight:650;white-space:nowrap;text-decoration:none}
+#error{background:#fff0eb;color:var(--alert);padding:12px 17px;font-size:15px;margin:12px 0}
+@media screen and (max-width:805px){
+main{padding:25px}.bar{padding:15px 20px}section{padding:0 10px}strong{font-size:24px}
+}
+@media screen and (max-width:620px){
+main{padding:24px 17px}h1{font-size:31px}header{font-size:11px;gap:12px}header div{gap:6px;letter-spacing:0}
+.bar{padding:12px 17px;font-size:12px}button{padding:8px 11px}.row{font-size:16px}.row span{font-size:11px}
+.metrics{grid-template-columns:1fr 1fr;padding:12px 3px;gap:8px 0;align-items:flex-start}
+strong{font-size:21px}section span{font-size:12px}section small{font-size:11px}section:nth-child(3){grid-column:1/3;border:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+footer{align-items:flex-start;flex-direction:column}
+.fields{gap:8px 12px}input{width:54px}.costs input{width:85px}.money b{font-size:17px}.sub{font-size:14px}
+}
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body,main{background:white;margin:0;box-shadow:none}.bar,input{display:none!important}
+main{width:210mm;padding:12mm 12mm 8mm}
+input+span{display:inline;font-weight:650;padding:1px 5px;color:var(--green)}
+td input+span{display:block;padding:2px 0}.overflow{overflow:visible}
+header{font-size:13px}section{padding:0 10px}.row{margin-top:25px}td{padding:5px 0}
+}
+
+.move{display:none}
+@media screen and (max-width:688px){
+.move{display:block;color:var(--light);font-size:12px;margin-bottom:7px;font-weight:520}
+thead tr:first-child th:first-child,tbody td:first-child{position:sticky;left:0;background:var(--pale);box-shadow:1px 0 var(--line)}
+}
+@media print{
+section:first-child strong{white-space:nowrap}
+body.zoomout section strong{font-size:22px}
+body.zoomout .money b{font-size:16px}
+body.zoomout td input+span{font-size:12px}
+body.zoomout .row{margin-top:19px}
+body.zoomout ul{font-size:13px;margin-bottom:12px}
+body.zoomout .money p{font-size:13px}
+body.zoomout .sub{font-size:13px}
+}</style>
+<body><div class="bar"><span data-zh="点数字可改 · 仅在本机计算" data-en="Edit the numbers · Local only"></span><div><button id="switch"></button><button id="example" data-zh="重置示例" data-en="Reset"></button><button id="print" data-zh="打印或存为 PDF" data-en="Print or save PDF"></button></div></div>
+<main>
+<header><div><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#122d39"/><path d="M8 9h19 M8 17h9 M8 25h15" stroke-width="3" stroke-linecap="round" stroke="#c4f382"/><path d="M22 13l7 4-7 4z" fill="#69dcf4"/></svg><b>ROBOT QUEUE REPLAY</b></div><output id="origin"></output></header>
+<h1 data-zh="车队方案复测单" data-en="Fleet proposal review"></h1>
+<p class="sub" data-zh="四批订单，A 和 B 各跑一次。每批用同一份任务，约定相同的起始状态、时限和完成标准。" data-en="Each proposal gets the same four batches. Agree on starting state, cutoff and what counts as done."></p>
+<div id="error" role="alert" hidden></div>
+<div class="metrics">
+<section><span data-zh="A / B 完成率" data-en="A / B complete"></span><strong id="pct"></strong><small id="counts"></small></section>
+<section><span data-zh="A / B 三项都过" data-en="A / B meeting all limits"></span><strong id="full"></strong><small data-zh="各 4 批，逐批判断" data-en="Out of four batches each"></small></section>
+<section><span data-zh="B 每批假设净差额" data-en="Net per batch · B − A"></span><strong id="net"></strong><small data-zh="同一币种，未计其他成本" data-en="One currency, other costs excluded"></small></section>
+</div>
+<div class="row"><b data-zh="01　逐批核对" data-en="01　Check each batch"></b><span data-zh="红色表示该项未达到" data-en="Red marks missed limits"></span></div>
+<div class="fields">
+<label><span data-zh="完单率 ≥" data-en="Done ≥"></span> <input id="floor" value="95">%</label>
+<label><span data-zh="利用率 <" data-en="Utilization <"></span> <input id="busy" value="85">%</label>
+<label><span data-zh="待接峰值 ≤" data-en="Peak waiting ≤"></span> <input id="limit" value="5"></label>
+</div>
+<p class="move" data-zh="左右滑动，查看各批次全部结果 ↔" data-en="Swipe to see all columns ↔"></p><div class="overflow"><table>
+<thead><tr><th rowspan="2" data-zh="批次" data-en="Run"></th><th rowspan="2" data-zh="到单" data-en="Jobs"></th><th colspan="2" data-zh="完成单数" data-en="Done"></th><th colspan="2" data-zh="利用率 %" data-en="Utilization %"></th><th colspan="2" data-zh="待接峰值" data-en="Peak waiting"></th><th colspan="2" data-zh="结论" data-en="Result"></th></tr>
+<tr><th>A</th><th>B</th><th>A</th><th>B</th><th>A</th><th>B</th><th>A</th><th>B</th></tr></thead>
+<tbody id="body"></tbody></table></div>
+<p id="read"></p>
+<div class="row"><b data-zh="02　哪些额外完单真的值钱？" data-en="02　How many extra completions count?"></b></div>
+<div class="fields costs">
+<label><span data-zh="每单新增净贡献" data-en="New value per job"></span><input id="unit" value="10"></label>
+<label><span data-zh="B 每批额外成本" data-en="Extra cost per batch for B"></span><input id="cost" value="15"></label></div>
+<div class="money"><b id="formula"></b><p id="explain"></p></div>
+<div class="row"><b data-zh="03　确认下次复测条件" data-en="03　Agree on the next test"></b></div>
+<ul>
+<li data-zh="对齐计数。约定取消、返工、跨班尾单和人工补单如何处理，核对利用率分母和排队采样间隔。" data-en="Align counts. Include rules for cancellations, rework, carryover and manual help. Check utilization and queue sampling."></li>
+<li data-zh="换一批高峰订单再跑。记录等候、充电和起点，分别列出两边未通过的条件及原因。" data-en="Repeat at a new peak. Record idle rules, charging and start positions. List failed conditions and reasons."></li>
+</ul>
+<footer><div><b data-zh="独立复测示例　/　未核验原始订单　/　不作验收签发" data-en="Independent illustration　/　Unverified inputs　/　No sign-off"></b><small data-zh="只用获准的匿名数字。分享前检查数据与打印页眉。AI 辅助制作。" data-en="Authorized anonymous counts only. Check print headers and values. AI-assisted."></small></div><a href="https://tryu-ai.github.io/robot-queue-replay/fleet/#zh" id="site">tryu-ai / fleet ↗</a></footer>
+</main><script>// A matched round uses two completed counts for one offered workload.
+const judge = (() => {
+  function compare(rows){
+    if (!rows.length || rows.length>10000) throw Error('count')
+    let offered=0,left=0,right=0,more=0,less=0,aFull=0,bFull=0
+    const ds=[]
+    for(const row of rows){
+      if(!Array.isArray(row)||row.length!==3||!row.every(x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000))throw Error('numbers')
+      const [n,a,b]=row
+      if(!n||a>n||b>n)throw Error('limit')
+      offered+=n;left+=a;right+=b;aFull+=a===n;bFull+=b===n;more+=b>a;less+=b<a
+      ds.push(b-a)
+    }
+    const n=ds.length,order=ds.slice().sort((a,b)=>a-b)
+    return {n,offered,left,right,aFull,bFull,more,less,same:n-more-less,ds,
+       mean:(right-left)/n,median:(order[(n-1)>>1]+order[n>>1])/2,min:order[0],max:order[n-1]}
+  }
+  const basic='offered,reference,alternative',full=basic+',a_use_pct,b_use_pct,a_peak,b_peak'
+  function bp(s){
+    if(typeof s!=='string'||!/^\d{1,3}(?:\.\d{1,2})?$/.test(s))throw Error('percentage')
+    const [a,b='']=s.split('.'), v=Number(a)*100+Number(b.padEnd(2,'0'))
+    if(v>10000)throw Error('percentage')
+    return v
+  }
+  function parse(s){
+    if(typeof s!=='string'||s.length>600000)throw Error('length')
+    const lines=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').trim().split('\n')
+    const head=lines.shift(), has=head===full
+    if(!has&&head!==basic)throw Error('header')
+    if(lines.length<1||lines.length>10000)throw Error('count')
+    let evidence=has?[]:null
+    const rows=lines.map((line,j)=>{
+      const cols=line.split(',')
+      if(cols.length!==(has?7:3)||!cols.slice(0,3).every(v=>/^\d{1,7}$/.test(v)))throw Error('row '+(j+2))
+      const [n,a,b]=cols.slice(0,3).map(Number)
+      if(n>1000000||n===0||a>n||b>n)throw Error('limit '+(j+2))
+      if(has){
+        let u,v
+        try{u=bp(cols[3]);v=bp(cols[4])}catch{throw Error('row '+(j+2))}
+        if(!cols.slice(5).every(q=>/^\d{1,7}$/.test(q)&&Number(q)<=n))throw Error('limit '+(j+2))
+        evidence.push([u,v,Number(cols[5]),Number(cols[6])])
+      }
+      return [n,a,b]
+    })
+    return {rows,evidence,report:compare(rows)}
+  }
+  function checks(batch,q,u,k) {
+    const floor=bp(q), ceiling=bp(u)
+    if(typeof k!=='string'||!/^\d{1,7}$/.test(k)||Number(k)>1000000||ceiling===0)throw Error('cutoff')
+    return [0,1].map(side=>{
+       let passed=0,badCount=0,badUse=0,badPeak=0,open=0
+       batch.rows.forEach((r,j)=>{
+         const fail=r[side+1]*10000<floor*r[0]
+         badCount+=fail
+         if(!batch.evidence){open+=!fail;return}
+         const e=batch.evidence[j],busy=e[side]>=ceiling,queue=e[side+2]>Number(k)
+         badUse+=busy;badPeak+=queue
+         if(!fail&&!busy&&!queue)passed++
+       })
+       return {passed,badCount,badUse:batch.evidence?badUse:null,badPeak:batch.evidence?badPeak:null,open,failed:batch.rows.length-passed-open}
+    })
+  }
+  function cents(s){
+    if(typeof s!=='string'||!/^\d{1,8}(?:\.\d{1,2})?$/.test(s))throw Error('price')
+    const parts=s.split('.')
+    return BigInt(parts[0])*100n+BigInt((parts[1]||'').padEnd(2,'0'))
+  }
+  function average(x,n){
+    const neg=x<0n
+    const r=((neg?-x:x)*2n+BigInt(n))/(2n*BigInt(n))
+    return (neg&&r!==0n?'−':'')+(r/100n).toString()+'.'+String(r%100n).padStart(2,'0')
+  }
+  function cost(report,unit,perRound){
+    const cm=cents(unit),overhead=cents(perRound)
+    const sum=BigInt(report.right-report.left)*cm-BigInt(report.n)*overhead
+    return {avg:average(sum,report.n),total:average(sum,1),greater:sum>0n?1:sum<0n?-1:0}
+  }
+  function select(book,group,rate,policy){
+    const filtered=book[rate+'-'+policy].filter(r=>group==='both'||Math.floor(r[0]/100)===group)
+    if(!filtered.length)throw Error('empty group')
+    return filtered
+  }
+  // seed, cumulative offers, then one array for each variant with 3 flags and 30 cumulative counts.
+  function side(rows,index,minute){
+    if(!Number.isInteger(minute)||minute<1||minute>30)throw Error('clock')
+    let jobs=0,full=0,cycles=0,stuck=0,overlaps=0,offered=0
+    const backlog=Array(31).fill(0)
+    for(const r of rows){
+      const a=r[1],v=r[index+2],b=v[2+minute]
+      for(let m=1;m<=30;m++){backlog[m]+=a[Math.min(m,15)-1]-v[m+2]}
+      offered+=a[Math.min(minute,15)-1];jobs+=b;full+=b===a[Math.min(minute,15)-1]
+      cycles+=v[0]>0;stuck+=v[1]>0;overlaps+=v[2]>0
+    }
+    return {jobs,offered,full,cycles,stuck,overlaps,backlog:backlog.map(x=>x/rows.length)}
+  }
+  function sample(rows,x,y,m){
+    if(m<15||m>30||!Number.isInteger(m))throw Error('window')
+    return rows.map(r=>[r[1][14],r[x+2][m+2],r[y+2][m+2]])
+  }
+  function text(rows){
+    return ['offered,reference,alternative',...rows.map(r=>r.join(','))].join('\n')+'\n'
+  }
+  return {parse,compare,cost,select,side,sample,text,checks,basic,full}
+})()
+if(typeof module!=='undefined')module.exports=judge
+</script><script>"use strict"
+let en=location.hash==='#en',example=true
+const el=k=>document.getElementById(k), get=k=>el(k).value, put=(k,s)=>{el(k).textContent=s}, t=(a,b)=>en?b:a
+const rows=[["100", "95", "98", "81", "82", "6", "3"], ["100", "97", "99", "83", "85", "4", "4"], ["100", "92", "98", "82", "83", "3", "4"], ["100", "98", "98", "83", "82", "5", "5"]],cells=[],names=['到单','A 完单','B 完单','A 利用率','B 利用率','A 峰值','B 峰值'],keys=judge.full.split(',')
+function add(k,value){
+ const e=document.createElement('input')
+ e.defaultValue=String(value)
+ e.id=k
+ return e
+}
+for(const [i,row] of rows.entries()){
+ const tr=el('body').insertRow()
+ tr.insertCell().textContent='0'+(i+1)
+ const fields=[]
+ for(const [j,value] of row.entries()){
+  const f=add('v'+i+'_'+j,value)
+  tr.insertCell().append(f);fields.push(f)
+ }
+ for(const j of [0,1])tr.insertCell().id='flag'+i+'_'+j
+ cells.push(fields)
+}
+const all=Array.from(document.querySelectorAll('input'))
+for(const e of all){
+ const copy=document.createElement('span');copy.className='copy'
+ e.after(copy);e.autocomplete='off';e.inputMode='decimal';e.maxLength=6
+ e.addEventListener('input',()=>{example=false;render()})
+}
+const cents=s=>BigInt(s.split('.')[0])*100n+BigInt((s.split('.')[1]||'').padEnd(2,'0'))
+const percentage=(d,a)=>(d*100/a).toFixed(2).replace(/\.?0+$/,'')+'%'
+function render(){
+ document.body.classList.toggle('zoomout',!example)
+ put('origin',example?t('虚构示例','FICTIONAL EXAMPLE'):t('本地输入 · 未核实','LOCAL · UNVERIFIED'))
+ for(const e of all){e.nextElementSibling.textContent='';e.parentElement.classList.remove('fail')}
+ for(const e of document.querySelectorAll('td[id]')){e.textContent='—';e.className=''}
+ for(const k of ['pct','counts','net','full','formula','explain','read'])put(k,'—')
+ el('print').disabled=true;el('error').hidden=true
+ try{
+  const source=judge.full+'\n'+cells.map(row=>row.map(f=>f.value).join(',')).join('\n')
+  const d=judge.parse(source), f=get('floor'),u=get('busy'),h=get('limit')
+  const unit=get('unit'),overhead=get('cost')
+  if(all.some(x=>x.value.length>6||!/^[0-9]+(?:\.[0-9]{1,2})?$/.test(x.value)))throw Error('input')
+  if(d.rows.some(r=>r[0]>99999)||Number(h)>99999||[unit,overhead].some(k=>Number(k)>9999))throw Error('limit')
+  const amounts=judge.cost(d.report,unit,overhead), outcome=judge.checks(d,f,u,h)
+  for(const e of all)e.nextElementSibling.textContent=e.value
+  for(const [i,row] of cells.entries()){
+   const pass=judge.checks(judge.parse(judge.full+'\n'+row.map(e=>e.value).join(',')),f,u,h)
+   for(const [j,v] of pass.entries()){
+    const mark=el('flag'+i+'_'+j)
+    mark.textContent=v.passed?t('过','Pass'):t('未过','Miss')
+    mark.className=v.passed?'ok':'fail'
+    for(const [col,miss] of [[1+j,v.badCount],[3+j,v.badUse],[5+j,v.badPeak]])if(miss)row[col].parentElement.classList.add('fail')
+   }
+  }
+  const {left,right,offered}=d.report,p=outcome[0].passed,q=outcome[1].passed
+  const delta=right-left
+  put('pct',percentage(left,offered)+' / '+percentage(right,offered))
+  put('counts',t('各 '+offered+' 单，完成 '+left+' / '+right,left+' / '+right+' of '+offered+' each'))
+  put('full',p+' / '+q)
+  put('net',(amounts.greater>0?'+':'')+amounts.avg)
+  const lost=(j)=>cells.map((r,i)=>el('flag'+i+'_'+j).className==='fail'?String(i+1):'').filter(Boolean)
+  const ids=(j)=>lost(j).join(t('、',', '))||t('无','none')
+  const both=left*10000>=offered*Number(cents(f))&&right*10000>=offered*Number(cents(f))
+  const intro=both&&p+q<8?t('两边总完成率都过线，逐批复核仍有未过。','Both totals meet the completion target. Some batches still miss limits. '):''
+  put('read',intro+t((p===4?'A 全过':'A 第 '+ids(0)+' 批未过')+'，'+(q===4?'B 全过':'B 第 '+ids(1)+' 批未过')+'。','Missed by A — '+ids(0)+'. Missed by B — '+ids(1)+'.'))
+  put('formula','('+delta+' × '+unit+' − 4 × '+overhead+') ÷ 4 = '+amounts.avg)
+  const cost=cents(overhead)*4n,price=cents(unit),need=price>0?cost/price+1n:0n
+  const qualify=delta<0?t('B 完成更少，少做的单可能只是推迟。核对实际损失后再比较。','B finished fewer. Check whether delays actually cost the full contribution shown.'):!price||need>delta?
+   t('即使差出来的单全部有价值，这组假设也没有正差额。','Even if every additional job counts, these assumptions yield no positive difference.'):
+   t('假设没有新的丢单，'+delta+' 单净增中至少要有 '+need+' 单带来新增价值才有正收益。','Assuming no new losses, at least '+need+' of '+delta+' extra jobs must create new value for a positive difference.')
+  put('explain',qualify+t(' 延后也能结算的单不应按整单挽回计价。',' Later payment may retain the same value.'))
+  el('print').disabled=false
+ }catch(e){
+  el('error').hidden=false
+  put('error',t('请核对数字。每批到单 1 至 99,999，完成和峰值不超过到单数。百分数 0 至 100，利用率上限须大于 0。金额 0 至 9,999，最多两位小数，总长不超过 6 字符。','Check entries. Jobs 1–99,999. Done and peak cannot exceed jobs. Percentages 0–100, utilization ceiling above zero. Amounts 0–9,999. Up to two decimals and six characters.'))
+ }
+}
+function language(){
+ const k=en?'en':'zh'
+ document.documentElement.lang=en?'en':'zh-CN'
+ put('switch',t('English','中文'))
+ el('site').href='https://tryu-ai.github.io/robot-queue-replay/fleet/#'+k
+ for(const e of document.querySelectorAll('[data-zh]'))e.textContent=e.dataset[k]
+ cells.forEach((row,i)=>row.forEach((v,j)=>v.setAttribute('aria-label',t('第 '+(i+1)+' 批 '+names[j],'Batch '+(i+1)+' '+keys[j]))))
+ document.title=t('车队方案复测单','Fleet proposal review')+' · tryu-ai'
+ render()
+}
+el('switch').onclick=()=>{en=!en;language()}
+el('example').onclick=()=>{for(const e of all)e.value=e.defaultValue;example=true;render()}
+el('print').onclick=()=>{if(!el('print').disabled)window.print()}
+language()
+</script>
+</body></html>

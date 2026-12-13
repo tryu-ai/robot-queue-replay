@@ -43,6 +43,8 @@ Under this rule, assigning the spurs reduced the gap between 12 and 16 at 30 min
 
 ## Compare two anonymized proposals
 
+For an editable **one-page** comparison, use the [four-batch review](https://tryu-ai.github.io/robot-queue-replay/fleet/review.html#en) or save [review.html](review.html). It opens with the invented data below. It does not read entries from the replay. Change the counts and assumptions, check what fails, then print. This standalone source file includes a copy of [stats.js](stats.js).
+
 Each UTF-8 row represents one matched batch with a common starting state, task list and cutoff. No starting backlog. Use integer counts. Up to 10,000 rows and 600,000 bytes per file. No IDs, timestamps or individual costs. Use only counts you have permission to process.
 
 ```csv

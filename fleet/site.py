@@ -62,6 +62,7 @@ def check(browser, url, w, lang):
     assert show("#lift") == "−3.63" and "61" in show("#wins")
     assert show("#wValue") == "0 → 19"
     assert show("#cash strong") == "12.50"
+    assert p.locator("#sheet").get_attribute("href") == "review.html#" + lang
     assert p.locator("#home").get_attribute("href") == "../index.html#" + lang
     assert (
         p.locator("#sequence").get_attribute("href")

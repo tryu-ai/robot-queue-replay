@@ -42,6 +42,8 @@
 
 ## 如何试自己的数据
 
+如果要一页纸比较两家方案，打开[四批复测单](https://tryu-ai.github.io/robot-queue-replay/fleet/review.html#zh)，或下载 [review.html](review.html)。数字可改，汇总和逐项结果自动更新，可打印。这个独立页面内含 [stats.js](stats.js) 源码，每次从虚构示例开始，不读取回放页中填过的数字。
+
 每一行对应相同订单、相同截止时间、无期初积压的一次配对。只用有权处理的匿名数字。示例虚构。
 
 ```csv

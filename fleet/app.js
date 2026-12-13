@@ -241,6 +241,7 @@ function language(){
  document.title=T('加四台车，多做几单？','Four more robots. More jobs?')+' · Robot Queue Replay'
  $('lang-en').setAttribute('aria-pressed',String(!zh));$('lang-zh').setAttribute('aria-pressed',String(zh))
  $('home').href='../index.html#'+(zh?'zh':'en')
+ $('sheet').href='review.html#'+(zh?'zh':'en')
  $('sequence').href='../deadline/sequence/index.html#'+(zh?'zh':'en')
  all('[data-zh]').forEach(n=>n.textContent=zh?n.dataset.zh:n.dataset.en)
  all('a:not([href^="#"])').forEach(a=>a.rel='noreferrer noopener')

@@ -67,3 +67,5 @@ textarea{width:100%;resize:vertical;padding:8px 11px;margin:5px 0;font:14px/1.4 
 #mini{display:none}
 @media(max-width:790px){#mini{display:block;grid-column:1/-1;position:sticky;top:6px;z-index:2;color:#e7fff2;background:var(--dark);padding:8px 13px;font-size:14px;font-weight:650;text-align:center;border-radius:8px}}
 @media(max-width:370px){#mini{font-size:12px}}
+
+.nextStudy{display:inline-block;font-size:14px;font-weight:630;margin-top:11px;color:#166151;line-height:1.55}

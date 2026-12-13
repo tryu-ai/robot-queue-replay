@@ -1,0 +1,29 @@
+Robot Queue Replay · Deadline check
+Original code and writing, 2026, created with AI assistance.
+The software is licensed under Apache 2.0. See LICENSE at repository root.
+
+Original data attribution
+Klein, Jan-Felix (2026). MoRoOp: A Dataset of Autonomous Mobile Robot Operations
+in Production Logistics (version 1.0.1). KTH Data Repository.
+https://doi.org/10.71775/kth.vx0cq-w7h93
+https://datarepository.kth.se/records/vx0cq-w7h93
+Original license and license for the adapted observations, aggregates and charts
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Changes
+Joined the job, operation and dispatch records, selected kit supply requests,
+replaced source identifiers with within-shift ordinals, converted timestamps to
+durations from release, reduced outcomes to step and success flags, recounted
+deadline and start states, and produced new charts and scenarios. CC BY 4.0
+applies to data/kits.csv, data/summary.json, data/timing.json, preview.png,
+the embedded example and graphics derived from those observations in index.html.
+The small downloadable example CSV is synthetic and unrelated to MoRoOp.
+
+Background
+Klein, J.-F., and Jeong, Y. (2026). Autonomous mobile robot operations
+logistics: a dataset of jobs, dispatch events and robot states.
+https://arxiv.org/abs/2610.02428
+
+No affiliation with, sponsorship by or endorsement from the data authors
+or the repository is claimed. No hardware control or safety decisions.

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A robot finished 99.2% of kit requests successfully. Only 80.9% finished by the deadline. Explore nine published lab shifts, then test your own anonymous times offline.">
+<meta property="og:title" content="Late before the first move?"><meta property="og:description" content="144 of 190 late successes had already missed the deadline at job start. Investigate 1,038 kit requests on one lab AMR."><meta property="og:type" content="website"><meta property="og:image" content="https://tryu-ai.github.io/robot-queue-replay/deadline/preview.png">
+<link rel="icon" href="data:,"><title>Late before the first move? · Robot Queue Replay</title><style>__CSS__</style></head>
+<body>
+<header><div class="wrap nav"><a class="brand" id="home" href="../index.html#en"><svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#143f41"/><path d="M8 26H31M8 15H14M20 15H31" fill="none" stroke="#ecf3df" stroke-width="4" stroke-linecap="round"/><path d="M17 8V32" stroke="#f6a36a" stroke-width="3"/></svg><span>Robot Queue Replay</span></a>
+<nav><a href="#notes" data-t="method"></a><a href="https://github.com/tryu-ai/robot-queue-replay/tree/main/deadline">GitHub ↗</a><button id="lang"></button></nav></div></header>
+<main class="wrap">
+<div class="heading"><div><div class="label" data-t="label"></div><h1 data-t="question"></h1><p id="lead"></p></div>
+<div class="buttons" id="source"><button id="lab" data-t="published"></button><button id="file" data-t="private"></button></div></div>
+<section id="local" hidden>
+<div><h2 data-t="localTitle"></h2><p data-t="localCopy"></p>
+<div class="row"><button id="load" data-t="load"></button><input id="csv" type="file" accept=".csv,text/csv" hidden><button id="sample" data-t="sample"></button><button id="forget" data-t="forget"></button></div></div>
+<div><code>group,budget_s,start_s,end_s,success</code><p data-t="format"></p>
+<details><summary data-t="details"></summary><p data-t="more"></p><code>…,handoff_s,handoff_success</code><p data-t="more2"></p></details></div>
+<div role="status" id="status"></div></section>
+<div id="results">
+<section class="bar">
+<label><span data-t="shift"></span><select id="shift"></select></label>
+<label><span data-t="end"></span><select id="end"><option value="end" data-t="end1"></option><option value="handoff" data-t="end2"></option></select></label>
+<label><span data-t="extra"></span><select id="grace"></select></label>
+<label><span data-t="target"></span><select id="target"></select></label>
+<button id="reset" data-t="reset"></button>
+</section>
+<section class="hero">
+<div><div class="tag" id="scenario"></div><div class="big" id="pair"></div><h2 id="mainPoint"></h2><p id="explain"></p></div>
+<div class="typology"><div id="distribution" aria-hidden="true"></div><div id="legend"></div><div id="total"></div></div>
+</section>
+<section class="grid">
+<article><div class="label" data-t="whatif"></div><h2 data-t="faster"></h2>
+<div class="space"><label for="cut" data-t="reduce"></label><output id="pct" for="cut"></output></div>
+<input id="cut" type="range" min="0" max="100" step="1" value="50"><div class="space quiet"><span>0%</span><span>100%</span></div>
+<div id="doesIt" aria-live="polite"></div><div class="track"><div id="base"></div><div id="added"></div><span id="mark"></span></div><div class="space quiet"><span id="current"></span><span id="limit"></span></div>
+<div class="tip" id="decision"></div><p class="small" data-t="model"></p></article>
+<article class="clock"><div class="label" data-t="oneOrder"></div><h2 id="oneTitle"></h2>
+<div class="space actions"><button id="example"></button><button id="next" data-t="next"></button></div>
+<div id="track"></div><div id="caseFacts"></div>
+<p id="verdict" class="small"></p><p class="quiet" data-t="timeline"></p>
+</article></section>
+<section id="byShift" class="panel"><div class="space"><h2 data-t="table"></h2><span class="quiet" id="endNote"></span></div>
+<p class="small" id="compare"></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Shift results"><table>
+<thead><tr><th data-t="group"></th><th data-t="jobs"></th><th data-t="success"></th><th data-t="on"></th><th data-t="before"></th><th data-t="during"></th><th data-t="fail"></th><th data-t="what"></th></tr></thead>
+<tbody id="tbody"></tbody></table></div>
+<div class="space foot"><small data-t="exportNote"></small><div class="row"><button id="export" data-t="save"></button><button id="print" data-t="print"></button></div></div>
+</section>
+</div>
+<section class="notes" id="notes">
+<div><h3 data-t="read"></h3><p data-t="read1"></p><p data-t="read2"></p></div>
+<div><h3 data-t="limits"></h3><p data-t="limits1"></p><p data-t="limits2"></p></div>
+<div><h3 data-t="source"></h3><p data-t="credit"></p><p class="refs"><a href="https://doi.org/10.71775/kth.vx0cq-w7h93">KTH ↗</a>
+<a href="https://arxiv.org/abs/2610.02428" data-t="paper"></a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>
+<a href="https://github.com/tryu-ai/robot-queue-replay/blob/main/deadline/STUDY.md" data-t="study"></a></p></div>
+</section>
+<footer><a id="back" href="../index.html#en" data-t="back"></a><span data-t="footer"></span></footer>
+</main>
+<script>const FIXTURE=__DATA__;
+__METRICS__
+__APP__
+</script></body></html>

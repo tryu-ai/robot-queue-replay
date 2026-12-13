@@ -27,3 +27,9 @@ No robot video, camera data, commands, sensor traces or model weights are includ
 
 No endorsement by the authors or their organizations. No warranty. Use the
 results as counterfactual illustrations, with independent site validation.
+
+The separate deadline study uses a different public dataset.
+Jan-Felix Klein, MoRoOp 1.0.1 (2026), KTH Data Repository.
+https://doi.org/10.71775/kth.vx0cq-w7h93
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+See deadline/NOTICE for attribution, derivatives and modifications.

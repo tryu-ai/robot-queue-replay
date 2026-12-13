@@ -6,6 +6,8 @@ Average demand fits on paper. What happens when six lanes need help at the same 
 
 [![One versus two helpers across six simulated work lanes. Recorded interventions, hypothetical timing.](preview.png)](https://tryu-ai.github.io/robot-queue-replay/#en)
 
+**[Did the job miss its deadline before it started? →](https://tryu-ai.github.io/robot-queue-replay/deadline/#en)** In a separate lab study, one AMR finished 99.2% of 1,038 kit requests successfully, yet only 80.9% were on time. Try shorter runs at fixed starts or switch the finish line. [Data, caveats and offline CSV tool](deadline/README.md).
+
 ## Try it in a minute
 
 1. Keep the 6 simulated lanes. In the first shuffle, 1,772 of 6,408 requests wait more than 5 seconds with one helper. With two helpers, 95 do. Compare mean demand with actual waiting.

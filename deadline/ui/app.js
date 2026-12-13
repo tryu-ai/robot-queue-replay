@@ -24,7 +24,7 @@ function localize(){
  document.documentElement.lang=zh?'zh-Hans':'en';
  document.title=t('question')+' · Robot Queue Replay';
  for(const n of document.querySelectorAll('[data-t]'))n.textContent=t(n.dataset.t);
- for(const n of document.links)if(n.protocol==='https:'){n.target='_blank';n.rel='noopener noreferrer'}
+ for(const n of document.links)if(n.protocol==='https:'&&n.origin!==location.origin){n.target='_blank';n.rel='noopener noreferrer'}
  $('back').href=$('home').href='../index.html'+(zh?'#zh':'#en');
  put('lang',say('中文','English'));
  $('lab').setAttribute('aria-pressed',String(!privateMode));$('file').setAttribute('aria-pressed',String(privateMode));
@@ -141,6 +141,7 @@ function mode(v){
  for(const id of ['base','added','mark'])$(id).removeAttribute('style');
  put('example','');setDefaults();localize()
 }
+document.querySelector('a[href="#notes"]').onclick=e=>{e.preventDefault();$('notes').scrollIntoView()};
 $('lang').onclick=()=>{zh=!zh;try{history.replaceState(null,'',zh?'#zh':'#en')}catch{}localize()};
 $('lab').onclick=()=>{if(privateMode)mode(false)};
 $('file').onclick=()=>{if(!privateMode)mode(true)};

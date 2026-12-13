@@ -77,6 +77,19 @@ def run(url, channel, office):
                 assert "82.95%" in text("doesIt")
                 assert tab.locator("html").get_attribute("lang").startswith(lang)
                 assert len(tab.locator("#tbody tr").all()) == 10
+                for link in ["#home", "#back", 'a[href="#notes"]']:
+                    assert tab.locator(link).get_attribute("target") is None
+                assert (
+                    tab.locator('nav a[href^="https://github.com/"]').get_attribute(
+                        "target"
+                    )
+                    == "_blank"
+                )
+                if w >= 780:
+                    tab.locator('a[href="#notes"]').click()
+                    assert tab.url.endswith("#" + lang)
+                    assert tab.evaluate("window.scrollY>0")
+                tab.evaluate("window.scrollTo(0,0)")
                 fit()
                 shot("lab")
                 value("shift", 8)

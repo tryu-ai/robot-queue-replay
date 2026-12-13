@@ -1,0 +1,18 @@
+Robot Queue Replay — Fleet experiment
+Original analysis, software, graphics and writing made with AI assistance, 2026.
+Apache License 2.0 applies to the new software. See the repository LICENSE.
+
+Based on botsim by radevgit, MIT, copyright (c) 2026 radevgit
+https://github.com/radevgit/botsim/tree/5aabf8c7f05988377ea63d570b4e17370995e6c7
+MIT terms included in LICENSE-botsim and in the portable page.
+
+We used the botsim simulator and a modified copy of its warehouse rush
+scenario outside this folder. We changed the demand pattern, initial robots,
+traffic policy, random seeds and, for some comparisons, disturbances. In the follow-up
+we also added spurs and varied assignment of idle waiting places. The
+arrival reference in run.py implements the published job generator for this
+specific scenario. We computed new aggregate tables and simplified the
+layout and twelve simulated position streams into a time-indexed replay.
+The 12/16 comparisons in this project are our own. No employee, customer
+data, real site data or live robot controls. No endorsement by any project,
+institution, standard-setting body or tool provider. No certification.

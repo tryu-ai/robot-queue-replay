@@ -10,6 +10,8 @@ Average demand fits on paper. What happens when six lanes need help at the same 
 
 **[What if the next job can start earlier too?](https://tryu-ai.github.io/robot-queue-replay/deadline/sequence/#en)** Keep all 4,815 operations in order. With 20% shorter steps in successful kit jobs, fixing starts recovers 12 deadlines. Letting later kit jobs move recovers 24. Both figures depend on the assumptions of this lab replay.
 
+**[Four more robots. More jobs?](https://tryu-ai.github.io/robot-queue-replay/fleet/#en)** Replay the same rush with 12 and 16 vehicles. A single example favors 16 under the first-come rule. The larger fleet finishes behind in 46 of 64 matched simulations. Change the rule, the clock or where idle vehicles wait. [4,608 simulations and a local proposal comparison](fleet/README.md).
+
 ## Try it in a minute
 
 1. Keep the 6 simulated lanes. In the first shuffle, 1,772 of 6,408 requests wait more than 5 seconds with one helper. With two helpers, 95 do. Compare mean demand with actual waiting.

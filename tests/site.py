@@ -48,6 +48,8 @@ def check(browser, url, lang, w, screens):
 
     fit()
     assert p.locator("html").get_attribute("lang").startswith(lang)
+    assert p.locator("#fleet").get_attribute("href") == "fleet/index.html#" + lang
+    assert p.locator("#deadline").get_attribute("href") == "deadline/index.html#" + lang
     assert len(p.locator("select#seed option").all()) == 100
     assert (
         "27.7%" in body("#stats")

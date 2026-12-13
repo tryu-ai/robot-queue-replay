@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="description" content="More robots, more jobs? Race two simulated fleets through the same 15-minute surge. Replay waiting, compare 4,608 runs and try your own paired counts, offline. 中英文">
+<meta property="og:title" content="12 vs 16 · Would four more robots finish more work?">
+<meta property="og:description" content="Same orders. Same clock. Two fleets. Explore 4,608 warehouse simulations with and without assigned waiting places.">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-queue-replay/fleet/preview.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,"><title>12 vs 16 · Robot Queue Replay</title><style>__CSS__</style></head>
+<body><a class="skip" href="#sim" data-en="Skip to comparison" data-zh="直接比较"></a>
+<header><div class="wrap bar">
+<a href="../index.html#en" class="brand" id="home">
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#162939"/><g stroke="#b5ed77" stroke-width="3" fill="none" stroke-linecap="round"><path d="M8 9h18M8 17h9M8 25h14"/></g><path d="m22 13 6 4-6 4z" fill="#6edaf3"/></svg>Queue Replay<span>/ 04</span></a>
+<nav><a href="#compare" data-en="Compare" data-zh="逐批对比"></a><a href="#local" data-en="Local CSV" data-zh="本地复测"></a><a href="#limits" data-en="Method" data-zh="方法"></a></nav>
+<div class="choice lang"><button id="lang-zh" lang="zh">中文</button><button id="lang-en" lang="en">EN</button></div>
+</div></header>
+<main class="wrap">
+<section class="intro"><div><div class="kicker" data-en="ONE SIMULATED WAREHOUSE   /   4,608 RUNS" data-zh="同一座模拟仓库　 /　 4,608 次运行"></div>
+<h1 id="headline"></h1>
+<p id="explain"></p></div>
+<a class="action" href="#compare" data-en="See paired tests ↓" data-zh="直接看多轮结果 ↓"></a></section>
+<section class="theater" id="sim">
+<div class="modebar"><div class="choice shots"><button data-scene="size" data-zh="多加四台" data-en="Fleet size"></button><button data-scene="rule" data-zh="换通行规则" data-en="Traffic rule"></button><button data-scene="park" data-zh="空车去哪儿" data-en="Idle robots"></button></div>
+<label class="line"><span id="vary"></span><select id="variant"></select></label></div>
+<div id="sceneCaption"></div>
+<div class="split" id="theaters">__CARDS__</div>
+<div class="playback">
+<div class="legends"><span class="move" data-zh="移动或转向" data-en="In motion"></span><span class="work" data-zh="作业" data-en="Handling"></span><span class="hold" data-zh="等待或暂停" data-en="Waiting or held"></span><span class="cycle" data-zh="循环等待" data-en="Cycle"></span><span class="idle" data-zh="空闲" data-en="Idle"></span></div>
+<div class="transport"><button id="play" class="lime"></button><output id="clock"></output><input id="at" type="range" step="0.25" min="0" max="1800" value="0" aria-label="Simulation time">
+<select id="speed" aria-label="Playback speed"><option>1×</option><option>4×</option><option selected>16×</option><option>40×</option><option>100×</option></select></div>
+<div class="timeline"><button data-t="0" data-en="Start" data-zh="发车"></button><button data-t="900" data-en="15 min · Orders stop" data-zh="15 分钟 · 停止接单"></button><button data-t="1800" data-en="30 min · End" data-zh="30 分钟 · 结束"></button></div>
+<p class="soft" id="sceneHint"></p><p role="status" id="unsupported" hidden></p>
+</div></section>
+<section id="compare" class="chapter">
+<div class="kicker" data-zh="01　 /　 先排除单场运气" data-en="01   /   LOOK PAST ONE EXAMPLE"></div>
+<h2 data-zh="同一批订单，逐轮配对" data-en="Compare the same work, round by round"></h2>
+<p class="lead" id="studyIntro"></p><p class="caption" id="singleRun"></p>
+<div class="tabletop">
+<div class="filters">
+<label><span data-en="Arrival rate · jobs/h" data-zh="平均到单 / 小时"></span><select id="rate"><option>100</option><option>200</option><option selected>300</option><option>400</option></select></label>
+<label><span data-en="Traffic rule" data-zh="通行规则"></span><select id="policy"></select></label>
+<label><span data-en="Seed block" data-zh="订单批次"></span><select id="group"></select></label>
+<label><span data-en="Stop counting" data-zh="统计截止"></span><select id="minute"></select></label>
+<label><span data-en="Reference · A" data-zh="基准 A"></span><select id="base"></select></label>
+<label><span data-en="Alternative · B" data-zh="方案 B"></span><select id="choice"></select></label>
+</div>
+<div class="readout"><div><strong id="lift"></strong><span data-en="jobs per round · B − A" data-zh="平均每批多做的单数 · B − A"></span></div><div><b id="wins"></b><p id="spread"></p><div id="stripe"></div></div></div>
+<div class="meterhead"><h3 data-zh="还有多少单没做完？" data-en="How many jobs are unfinished?"></h3><span id="countTitle"></span></div>
+<svg id="backlog" viewBox="0 0 740 248" role="img" aria-label="Mean unfinished jobs across 30 minutes"></svg>
+<div id="bLegend"></div>
+<div class="scroll"><table id="results"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p class="caption" id="resultNote"></p>
+<div class="buttons"><button class="dark" id="take" data-en="Use this pair below ↓" data-zh="用当前配对试算 ↓"></button><button id="sample" data-en="Download paired counts" data-zh="下载当前配对"></button></div>
+</div></section>
+<section class="chapter" id="waiting"><div class="kicker" data-zh="02　 /　 追加实验 · 另换一批订单" data-en="02   /   FOLLOW-UP WITH NEW ORDERS"></div>
+<h2 data-zh="给空车留位置，会改变结果吗？" data-en="What if idle robots had a place to wait?"></h2>
+<p class="lead" id="waitIntro"></p>
+<div class="tabletop"><div class="filters alt"><label><span data-zh="平均到单 / 小时" data-en="Arrival rate · jobs/h"></span><select id="wRate"><option>100</option><option>200</option><option selected>300</option><option>400</option></select></label>
+<label><span data-en="Traffic rule" data-zh="通行规则"></span><select id="wRule"></select></label>
+<label><span data-en="Seed block" data-zh="订单批次"></span><select id="wGroup"></select></label>
+<label><span data-en="Robots" data-zh="台数"></span><select id="wCount"><option>12</option><option>16</option></select></label></div>
+<div class="counter"><div id="wStatement"></div><div><b id="wValue"></b><small id="wUnit"></small></div></div>
+<div class="scroll"><table id="controls"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p class="caption" id="controlsNote"></p><p class="caption" id="parkingMethod"></p>
+<div class="buttons"><button id="take2" class="dark" data-zh="试算指定等候位的差别 ↓" data-en="Use the waiting pair below ↓"></button><button id="sample2" data-en="Download paired counts" data-zh="下载当前配对"></button></div>
+</div></section>
+<section class="chapter" id="local"><div class="kicker" data-zh="03　 /　 本地复测" data-en="03   /   YOUR OWN PAIRS"></div>
+<h2 data-zh="两套方案，值得复测哪一套？" data-en="Which proposal deserves a second test?"></h2>
+<p class="lead" id="localIntro"></p>
+<div class="tabletop"><div class="two">
+<div><h3 data-zh="每行一批，订单完全相同" data-en="One matched batch per row"></h3>
+<p class="caption" id="pairsNote"></p>
+<label for="input" id="inputLabel"></label><textarea id="input" spellcheck="false" autocomplete="off" maxlength="600000"></textarea>
+<div class="buttons"><label class="pick" for="file" data-en="Open CSV" data-zh="读取 CSV"></label><input type="file" id="file" accept=".csv,text/csv" class="visually"><button id="fiction" data-zh="虚构例子" data-en="Example"></button><button id="clear" data-en="Clear" data-zh="清空"></button></div>
+<p id="bad" role="alert" hidden></p></div>
+<div><h3 data-zh="同一币种，每批金额" data-en="Per batch, one currency"></h3>
+<div class="money"><label><span id="unitLabel"></span><input type="text" id="unit" inputmode="decimal" value="10" maxlength="11" autocomplete="off"></label>
+<label><span id="costLabel"></span><input type="text" id="cost" inputmode="decimal" value="15" maxlength="11" autocomplete="off"></label></div>
+<p id="inputMode" class="caption"></p>
+<div id="cash" aria-live="polite"></div>
+<p class="caption" id="equation"></p>
+<div class="buttons"><button id="note" class="dark" data-zh="保存对比记录" data-en="Save comparison"></button><button id="print" data-en="Print" data-zh="打印"></button></div></div></div>
+<div class="gates"><h3 data-zh="写下约定的三道门槛" data-en="Specify the three conditions first"></h3>
+<p class="caption" id="gIntro"></p>
+<div class="three"><label><span data-zh="完单占比 ≥　%" data-en="Completion ≥ %"></span><input id="floor" value="95" inputmode="decimal" maxlength="6" autocomplete="off"></label><label><span data-zh="利用率 ＜　%" data-en="Utilization &lt; %"></span><input id="busy" value="85" inputmode="decimal" maxlength="6" autocomplete="off"></label><label><span data-zh="待接峰值 ≤　单" data-en="Peak waiting ≤ jobs"></span><input id="peak" value="5" inputmode="numeric" maxlength="7" autocomplete="off"></label></div>
+<div class="scroll"><table id="requirements"><thead><tr></tr></thead><tbody></tbody></table></div>
+<p id="gRead" class="caption"></p><div class="buttons"><button id="downloadExample" data-en="Get the 7-column example" data-zh="下载七列示例"></button></div></div>
+<details><summary data-en="What to request from both teams" data-zh="请两方提前确认什么"></summary><p id="handoff"></p></details>
+</div></section>
+<section id="limits" class="chapter">
+<div class="kicker" data-zh="04　 /　 证据边界" data-en="04   /   WHAT IS MISSING"></div>
+<h2 data-zh="这里没有真实仓库" data-en="One virtual layout, no field data"></h2>
+<div class="footcopy" id="caveats"></div>
+<div class="buttons"><a class="action" href="https://github.com/tryu-ai/robot-queue-replay/tree/main/fleet" data-en="Code, measurements & checks ↗" data-zh="源码、数据与复验 ↗"></a><a href="https://github.com/radevgit/botsim/tree/5aabf8c7f05988377ea63d570b4e17370995e6c7" data-en="Simulator · botsim ↗" data-zh="模拟器 · botsim ↗"></a><a href="../deadline/sequence/index.html#en" id="sequence" data-zh="单机时间重放 ↗" data-en="Single robot timing ↗"></a></div>
+<details><summary>botsim · MIT</summary><pre>__MIT__</pre></details>
+</section>
+</main><footer><div class="wrap">tryu-ai　 /　 Robot Queue Replay　 /　 <span data-zh="AI 辅助开发　·　只分享公开或虚构例子" data-en="AI-assisted · Share public or invented examples only"></span></div></footer>
+<script>const study=__DATA__;</script>
+<script>__ENGINE__</script><script>__SIM__</script><script>__APP__</script>
+</body></html>

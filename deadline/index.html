@@ -94,7 +94,8 @@ footer{padding:22px 0;border-top:1px solid #c5d4ce;font-size:14px;color:var(--gr
 <div class="space"><label for="cut" data-t="reduce"></label><output id="pct" for="cut"></output></div>
 <input id="cut" type="range" min="0" max="100" step="1" value="50"><div class="space quiet"><span>0%</span><span>100%</span></div>
 <div id="doesIt" aria-live="polite"></div><div class="track"><div id="base"></div><div id="added"></div><span id="mark"></span></div><div class="space quiet"><span id="current"></span><span id="limit"></span></div>
-<div class="tip" id="decision"></div><p class="small" data-t="model"></p></article>
+<div class="tip" id="decision"></div><p class="small" data-t="model"></p>
+<p class="small"><a id="sequence" href="sequence/index.html#en"></a></p></article>
 <article class="clock"><div class="label" data-t="oneOrder"></div><h2 id="oneTitle"></h2>
 <div class="space actions"><button id="example"></button><button id="next" data-t="next"></button></div>
 <div id="track"></div><div id="caseFacts"></div>
@@ -254,6 +255,9 @@ function localize(){
  for(const n of document.querySelectorAll('[data-t]'))n.textContent=t(n.dataset.t);
  for(const n of document.links)if(n.protocol==='https:'&&n.origin!==location.origin){n.target='_blank';n.rel='noopener noreferrer'}
  $('back').href=$('home').href='../index.html'+(zh?'#zh':'#en');
+ $('sequence').href='sequence/index.html'+(zh?'#zh':'#en');
+ put('sequence',say('What if later jobs could start earlier too? Try a separate queue replay →','如果后一单也能提前开工？单独重放整条队列 →'));
+ $('sequence').hidden=privateMode;
  put('lang',say('中文','English'));
  $('lab').setAttribute('aria-pressed',String(!privateMode));$('file').setAttribute('aria-pressed',String(privateMode));
  $('local').hidden=!privateMode;

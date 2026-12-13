@@ -26,6 +26,9 @@ function localize(){
  for(const n of document.querySelectorAll('[data-t]'))n.textContent=t(n.dataset.t);
  for(const n of document.links)if(n.protocol==='https:'&&n.origin!==location.origin){n.target='_blank';n.rel='noopener noreferrer'}
  $('back').href=$('home').href='../index.html'+(zh?'#zh':'#en');
+ $('sequence').href='sequence/index.html'+(zh?'#zh':'#en');
+ put('sequence',say('What if later jobs could start earlier too? Try a separate queue replay →','如果后一单也能提前开工？单独重放整条队列 →'));
+ $('sequence').hidden=privateMode;
  put('lang',say('中文','English'));
  $('lab').setAttribute('aria-pressed',String(!privateMode));$('file').setAttribute('aria-pressed',String(privateMode));
  $('local').hidden=!privateMode;

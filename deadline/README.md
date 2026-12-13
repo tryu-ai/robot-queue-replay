@@ -12,6 +12,12 @@ One robot succeeded on 1,030 of 1,038 kit requests. Only 840 were on time. How m
 
 For the public example the deadlines, arrivals and station processing delays were generated in software. Navigation was performed by one real AMR in a lab. Finishing at the third station is a hypothetical service milestone. The data does not show physical receipt, production rates or a commercial contract. See [credits and license](NOTICE).
 
+## What if a faster job frees the next one?
+
+[Replay all operations in sequence](https://tryu-ai.github.io/robot-queue-replay/deadline/sequence/#en) · [中文](https://tryu-ai.github.io/robot-queue-replay/deadline/sequence/#zh) · [Assumptions, method and sources](sequence/README.md)
+
+This additional analysis keeps the original order and varies which starts can move. The two tools require different CSVs. This page uses each request's own zero. The sequence view needs one common zero per group, the support work and a single resource without overlap. No file passes between the two.
+
 ## Bring a closed batch
 
 Use authorized, anonymous durations. No customer names, operator IDs, coordinates, wall-clock dates, robot IDs or business records are needed. Each row is one request. Zero is the moment that request was released. The columns are numeric. The full five-field example is valid on its own.

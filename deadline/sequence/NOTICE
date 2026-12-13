@@ -1,0 +1,23 @@
+Sequence replay in Robot Queue Replay
+New software and writing created with AI assistance, 2026.
+See the repository LICENSE for Apache 2.0 software terms.
+
+Source of all laboratory observations
+Jan-Felix Klein (2026), MoRoOp: A Dataset of Autonomous Mobile Robot Operations
+in Production Logistics, v1.0.1, KTH Data Repository.
+https://doi.org/10.71775/kth.vx0cq-w7h93
+https://datarepository.kth.se/records/vx0cq-w7h93
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptations and attribution
+We joined job and operation tables, removed identifiers and wall-clock times,
+used within-shift offsets and ordinal labels, preserved observed order,
+computed readiness constraints, simulated shorter durations and produced new
+counts and timelines. CC BY 4.0 applies to operations.csv, cuts.csv, shifts.csv,
+the embedded lab data and resulting charts in index.html, and the counts and
+timings derived from this source in the accompanying text.
+The seven-row example is invented and contains no source records.
+
+The dataset authors and repository do not endorse this tool. The simulated
+clock changes are our assumptions. No control or safety decisions.

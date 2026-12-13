@@ -8,6 +8,8 @@ Average demand fits on paper. What happens when six lanes need help at the same 
 
 **[Did the job miss its deadline before it started? →](https://tryu-ai.github.io/robot-queue-replay/deadline/#en)** In a separate lab study, one AMR finished 99.2% of 1,038 kit requests successfully, yet only 80.9% were on time. Try shorter runs at fixed starts or switch the finish line. [Data, caveats and offline CSV tool](deadline/README.md).
 
+**[What if the next job can start earlier too?](https://tryu-ai.github.io/robot-queue-replay/deadline/sequence/#en)** Keep all 4,815 operations in order. With 20% shorter steps in successful kit jobs, fixing starts recovers 12 deadlines. Letting later kit jobs move recovers 24. Both figures depend on the assumptions of this lab replay.
+
 ## Try it in a minute
 
 1. Keep the 6 simulated lanes. In the first shuffle, 1,772 of 6,408 requests wait more than 5 seconds with one helper. With two helpers, 95 do. Compare mean demand with actual waiting.

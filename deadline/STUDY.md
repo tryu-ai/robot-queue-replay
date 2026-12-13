@@ -62,3 +62,7 @@ start + (end − start) × (1 − cut / 100) ≤ deadline + grace
 At 50%, 21 more jobs would fit. Holding each start and outcome fixed, even a 100% cut recovers at most 46, lifting the share from 840/1,038 to 886/1,038 (85.36%). This is a bound on this fixed-start calculation only. A real change to one job could change subsequent start times, errors, charging or workload. None of these are estimated. A late start cannot assign responsibility.
 
 [Recount with Python](src/build.py), [independent SQL reconstruction](tests/audit.py) and [interactive calculation checks](tests/check.cjs) are included. The saved data are observational and clustered, with no estimate of generalization. Using the same definitions on a different completed batch would be more informative than adjusting a threshold to these nine shifts.
+
+## Follow-up using the full timeline
+
+[See the order-preserving replay](sequence/README.md). It includes every refill and charge. It lets later jobs consume a previous job's time savings only when their start constraints allow it. The first comparison at 20% did not meet the criterion for leading with that story, so the fixed-start page remains the main example.

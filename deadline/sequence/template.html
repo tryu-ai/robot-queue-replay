@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta name="description" content="If jobs take 20% less time, how many deadlines move into reach? Replay a real laboratory trace or try a private single-server CSV.">
+<meta property="og:title" content="Who gets the time you save?">
+<meta property="og:description" content="One robot. Three possible schedules. 12, 24 or 51 more on-time jobs. Try the sequence yourself.">
+<link rel="icon" href="data:,">
+<title>Who gets the time you save? · Robot Queue Replay</title>
+<style>__CSS__</style></head>
+<body>
+<header><div class="wrap wide">
+<a id="back" href="../index.html#en" class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#123c40"/><path d="M7 9H16M13 16H24M7 23H20" stroke="#99ebca" stroke-width="3" stroke-linecap="round"/></svg><span data-en="Deadline check" data-zh="期限复核"></span></a>
+<nav><a href="https://github.com/tryu-ai/robot-queue-replay/tree/main/deadline/sequence" data-en="Method ↗" data-zh="方法 ↗"></a><button id="lang"></button></nav>
+</div></header>
+<main class="wrap">
+<div class="headline wide"><div><div class="eyebrow" data-en="One queue　 /　 Three assumptions" data-zh="同一条队列　/　三种假设"></div>
+<h1 data-en="Who gets the time you save?" data-zh="省下的时间，下一单用得上吗？"></h1>
+<p id="lead"></p></div>
+<div class="switch"><button id="lab" data-en="Lab trace" data-zh="实验数据"></button><button id="file" data-en="Local CSV" data-zh="本地 CSV"></button></div></div>
+<section id="local" class="paper" hidden><h2 data-en="Replay a finished batch on one resource" data-zh="用一批已结束的单资源作业复算"></h2>
+<p data-en="One row per activity. Use anonymous relative seconds from the same zero within each group. Keep support work and failed jobs in order. Real names and dates are unnecessary. Files stay in this tab." data-zh="每行一项活动。组内共用计时原点，按先后保留辅助活动和失败任务。只用有权使用的匿名秒数，不需要姓名、编号或日期。文件只在本页内存中处理。"></p>
+<div class="tools"><button id="pick" data-en="Choose file" data-zh="选择文件"></button><input type="file" id="upload" hidden accept=".csv,text/csv"><button id="demo" data-en="Try 7 rows" data-zh="试用 7 行样例"></button><button id="example" data-en="Download example" data-zh="下载样例"></button><button id="clear" data-en="Clear" data-zh="清除"></button></div>
+<details><summary data-en="Format and assumptions" data-zh="格式与限制"></summary>
+<code>group,kind,ready_s,start_s,end_s,due_s,success</code>
+<p data-en="Group 1–99 is one separate timeline. T is a target. X marks support work and requires the last two cells blank. Times run from 0 to 604800 seconds with up to 3 decimal places. Ready is the earliest possible start. Start may equal ready, end must be later. No overlap within a group. The deadline can precede readiness. Only a T requires a deadline and outcome 1 (success) or 0 (failure)." data-zh="每组单独重放，组号 1 至 99。T 是目标任务，X 是辅助工作且末两列必须留空。时间范围 0 至 604800 秒，最多三位小数。就绪是最早可开始时刻。开始不早于就绪，结束须晚于开始。组内同一资源不能重叠。截止时间可以早于就绪。T 需要截止时间及结果，1 成功，0 失败。"></p>
+<p data-en="Single lane per group. Every row covers the full activity. The cut applies to the entire T interval only for successes. All gaps are preserved or extended. No unfinished or missing outcomes. UTF-8, comma-separated, up to 3 MB and 30,000 rows. No quotes or extra fields." data-zh="组内始终只有一个资源，每行覆盖一项完整活动。仅对成功的 T 统一缩短整段时间。所有原有间隔保持或延长。不能缺失结果或混入进行中的任务。UTF-8、英文逗号，无引号或额外列，最多 3 MB、30,000 行。"></p>
+</details><p role="status" id="status"></p></section>
+<div id="results">
+<section class="hero">
+<div class="control"><div class="eyebrow" id="subject"></div>
+<div class="wide"><label for="cut" data-en="Shorter by" data-zh="时长缩短"></label><output id="pct" for="cut"></output></div>
+<input id="cut" type="range" min="0" max="50" value="20" step="1">
+<div class="wide quiet"><span>0%</span><button id="reset" data-en="Reset 20%" data-zh="还原 20%"></button><span>50%</span></div>
+<p id="baseline"></p><span id="selection"></span>
+<div id="only"><label for="part" data-en="Where time is saved" data-zh="在哪一步省时"></label><select id="part">
+<option value="0" data-en="All four operations" data-zh="全程四步"></option>
+<option value="1" data-en="1 · Warehouse" data-zh="第 1 步 · 库房"></option>
+<option value="2" data-en="2 · Kitting" data-zh="第 2 步 · 配套"></option>
+<option value="3" data-en="3 · Assembly" data-zh="第 3 步 · 装配"></option>
+<option value="4" data-en="4 · Return" data-zh="第 4 步 · 返回"></option>
+</select></div></div>
+<div class="compare">
+<div class="eyebrow" id="denom"></div><div id="columns" aria-live="polite"></div>
+<div id="message"></div></div>
+</section>
+<section class="paper timeline">
+<div class="wide"><h2 data-en="Follow one job" data-zh="跟着一单看"></h2>
+<div class="tools"><button id="startHere" data-en="Example" data-zh="看示例"></button><button id="next" data-en="Next late job →" data-zh="下一笔超期 →"></button></div></div>
+<p id="which"></p>
+<div class="key"><span class="wait" data-en="Before start" data-zh="开工前"></span><span class="during" data-en="In progress" data-zh="执行中"></span><span class="due" data-en="Deadline" data-zh="截止"></span></div>
+<div id="timeline"></div>
+<p class="hint" id="case"></p>
+<div class="tools"><button id="save" data-en="Save counts" data-zh="保存计数"></button><button id="print" data-en="Print" data-zh="打印"></button></div>
+</section>
+</div>
+<section class="guide">
+<div><div class="eyebrow" data-en="What changes" data-zh="哪些时刻能动"></div><p data-en="A fixes the first step of each job. B allows target jobs to start earlier, while support starts stay fixed. C also lets support work move. In every case, original order, outcomes and support durations stay fixed. A job may never start before it is ready." data-zh="A 固定每项工作的第一步。B 允许目标任务提前开始，固定辅助工作的起点。C 也允许辅助工作提前。三种情景都保留顺序、结果、辅助时长和原有间隔下限。未就绪的工作不能开始。"></p></div>
+<div><div class="eyebrow" data-en="What is unknown" data-zh="不能由此推出什么"></div><p data-en="This arithmetic cannot tell us which starts could actually change. Deadlines are inclusive. Charging, staffing, failure rates, arrivals and later work could respond in other ways. Check those constraints before drawing a conclusion." data-zh="算术重放不能证明哪些起点真的能变动。等于截止算准时。充电、人手、失败率、到达和后续工作可能随之改变。先核对这些约束，再判断哪种情景有意义。"></p></div>
+</section>
+<section id="source" class="source"><h2 data-en="About the lab trace" data-zh="实验数据从哪里来"></h2>
+<p data-en="One real mobile robot in a lab. Requests, deadlines and station delays were generated. Whole job completion includes the return and logging delay. This separate sensitivity check shortens operation intervals inside successful kit jobs. Station time inside them is treated as reducible. Creation and release times limit how far work can move." data-zh="一台实验室移动机器人。请求、期限和站点处理延迟由程序生成。整单结束包括返回与记录延迟。这次单独检验缩短的是成功配送各步骤的区间，假设其中的站点时间也能缩短。每一步都受任务创建、步骤创建和请求释放时间限制。"></p>
+<p data-en="The planned comparison at 20% was A against B. It produced 12 more on-time jobs, below the 19-job display threshold. C is a sensitivity case. This page does not predict real performance." data-zh="事先选定的主比较是缩短 20% 时的 A 和 B。差 12 单，低于预设的 19 单展示门槛。C 是用来检查结论对假设有多敏感的另一种情景。页面不能预测实际作业表现。"></p>
+<p>Jan-Felix Klein · <a href="https://doi.org/10.71775/kth.vx0cq-w7h93">MoRoOp 1.0.1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/tryu-ai/robot-queue-replay/blob/main/deadline/sequence/NOTICE" data-en="Credits and adaptations" data-zh="署名和改动"></a></p></section>
+</main><footer><div class="wrap wide"><a id="parent" href="../index.html#en" data-en="← Check fixed starts" data-zh="← 回到固定开工的复核"></a><span data-en="Offline replay · AI-assisted" data-zh="离线重放 · AI 辅助制作"></span></div></footer>
+<script>const TRACE=__ROWS__;
+__COMPUTE__
+__APP__</script></body></html>

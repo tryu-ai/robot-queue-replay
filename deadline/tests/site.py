@@ -73,6 +73,10 @@ def run(url, channel, office):
                         )
 
                 assert "144" in text("pair") and "190" in text("pair")
+                assert (
+                    tab.locator("#sequence").get_attribute("href")
+                    == "sequence/index.html#" + lang
+                )
                 assert "99.2%" in text("total") and "80.9%" in text("total")
                 assert "82.95%" in text("doesIt")
                 assert tab.locator("html").get_attribute("lang").startswith(lang)
@@ -121,6 +125,7 @@ def run(url, channel, office):
                 )
                 assert len(result) == 10
                 click("file")
+                assert tab.locator("#sequence").is_hidden()
                 expect(tab.locator("#results")).to_be_hidden()
                 fit()
                 raw = download("sample")
@@ -166,6 +171,10 @@ def run(url, channel, office):
                 )
                 click("lab")
                 assert "144" in text("pair") and "190" in text("pair")
+                assert (
+                    tab.locator("#sequence").get_attribute("href")
+                    == "sequence/index.html#" + lang
+                )
                 tab.emulate_media(media="print")
                 assert not tab.locator(".clock").is_visible()
                 tab.emulate_media(media="screen")

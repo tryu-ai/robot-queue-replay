@@ -39,3 +39,6 @@ deadline/sequence/NOTICE. Those lab data and adaptations use CC BY 4.0.
 
 The independent fleet comparison uses simulations with botsim by radevgit.
 See fleet/NOTICE and fleet/LICENSE-botsim for the source and MIT terms.
+
+The separate hour-by-hour study uses MoRoOp 1.0.1 again. The new relative
+timings, counts and graphics use CC BY 4.0. See hour/NOTICE for changes.

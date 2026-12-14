@@ -1,0 +1,32 @@
+Robot Queue Replay · The Missing Hour
+
+Software in this directory is distributed under the Apache License 2.0
+at the repository root.
+
+Data and adaptations
+Klein, Jan-Felix (2026). MoRoOp: A Dataset of Autonomous Mobile Robot
+Operations in Production Logistics, version 1.0.1. KTH Data Repository.
+https://doi.org/10.71775/kth.vx0cq-w7h93
+https://datarepository.kth.se/records/vx0cq-w7h93
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+We selected kit supply requests, replaced job identifiers with shift-local
+ordinals and converted times to milliseconds from an analysis origin. We
+joined jobs to their final operations, compared outcomes against dispatch
+events, counted state observations and tabulated output in fixed and rolling
+windows. Additional changes include aggregated sensitivity tests, translated
+labels and new illustrations.
+
+CC BY 4.0 with this attribution applies to data/, the public lab records
+embedded in both HTML pages, their derived figures, cover.png, cover-zh.png,
+the downloadable lab CSVs and the illustrated case image. The small two-hour
+template was invented independently. No rights are claimed in user inputs.
+
+Related publication
+Klein, J.-F. and Jeong, Y. (2026). Autonomous mobile robot operations
+logistics: a dataset of jobs, dispatch events and robot states.
+https://arxiv.org/abs/2610.02428
+
+An independent analysis. No sponsorship, endorsement or certification by
+the authors or their organizations is claimed.

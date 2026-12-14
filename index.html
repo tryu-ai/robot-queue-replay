@@ -82,7 +82,7 @@ textarea{width:100%;resize:vertical;padding:8px 11px;margin:5px 0;font:14px/1.4 
 <header><div class="wrap nav"><div class="logo"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" fill="#153e43"/><path d="M8 11h11 M23 11h5 M8 18h5 M17 18h11 M8 25h18" fill="none" stroke="#f0f5e3" stroke-width="3.5"/><path d="M8 25h10M23 11h5" stroke="#f2a06b" stroke-width="3.5"/></svg>Robot Queue Replay</div>
 <div class="navR"><a href="#method" id="how" data-i="how"></a><a href="https://github.com/tryu-ai/robot-queue-replay" class="repo">GitHub ↗</a><button id="language"></button></div></div></header>
 <main class="wrap">
-<section class="hero"><div><div class="over" data-i="intro"></div><h1 data-i="heading"></h1><p data-i="lede"></p><a class="nextStudy" id="deadline" href="deadline/index.html#en"></a><br><a class="nextStudy" id="fleet" href="fleet/index.html#en"></a></div>
+<section class="hero"><div><div class="over" data-i="intro"></div><h1 data-i="heading"></h1><p data-i="lede"></p><a class="nextStudy" id="hour" href="hour/index.html"></a><br><a class="nextStudy" id="deadline" href="deadline/index.html#en"></a><br><a class="nextStudy" id="fleet" href="fleet/index.html#en"></a></div>
 <div class="finding"><span data-i="baseStudy"></span><div class="result"><b>27.3%</b><i>→</i><b>1.4%</b></div><div class="hint" data-i="band"></div></div></section>
 <div class="tabs" role="group" id="modes"><button data-mode="tape" data-i="tape"></button><button data-mode="burst" data-i="burst"></button><button data-mode="own" data-i="own"></button></div>
 <section class="layout">
@@ -296,6 +296,8 @@ function localize(){
  put('language',T('中文','English'));
  put('deadline',T('Also try · 99.2% successful but only 80.9% on time →','另一项实验 · 成功率 99.2%，为什么准时成功率只有 80.9%？→'));
  $('deadline').href='deadline/index.html'+(zh?'#zh':'#en');
+ put('hour',T('Every minute checked. One whole hour missed? →','每分钟查一次，怎么还会漏掉一小时？ →'));
+ $('hour').href='hour/'+(zh?'zh/':'')+'index.html';
  put('fleet',T('12 vs 16 · Replay both fleets on the same orders →','12 台对 16 台 · 同一批订单，两支车队并排回放 →'));
  $('fleet').href='fleet/index.html'+(zh?'#zh':'#en');
  $('modes').setAttribute('aria-label',T('Data source','数据来源'));

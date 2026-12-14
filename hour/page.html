@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="@@language@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>@@title@@</title>
+<meta name="description" content="@@desc@@">
+<link rel="canonical" href="@@url@@">
+<link rel="alternate" hreflang="en" href="@@base@@">
+<link rel="alternate" hreflang="zh-Hans" href="@@base@@zh/">
+<meta property="og:title" content="@@title@@">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@url@@">
+<meta property="og:image" content="@@base@@@@cover@@">
+<meta property="og:description" content="@@desc@@">
+<meta name="twitter:card" content="summary_large_image">
+<style>@@style@@</style>
+</head>
+<body>
+<a href="#start" class="skip">[[跳到演示|Skip to the demo]]</a>
+<header><div class="wrap nav">
+<a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" height="31" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#123830"/><circle cx="17" cy="17" r="10" stroke="#9deed0" stroke-width="2.4" fill="none" stroke-dasharray="44 20" transform="rotate(-62 17 17)"/><path d="M17 8v9l7 4" stroke="#ff9061" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Robot Queue Replay</a>
+<nav aria-label="[[页面导航|Navigation]]"><a href="#study">[[九个班次|Nine shifts]]</a><a href="#own">[[查自己的数据|Check a shift]]</a><a href="./index.html" download="hour-@@short@@.html" id="offline">[[下载离线版|Save offline]] ↓</a><a href="@@other@@" id="other" lang="@@otherlang@@">[[English|中文]]</a><a class="repo" rel="noreferrer" href="@@repo@@/tree/main/hour">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="start">
+<section class="intro">
+<div class="eyebrow"><span class="dot"></span>[[移动机器人 · 实验室记录|LAB RECORDS · ONE MOBILE ROBOT]]<span>/</span>07.30 [[早班|AM]]</div>
+<h1>[[每分钟查一次，<wbr>怎么还会漏掉一小时？|How can a check every minute miss a whole hour?]]</h1>
+<p>[[从班次起点算，每分钟向后看 60 分钟。421 次检查，每次都能看到成功结单。把起点挪到两个整分钟之间，就能找到一个整小时，成功结单为零。|Look ahead 60 minutes at every whole minute of this shift. All 421 checks see at least one successful kit request. Shift the start between two minute marks and a whole hour has none.]]</p>
+</section>
+<noscript><p class="notice">[[互动演示需要 JavaScript。相邻两次成功结单相隔 60 分 5.64 秒。|The interactive view needs JavaScript. The two successful closes were 60 minutes and 5.64 seconds apart.]] <a href="@@repo@@/tree/main/hour">[[数据与复算|Data and method]] ↗</a></p></noscript>
+<section class="hero" aria-labelledby="clipTitle">
+<div class="readout">
+<div class="mono tag" id="clipTitle">[[选中的 60 分钟|SELECTED 60 MINUTES]]</div>
+<div class="count" aria-live="polite" aria-atomic="true"><strong id="n">0</strong><span>[[成功结单|successful closes]]</span></div>
+<div id="chosen" class="clock">00:13:39.170 → 01:13:39.170</div>
+<div class="rule">[[起点不计，终点计入。时间从班次起点算。|Start excluded, end included. Times are relative to shift start.]]</div>
+<div class="flow" id="flow"></div>
+</div>
+<div class="tune">
+<div class="topline"><label for="sec">[[拖动起点|Move the start]]</label><span class="badge">[[窗口固定 60 分钟|Fixed 60 min window]]</span></div>
+<div class="rail" id="rail">
+<div class="axisText" aria-hidden="true"><span>13:00</span><span>13:15</span><span>13:30</span><span>13:45</span><span>14:00</span></div>
+<div class="scale" aria-hidden="true"><div class="ticks"></div><i class="band"></i><i class="needle"></i></div>
+<input id="sec" type="range" min="0" max="60000" step="1" value="39170" aria-describedby="railNote">
+<div class="annotation" aria-hidden="true"><div class="bracket"></div><span>5.640 [[秒|s]]</span></div>
+</div>
+<div class="choice" role="group" aria-label="[[选择精确起点|Select a start]]">
+<button data-start="0" aria-pressed="false">13:00.000<strong>[[1 次|1 success]]</strong></button>
+<button data-start="39170" aria-pressed="true">13:39.170<strong>[[0 次|0 successes]]</strong></button>
+<button data-start="60000" aria-pressed="false">14:00.000<strong>[[1 次|1 success]]</strong></button>
+</div>
+<p id="railNote">[[橙色这段只有 5.64 秒。起点在第 13 分 39.170 秒到 44.810 秒之间，含左端、不含右端，就会看到零次成功。|Only the orange band gives zero. It spans starts from 13:39.170 inclusive to 13:44.810 exclusive. Times above are minutes and seconds.]]</p>
+</div>
+</section>
+<section class="pair" aria-label="[[核对窗口边界|Check the boundaries]]">
+<div><span>[[前一次成功|Previous success]]</span><b>00:13:39.170</b><small id="before"></small></div>
+<div><span>[[后一次成功|Next success]]</span><b>01:13:44.810</b><small id="after"></small></div>
+<div class="delta"><span>[[两次成功相隔|Time between successes]]</span><b>[[60 分 05.640 秒|60 min 05.640 s]]</b><small>[[比一个小时多 5.640 秒|5.640 s beyond one hour]]</small></div>
+</section>
+<aside class="why"><div>
+<h2>[[没有成功结单，机器人停了吗？|No successful closes. Was the robot down?]]</h2>
+<p>[[只看结单数判断不了。以 13:39.170 为起点的一小时内，收到 14 个套件请求，1 个失败，13 个到终点仍未结单。同期记录了 91 条调度事件和 270 条清洗后的状态观测。观测有间隔，不能换算成开机率。|The count alone cannot tell us. In the hour starting at 13:39.170 there were 14 new kit requests. One failed and 13 remained open. There were also 91 dispatch events and 270 cleaned state observations. Gaps between samples prevent an uptime estimate.]]</p>
+</div><div class="links"><button id="card" class="solid">[[保存反例图|Save case image]] ↓</button><button class="link" id="exampleCsv">[[下载本班记录|Download this shift]] ↓</button></div></aside>
+<div id="notice" role="status"></div>
+<section class="chapter" id="study">
+<div class="eyebrow">02 / [[同样九个班次|THE SAME NINE SHIFTS]]</div>
+<div class="bar"><h2>[[“每小时达标”有几种算法？|What does “per hour” mean?]]</h2>
+<label class="field">[[示例门槛|Trial target]] <select id="rate">@@rates@@</select> [[单 / 小时|per hour]]</label></div>
+<p class="lead">[[选一个假设门槛，比较三种算法各有多少班通过。每班只计前 8 小时内成功结单的套件请求。门槛仅用于演示。|Choose a hypothetical target. Count only successful kit requests closed during the first eight hours of each shift. The target is illustrative.]]</p>
+<div class="verdicts" id="verdicts" aria-live="polite"></div>
+<div class="gridCompare"><span id="minuteVerdict" aria-live="polite"></span> <button class="link" id="switchRate">[[对比门槛 1|Compare at 1]]</button></div>
+<p class="detail" id="diff"></p>
+<div class="studyGrid">
+<div class="compare">
+<table aria-label="[[每班每小时成功结单数|Successful closes per hour by shift]]"><thead><tr><th>[[选班次|Select]]</th><th>[[平均|Mean]]</th><th>[[整点最低|Fixed low]]</th><th>[[滑动最低|Rolling low]]</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="detail">[[“整点”从每班起点算。下划虚线表示未过。按未舍入的值判定。|Hours start on the shift clock. Dashed underlines mark misses. Rounding is for display only.]]</p>
+</div>
+<div id="labDetail" class="summary"></div>
+</div>
+<div class="legend"><span class="symbol">[[口径|Scope]]</span><p>[[一台实验室机器人，9 个班次，1,038 个套件请求。最终成功 1,030 个，其中 16 个在八小时后结单。实际计入 1,014 个。充电和补空箱不算套件，耗时保留。|One lab robot, nine shifts, 1,038 kit requests. Of 1,030 eventual successes, 16 closed after eight hours. The count here is 1,014. Charging and box refills consume time but never count as kit deliveries.]]</p></div>
+</section>
+<section class="chapter" id="own">
+<div class="eyebrow">03 / [[只在本机|ON THIS DEVICE]]</div>
+<h2>[[查一班自己的数据|Check one shift of your own]]</h2>
+<p class="lead">[[用三个字段找出成功结单最少的连续一小时。只用获准处理的匿名数据，建议下载离线版后再打开文件。无需上传，网页不保存输入。|Use three fields to find the slowest hour. Only use anonymous data you may process. Download this page first for offline use. No upload or browser storage.]]</p>
+<details class="format" id="format"><summary>[[怎样整理三列 CSV？|How do I prepare the three columns?]]</summary>
+<p>[[一行一个已去重请求，时间为相对班次起点的秒数，最多三位小数。使用英文逗号和 UTF-8，保留表头。不加姓名、编号、日期、引号或其他列。支持 1 至 24 个完整小时，最多 50,000 行，4 MiB。|Use one row per distinct request. Times are seconds from shift start, up to three decimal places. Use UTF-8, plain commas, the exact header and no quotes, IDs or extra fields. Use 1–24 whole hours, up to 50,000 rows and 4 MiB.]]</p>
+<ol>
+<li><code>release_s</code> [[请求可开始处理的时间。班前已来且尚未结束的任务要保留，可填负数。|When work became available. Include outstanding requests released before the shift with negative times.]]</li>
+<li><code>close_s</code> [[终态时间，必须大于零且不早于请求。已知班后才结束可以照填，班后结单不算入产量。最远可向两端延伸七天。|When the request closed, after zero and no earlier than release. Later closes may be recorded but do not count toward shift output. Allow up to seven days on either side.]]</li>
+<li><code>result</code> [[成功填 1，失败填 0。确认到班末仍未结束时填 open 并留空第二列。中途丢失、缺行或状态未知时先补记录。|Use 1 for success and 0 for failure. Only use open with an empty close time for a request known to be open at shift end. Resolve gaps and unknown outcomes first.]]</li>
+</ol><p>[[记录完整后再计算。只导出“成功订单”会漏掉失败和未完结单。工具无法识别遗漏或重复请求。|A success-only export omits failures and open work. This tool cannot identify missing or duplicate requests. Check completeness first.]]</p>
+</details>
+<div class="work">
+<div class="entry">
+<div class="params">
+<label>[[班次时长（小时）|Shift hours]]<input id="hours" type="number" min="1" max="24" step="1" value="8" autocomplete="off"></label>
+<label>[[每小时门槛|Hourly target]]<input id="goal" type="number" min="1" max="50000" step="1" value="12" autocomplete="off"></label>
+</div>
+<div class="row">
+<label for="raw">[[粘贴三列 CSV|Paste CSV]]</label>
+<button id="load" class="link">[[打开文件|Open file]]</button><input type="file" id="file" accept=".csv,text/csv" hidden>
+</div>
+<textarea id="raw" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="4194305" placeholder="release_s,close_s,result&#10;0,180,1&#10;1080,1290,0&#10;2200,,open"></textarea>
+<div class="row actions"><button class="link" id="try">[[填入虚构示例|Try example]]</button><button class="link" id="model">[[下载模板|CSV template]] ↓</button></div>
+<p class="detail exampleNote">[[模板为虚构的 2 小时班次，门槛 3 单 / 小时。|The template uses a fictional 2-hour shift with a target of 3 per hour.]]</p>
+<div class="row"><button class="solid" id="run">[[复核这班|Check shift]] →</button><button class="link" id="clear">[[清空|Clear]]</button></div>
+<p id="error" role="alert" hidden></p>
+<p class="detail" id="hint" role="status">[[先用虚构示例试一次。打开文件前请设置时长和门槛。|Try the example, or set the hours and target before opening a file.]]</p>
+</div>
+<div class="output" id="local" aria-live="polite"><div class="empty">[[结果会显示三种判定、最低一小时和当时可做的请求数。|See all three decisions, the slowest hour and the work available in it.]]</div></div>
+</div>
+</section>
+<section class="chapter notes" id="method">
+<h2>[[复算与限制|Method and limits]]</h2>
+<details><summary>[[怎样不漏掉那 5.64 秒？|How do you catch those 5.64 seconds?]]</summary>
+<p>[[设一笔成功结单的时刻是 t。凡是窗口起点在 t 减 60 分钟到 t 之间，含左端、不含右端，这笔就计入。把所有这样的起点区间叠加，在每个边界更新计数，并单独检查最后一个合法起点。原记录精度有限，边界针对记录时间成立。|A success at time t counts for starts in the interval from t minus 60 minutes inclusive to t exclusive. Sweep the boundaries of these intervals, including the last legal start. Precision is limited by the timestamps in the log.]]</p>
+<p>[[在这班的 7 小时起点范围里，能选出零成功窗口的起点只占约 0.0224%。这是连续时间的长度占比，无法推断其他班次的概率或停机时长。|Of the seven hours of possible starts in this shift, only about 0.0224% give zero successes. This is a fraction of a time range. It cannot predict downtime or the likelihood in other shifts.]]</p></details>
+<details><summary>[[为什么还要看有多少请求可做？|Why count available requests?]]</summary>
+<p>[[起点未完结数加新请求数，等于窗口内的成功、失败与终点未完结数之和。即使所有可用请求瞬间成功也不够时，至少有一部分缺口受请求数量约束。保留当时的在手请求，逐小时单独判断。不同时间的在手量会受前序工作影响。|Opening backlog plus arrivals equals successes, failures and ending backlog. If even instant success on every available request would miss the target, part of that hour's gap is constrained by the number of requests. Each bound holds opening inventory fixed, which depends on earlier work.]]</p>
+<p>[[数量够也不保证能做完，任务可能来得太晚，或还在等物料。不能由此评定设备产能、合同违约、人员表现或责任归属。|Enough requests do not imply feasibility. They could arrive late or require prerequisites. The report does not assign fault, measure equipment capacity or settle contract terms.]]</p></details>
+<details><summary>[[数据、处理与许可|Data, transformations and license]]</summary>
+<p>[[研究数据来自|Source]] Jan-Felix Klein (2026), <a href="https://datarepository.kth.se/records/vx0cq-w7h93" rel="noreferrer">MoRoOp v1.0.1 ↗</a>, KTH Data Repository, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. [[录制的是实验室导航。请求和工位处理等待由程序生成。|Navigation was recorded in a lab. Job arrivals and station delays were generated.]] <a href="https://arxiv.org/abs/2610.02428" rel="noreferrer">[[数据论文|Paper]] ↗</a></p>
+<p>[[只保留相对时间和结果，移除标识，按每班最早的请求释放时刻开始八小时分析。派生表、图和计数沿用 CC BY 4.0。12 是演示门槛，未指代任何客户。|We removed identifiers and kept relative times and outcomes. Eight hours start at the earliest recorded job release of each shift. Derived tables, graphics and counts use CC BY 4.0. Twelve is a teaching example.]]</p>
+<p><a href="@@repo@@/tree/main/hour" rel="noreferrer">[[源码、核验与局限|Code, audit and caveats]] ↗</a> · <a href="@@repo@@/blob/main/hour/data/requests.csv" rel="noreferrer">[[全部套件请求|All kit requests]] ↗</a></p>
+</details>
+</section>
+</main>
+<footer class="wrap"><span>[[独立开源 · 非设备认证|Independent study · No certification]]</span><a rel="noreferrer" href="https://tryu-ai.github.io/robot-queue-replay/deadline/[[#zh|#en]]">[[还没开工就超时？|Late before the first move?]] ↗</a></footer>
+<script>@@meter@@
+const LAB=@@data@@;
+@@app@@</script>
+</body>
+</html>

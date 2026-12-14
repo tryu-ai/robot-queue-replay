@@ -1,0 +1,2423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>The Missing Hour · Robot Queue Replay</title>
+<meta name="description" content="Can minute checks miss an entire hour with zero successful closes? Inspect a lab record and replay one shift from an anonymous CSV offline.">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-queue-replay/hour/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-queue-replay/hour/">
+<link rel="alternate" hreflang="zh-Hans" href="https://tryu-ai.github.io/robot-queue-replay/hour/zh/">
+<meta property="og:title" content="The Missing Hour · Robot Queue Replay">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryu-ai.github.io/robot-queue-replay/hour/">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-queue-replay/hour/cover.png">
+<meta property="og:description" content="Can minute checks miss an entire hour with zero successful closes? Inspect a lab record and replay one shift from an anonymous CSV offline.">
+<meta name="twitter:card" content="summary_large_image">
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root {
+  --paper: #f6f5ed;
+  --ink: #132f2d;
+  --night: #0e302d;
+  --pale: #e4f0e5;
+  --mint: #a7ebcb;
+  --rust: #a43b12;
+  --peach: #ff9867;
+  --grey: #4a625f;
+  --line: #c7d4ca;
+  --teal: #065e50;
+  --snow: #fffef9;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+body,
+p,
+h1,
+h2,
+h3,
+ol {
+  margin: 0;
+}
+a,
+button,
+summary,
+select,
+input[type="range"] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  line-height: 1.35;
+  font-weight: 650;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover,
+.link:hover,
+summary:hover {
+  color: #08705b;
+}
+:focus-visible {
+  outline: 3px solid #146ecb;
+  outline-offset: 3px;
+}
+.hero :focus-visible {
+  outline-color: #ffdc94;
+}
+[hidden] {
+  display: none !important;
+}
+.skip {
+  position: absolute;
+  top: -200px;
+  background: #fff;
+  padding: 12px;
+}
+.skip:focus {
+  top: 3px;
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.nav,
+.brand,
+nav,
+.row,
+.bar,
+.links,
+.eyebrow,
+.topline,
+.badge,
+.count,
+footer,
+.smallrow {
+  display: flex;
+  align-items: center;
+}
+.nav,
+nav,
+.row,
+.bar,
+.topline,
+footer,
+.smallrow {
+  justify-content: space-between;
+  gap: 14px;
+}
+.nav {
+  min-height: 73px;
+  padding: 15px 0;
+}
+.brand {
+  font-size: 19px;
+  letter-spacing: -0.65px;
+  font-weight: 750;
+  gap: 10px;
+}
+nav {
+  font-size: 14px;
+  font-weight: 650;
+  gap: clamp(14px, 2.4vw, 29px);
+}
+nav a,
+.brand,
+footer a {
+  text-decoration: none;
+}
+nav a:hover,
+footer a:hover {
+  text-decoration: underline;
+}
+.repo {
+  background: #e2e9dc;
+  padding: 7px 14px;
+  border-radius: 20px;
+}
+section {
+  scroll-margin-top: 14px;
+}
+.intro {
+  padding: 44px 0 25px;
+}
+.eyebrow {
+  gap: 12px;
+  font-weight: 650;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--teal);
+  margin-bottom: 13px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #108465;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.13;
+  text-wrap: balance;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(37px, 4.8vw, 66px);
+  font-weight: 720;
+  max-width: 1010px;
+}
+:lang(zh) h1 {
+  letter-spacing: -0.042em;
+  line-height: 1.26;
+  max-width: none;
+  font-size: clamp(34px, 4.45vw, 57px);
+}
+h2 {
+  font-size: clamp(26px, 3.1vw, 40px);
+}
+:lang(zh) h2 {
+  line-height: 1.3;
+  letter-spacing: -0.036em;
+}
+h3 {
+  font-size: 21px;
+  line-height: 1.35;
+}
+.intro p,
+.lead {
+  font-size: clamp(16px, 1.49vw, 19px);
+  line-height: 1.55;
+  color: var(--grey);
+  margin-top: 14px;
+  max-width: 850px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 0.96fr 1.44fr;
+  gap: 40px;
+  padding: 36px 40px;
+  border-radius: 23px;
+  background: var(--night);
+  color: var(--snow);
+}
+.readout,
+.tune,
+.studyGrid > *,
+.work > * {
+  min-width: 0;
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.tag {
+  font: 600 13px/1.5 var(--mono);
+  color: #b6d6c9;
+  letter-spacing: 1.2px;
+}
+.count {
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: clamp(17px, 1.8vw, 23px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.count strong {
+  font-size: clamp(80px, 8.8vw, 119px);
+  line-height: 1.02;
+  letter-spacing: -0.062em;
+  font-weight: 620;
+  color: var(--peach);
+}
+.hit .count strong {
+  color: var(--mint);
+}
+.clock {
+  margin: 10px 0 6px;
+  font: 600 clamp(16px, 1.56vw, 22px) / 1.45 var(--mono);
+  letter-spacing: -0.035em;
+}
+.rule,
+.tune p {
+  color: #c2dace;
+  font-size: 14px;
+  line-height: 1.48;
+}
+.flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  border-top: 1px solid #3a5b51;
+  margin-top: 24px;
+  padding-top: 17px;
+}
+.flow span {
+  display: block;
+  color: #c2dace;
+  font-size: 13px;
+}
+.flow b {
+  font-size: 24px;
+  line-height: 1.25;
+}
+.tune {
+  border-left: 1px solid #3c5953;
+  padding-left: 38px;
+}
+.topline {
+  font-size: 17px;
+  font-weight: 670;
+}
+.badge {
+  font-size: 12px;
+  padding: 4px 11px;
+  border: 1px solid #577971;
+  border-radius: 24px;
+  color: #d8eae0;
+  font-weight: 500;
+}
+.rail {
+  --a: 65.283333%;
+  --w: 9.4%;
+  --knob: 20px;
+  --p: 65.283333%;
+  padding: 0 calc(var(--knob) / 2);
+  position: relative;
+  margin: 29px 0 14px;
+}
+.axisText {
+  display: flex;
+  justify-content: space-between;
+  color: #c2dace;
+  font: 500 12px/1.6 var(--mono);
+  position: relative;
+  margin: 0 -12px;
+}
+.scale {
+  position: relative;
+  height: 39px;
+  margin-top: 7px;
+  border-radius: 6px;
+  background: #34655a;
+  box-shadow: inset 0 0 0 1px #538576;
+}
+.band {
+  position: absolute;
+  left: var(--a);
+  width: var(--w);
+  inset-block: 0;
+  background: var(--peach);
+}
+.ticks {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 9px;
+  background: linear-gradient(90deg, #b5f2dc 1px, transparent 1px) 0 0 / calc(100% / 60) 100%;
+}
+.needle {
+  width: 3px;
+  position: absolute;
+  top: -4px;
+  bottom: -3px;
+  background: white;
+  left: var(--p);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px #102d2861;
+  border-radius: 3px;
+}
+#sec {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  width: 100%;
+  margin: 0;
+  background: transparent;
+  height: 54px;
+  touch-action: pan-y;
+}
+#sec::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  background: white;
+  border: 5px solid #153731;
+  box-shadow: 0 0 0 2px #fff;
+  border-radius: 50%;
+  cursor: grab;
+}
+#sec::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 5px solid #153731;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+  cursor: grab;
+}
+#sec::-moz-range-track {
+  background: transparent;
+}
+.annotation {
+  position: relative;
+  height: 33px;
+  margin-top: 7px;
+  color: var(--peach);
+  font: 600 13px/1.6 var(--mono);
+}
+.bracket {
+  position: absolute;
+  top: 0;
+  left: var(--a);
+  width: var(--w);
+  height: 6px;
+  border: 1.5px solid;
+  border-top: 0;
+}
+.annotation span {
+  position: absolute;
+  left: calc(var(--a) + var(--w) / 2);
+  transform: translateX(-50%);
+  top: 8px;
+  white-space: nowrap;
+}
+.choice {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.choice button {
+  font: 500 14px var(--mono);
+  border-radius: 12px;
+  padding: 12px 4px;
+  background: #22443e;
+  color: #d4f1e5;
+  border: 1px solid #4d6e62;
+}
+.choice button strong {
+  display: block;
+  font:
+    650 17px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #fbfff8;
+  margin-top: 5px;
+}
+.choice button:hover {
+  border-color: var(--mint);
+}
+.choice button[aria-pressed="true"] {
+  border-color: var(--mint);
+  box-shadow: inset 0 0 0 1px var(--mint);
+}
+.choice button:nth-child(2)[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--peach);
+  border-color: var(--peach);
+}
+.choice button:nth-child(2) strong {
+  color: var(--peach);
+}
+.tune p {
+  margin-top: 15px;
+  max-width: 59ch;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 15px 0 27px;
+}
+.pair > div {
+  padding: 19px 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--snow);
+}
+.pair .delta {
+  background: var(--pale);
+  border-color: #cbdfce;
+}
+.pair b {
+  display: block;
+  margin-top: 3px;
+  font: 650 clamp(18px, 2vw, 26px) / 1.5 var(--mono);
+  letter-spacing: -0.035em;
+}
+.pair .delta b {
+  font-family: inherit;
+}
+.pair span,
+.pair small,
+.detail,
+.subdued {
+  font-size: 14px;
+  color: var(--grey);
+}
+.pair small {
+  display: block;
+}
+.pair .on {
+  color: var(--teal);
+  font-weight: 680;
+}
+.why {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 10px 0;
+}
+.why h2 {
+  font-size: 23px;
+}
+.why p {
+  color: var(--grey);
+  margin-top: 7px;
+  max-width: 780px;
+}
+.links {
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+}
+.solid,
+.link {
+  min-height: 41px;
+}
+.solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #124b42;
+  color: white;
+  padding: 11px 21px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.solid:hover {
+  background: #076451;
+  color: white;
+}
+.link {
+  color: var(--teal);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#notice {
+  color: var(--teal);
+}
+.chapter {
+  margin-top: 49px;
+  padding-top: 39px;
+  border-top: 1px solid var(--line);
+}
+.bar {
+  flex-wrap: wrap;
+}
+.field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 620;
+}
+select,
+input:not([type="range"]),
+textarea {
+  background: var(--snow);
+  border: 1px solid #799189;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 16px;
+}
+select {
+  min-width: 76px;
+}
+.verdicts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 23px 0 12px;
+  gap: 15px;
+}
+.verdicts > div {
+  background: #dfebdf;
+  border-radius: 13px;
+  padding: 20px 24px;
+}
+.verdicts > div:last-child {
+  background: #ffdfc9;
+}
+.verdicts span,
+.verdicts small {
+  display: block;
+}
+.verdicts b {
+  font-size: clamp(31px, 4vw, 50px);
+  letter-spacing: -2px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.verdicts span {
+  font-size: 17px;
+  font-weight: 670;
+}
+.verdicts small {
+  font-size: 14px;
+  color: #40524e;
+}
+.studyGrid,
+.work {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 32px;
+  margin-top: 24px;
+  align-items: start;
+}
+.compare {
+  min-width: 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  table-layout: fixed;
+}
+th {
+  font-size: 13px;
+  color: var(--grey);
+  font-weight: 600;
+  line-height: 1.2;
+}
+th:first-child,
+td:first-child {
+  width: 31%;
+  text-align: left;
+}
+td,
+th {
+  padding: 10px 9px;
+  border-bottom: 1px solid var(--line);
+}
+td {
+  font-family: var(--mono);
+  font-size: 15px;
+}
+td:first-child {
+  padding: 0 0 0 3px;
+  font-family: inherit;
+}
+td button {
+  min-height: 43px;
+  width: 100%;
+  text-align: left;
+  letter-spacing: -0.03em;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+tr.active {
+  background: #daebdf;
+}
+tr.active button {
+  box-shadow: inset 3px 0 var(--teal);
+  padding-left: 10px;
+}
+.low {
+  font-weight: 700;
+  color: var(--rust);
+}
+.compare p {
+  margin-top: 10px;
+}
+.summary,
+.output {
+  background: var(--snow);
+  border: 1px solid var(--line);
+  padding: 23px 25px;
+  border-radius: 17px;
+}
+.summary h3,
+.output h3 {
+  font-size: 22px;
+}
+.summary p,
+.output p {
+  margin-top: 9px;
+  color: var(--grey);
+  font-size: 15px;
+}
+.smallrow {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.smallrow .link {
+  min-height: 30px;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  margin: 16px 0 2px;
+}
+.bars button {
+  border: 1px solid #c5d7cb;
+  color: var(--ink);
+  border-radius: 7px;
+  background: var(--pale);
+  padding: 7px 0 6px;
+  font-size: 18px;
+}
+.bars button.miss {
+  background: #ffebdf;
+  border-color: #e4ba9f;
+  color: var(--rust);
+}
+.bars button small {
+  display: block;
+  color: var(--grey);
+  font-size: 11px;
+  font-weight: 470;
+  line-height: 1.55;
+}
+.bars button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.bars button:hover {
+  border-color: var(--ink);
+}
+.focusbox {
+  background: var(--paper);
+  margin: 12px 0;
+  padding: 15px;
+  border-radius: 12px;
+}
+.focusbox strong {
+  font-size: 16px;
+}
+.focusbox .mono {
+  display: block;
+  font: 600 15px/1.55 var(--mono);
+  letter-spacing: -0.035em;
+  margin: 6px 0;
+}
+.focusbox p {
+  color: #344e49;
+}
+.focusbox .link {
+  margin-top: 7px;
+  min-height: 35px;
+}
+.note {
+  font-size: 14px !important;
+}
+.legend {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding-top: 24px;
+  color: var(--grey);
+  font-size: 14px;
+}
+.symbol {
+  border: 1px solid #789389;
+  border-radius: 7px;
+  padding: 2px 8px;
+  color: var(--teal);
+  font-weight: 620;
+  flex-shrink: 0;
+}
+.format {
+  margin-top: 13px;
+  max-width: 920px;
+}
+details summary {
+  font-weight: 620;
+  color: var(--teal);
+  padding: 9px 0;
+}
+details p,
+li {
+  font-size: 15px;
+  margin: 8px 0;
+  color: var(--grey);
+}
+details ol {
+  padding-left: 23px;
+}
+code {
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+.work {
+  grid-template-columns: 0.87fr 1.13fr;
+  margin-top: 20px;
+  align-items: stretch;
+}
+.entry,
+.output {
+  min-width: 0;
+}
+.params {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 15px;
+}
+.entry label {
+  font-size: 14px;
+  font-weight: 620;
+  display: block;
+}
+.entry input[type="number"] {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+}
+textarea {
+  width: 100%;
+  height: 145px;
+  resize: vertical;
+  display: block;
+  font: 15px/1.45 var(--mono);
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.row {
+  flex-wrap: wrap;
+}
+.actions {
+  margin: 4px 0 14px;
+}
+.entry > .detail {
+  margin-top: 10px;
+}
+#error,
+.notice {
+  font-size: 15px;
+  color: #913410;
+  background: #ffebdf;
+  padding: 11px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  text-align: center;
+  color: var(--grey);
+  padding: 30px;
+}
+.output:has(.empty) {
+  background: #edf0e6;
+  border-style: dashed;
+  border-color: #8ca797;
+}
+.notes h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.notes p {
+  max-width: 890px;
+}
+footer {
+  margin-top: 45px !important;
+  padding: 22px 0 36px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--grey);
+}
+@media (max-width: 980px) {
+  .wrap {
+    width: 94%;
+  }
+  .hero {
+    gap: 22px;
+    padding: 29px 23px;
+    grid-template-columns: 0.95fr 1.25fr;
+  }
+  .tune {
+    padding-left: 21px;
+  }
+  .studyGrid,
+  .work {
+    gap: 17px;
+  }
+  .summary,
+  .output {
+    padding: 18px 16px;
+  }
+  .verdicts > div,
+  .pair > div {
+    padding: 16px 17px;
+  }
+  .choice button {
+    font-size: 13px;
+  }
+  .bars {
+    gap: 4px;
+  }
+  .bars button {
+    font-size: 16px;
+  }
+  .clock {
+    font-size: 16px;
+  }
+}
+@media (max-width: 820px) {
+  .nav {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 24px;
+  }
+  nav .repo {
+    padding: 0;
+    background: none;
+  }
+  .intro {
+    padding-top: 31px;
+  }
+  .hero {
+    display: block;
+  }
+  .tune {
+    padding: 23px 0 0;
+    border-left: 0;
+    border-top: 1px solid #3c5953;
+    margin-top: 20px;
+  }
+  .readout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-content: center;
+    column-gap: 18px;
+  }
+  .tag,
+  .count,
+  .clock,
+  .rule {
+    grid-column: 1;
+  }
+  .flow {
+    grid-column: 2;
+    grid-row: 1/5;
+    align-self: center;
+    text-align: center;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .clock {
+    font-size: 16px;
+  }
+  .count {
+    font-size: 17px;
+  }
+  .count strong {
+    font-size: 76px;
+  }
+  .studyGrid,
+  .work {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .why {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .links {
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .pair {
+    gap: 10px;
+  }
+  .pair > div {
+    padding: 13px;
+  }
+  .verdicts {
+    gap: 9px;
+  }
+  .verdicts span {
+    font-size: 16px;
+  }
+  .pair b {
+    font-size: 16px;
+  }
+  .chapter {
+    margin-top: 35px;
+    padding-top: 31px;
+  }
+}
+@media (max-width: 620px) {
+  .wrap {
+    width: 91%;
+  }
+  .nav {
+    padding: 12px 0;
+  }
+  .brand {
+    font-size: 17px;
+  }
+  nav {
+    justify-content: space-between;
+    font-size: 13px;
+    gap: 6px 13px;
+  }
+  .intro {
+    padding: 28px 0 20px;
+  }
+  h1 {
+    font-size: clamp(32px, 8.8vw, 42px);
+  }
+  :lang(zh) h1 {
+    font-size: clamp(30px, 8.6vw, 41px);
+  }
+  .eyebrow {
+    font-size: 11px;
+    gap: 7px;
+    letter-spacing: 0.5px;
+  }
+  .intro p {
+    margin-top: 12px;
+  }
+  .hero {
+    padding: 22px 17px;
+    border-radius: 18px;
+  }
+  .readout {
+    display: flex;
+  }
+  .count {
+    margin-top: 3px;
+    gap: 12px;
+    font-size: 20px;
+  }
+  .count strong {
+    font-size: 70px;
+  }
+  .clock {
+    font-size: clamp(15px, 4.35vw, 19px);
+    margin: 5px 0 2px;
+  }
+  .flow {
+    width: 100%;
+    text-align: left;
+    padding-top: 14px;
+  }
+  .flow span {
+    font-size: 12px;
+  }
+  .flow b {
+    font-size: 20px;
+  }
+  .rule,
+  .tune p {
+    font-size: 13px;
+  }
+  .tune {
+    padding-top: 16px;
+    margin-top: 15px;
+  }
+  .topline {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .rail {
+    margin: 19px 0 12px;
+  }
+  .axisText {
+    font-size: 11px;
+  }
+  .choice {
+    gap: 6px;
+  }
+  .choice button {
+    font-size: clamp(11px, 3vw, 14px);
+    border-radius: 9px;
+  }
+  .choice button strong {
+    font-size: 15px;
+  }
+  .pair,
+  .verdicts {
+    display: block;
+  }
+  .pair > div {
+    margin: 7px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 5px;
+  }
+  .pair small {
+    grid-column: 1/-1;
+    font-size: 13px;
+  }
+  .pair b {
+    font-size: 15px;
+    margin: 0;
+  }
+  .pair span {
+    font-size: 13px;
+  }
+  .pair .delta b {
+    font-size: 16px;
+  }
+  .verdicts > div {
+    margin: 7px 0;
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    padding: 15px;
+  }
+  .verdicts b {
+    grid-column: 2;
+    grid-row: 1/3;
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+  .verdicts span {
+    font-size: 16px;
+  }
+  .verdicts small {
+    font-size: 13px;
+    max-width: 250px;
+  }
+  th,
+  td {
+    padding: 9px 4px;
+  }
+  td {
+    font-size: 14px;
+  }
+  td button {
+    font-size: 14px;
+  }
+  th {
+    font-size: 12px;
+  }
+  .links {
+    gap: 15px;
+  }
+  .summary h3,
+  .output h3 {
+    font-size: 20px;
+  }
+  .focusbox .mono {
+    font-size: clamp(12px, 3.5vw, 15px);
+  }
+  .focusbox {
+    padding: 12px;
+  }
+  .legend {
+    display: block;
+  }
+  .legend p {
+    margin-top: 8px;
+  }
+  .bars {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .bars button small {
+    font-size: 12px;
+  }
+  .entry input,
+  textarea {
+    font-size: 16px;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+@media print {
+  body {
+    background: #fff;
+  }
+  header,
+  .links,
+  .actions,
+  .entry,
+  .format,
+  .notes,
+  footer,
+  button.link,
+  #notice {
+    display: none;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .chapter,
+  .hero,
+  .pair,
+  .summary,
+  .output {
+    break-inside: avoid;
+  }
+  .work {
+    display: block;
+  }
+  .hero,
+  .pair,
+  .verdicts,
+  .bars {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.low {
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+.exampleNote {
+  margin: 5px 0 18px;
+}
+#labDetail {
+  scroll-margin-top: 15px;
+}
+#local .bars {
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+}
+#local .bars button {
+  font-size: 16px;
+}
+
+.gridCompare {
+  margin: 15px 0 8px;
+  font-size: 15px;
+}
+.gridCompare .link {
+  margin-inline-start: 6px;
+}
+.ranges {
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+.ranges summary {
+  min-height: 32px;
+}
+.ranges button {
+  margin: 9px 0 6px;
+}
+</style>
+</head>
+<body>
+<a href="#start" class="skip">Skip to the demo</a>
+<header><div class="wrap nav">
+<a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" height="31" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#123830"/><circle cx="17" cy="17" r="10" stroke="#9deed0" stroke-width="2.4" fill="none" stroke-dasharray="44 20" transform="rotate(-62 17 17)"/><path d="M17 8v9l7 4" stroke="#ff9061" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Robot Queue Replay</a>
+<nav aria-label="Navigation"><a href="#study">Nine shifts</a><a href="#own">Check a shift</a><a href="./index.html" download="hour-en.html" id="offline">Save offline ↓</a><a href="./zh/" id="other" lang="zh-Hans">中文</a><a class="repo" rel="noreferrer" href="https://github.com/tryu-ai/robot-queue-replay/tree/main/hour">GitHub ↗</a></nav>
+</div></header>
+<main class="wrap" id="start">
+<section class="intro">
+<div class="eyebrow"><span class="dot"></span>LAB RECORDS · ONE MOBILE ROBOT<span>/</span>07.30 AM</div>
+<h1>How can a check every minute miss a whole hour?</h1>
+<p>Look ahead 60 minutes at every whole minute of this shift. All 421 checks see at least one successful kit request. Shift the start between two minute marks and a whole hour has none.</p>
+</section>
+<noscript><p class="notice">The interactive view needs JavaScript. The two successful closes were 60 minutes and 5.64 seconds apart. <a href="https://github.com/tryu-ai/robot-queue-replay/tree/main/hour">Data and method ↗</a></p></noscript>
+<section class="hero" aria-labelledby="clipTitle">
+<div class="readout">
+<div class="mono tag" id="clipTitle">SELECTED 60 MINUTES</div>
+<div class="count" aria-live="polite" aria-atomic="true"><strong id="n">0</strong><span>successful closes</span></div>
+<div id="chosen" class="clock">00:13:39.170 → 01:13:39.170</div>
+<div class="rule">Start excluded, end included. Times are relative to shift start.</div>
+<div class="flow" id="flow"></div>
+</div>
+<div class="tune">
+<div class="topline"><label for="sec">Move the start</label><span class="badge">Fixed 60 min window</span></div>
+<div class="rail" id="rail">
+<div class="axisText" aria-hidden="true"><span>13:00</span><span>13:15</span><span>13:30</span><span>13:45</span><span>14:00</span></div>
+<div class="scale" aria-hidden="true"><div class="ticks"></div><i class="band"></i><i class="needle"></i></div>
+<input id="sec" type="range" min="0" max="60000" step="1" value="39170" aria-describedby="railNote">
+<div class="annotation" aria-hidden="true"><div class="bracket"></div><span>5.640 s</span></div>
+</div>
+<div class="choice" role="group" aria-label="Select a start">
+<button data-start="0" aria-pressed="false">13:00.000<strong>1 success</strong></button>
+<button data-start="39170" aria-pressed="true">13:39.170<strong>0 successes</strong></button>
+<button data-start="60000" aria-pressed="false">14:00.000<strong>1 success</strong></button>
+</div>
+<p id="railNote">Only the orange band gives zero. It spans starts from 13:39.170 inclusive to 13:44.810 exclusive. Times above are minutes and seconds.</p>
+</div>
+</section>
+<section class="pair" aria-label="Check the boundaries">
+<div><span>Previous success</span><b>00:13:39.170</b><small id="before"></small></div>
+<div><span>Next success</span><b>01:13:44.810</b><small id="after"></small></div>
+<div class="delta"><span>Time between successes</span><b>60 min 05.640 s</b><small>5.640 s beyond one hour</small></div>
+</section>
+<aside class="why"><div>
+<h2>No successful closes. Was the robot down?</h2>
+<p>The count alone cannot tell us. In the hour starting at 13:39.170 there were 14 new kit requests. One failed and 13 remained open. There were also 91 dispatch events and 270 cleaned state observations. Gaps between samples prevent an uptime estimate.</p>
+</div><div class="links"><button id="card" class="solid">Save case image ↓</button><button class="link" id="exampleCsv">Download this shift ↓</button></div></aside>
+<div id="notice" role="status"></div>
+<section class="chapter" id="study">
+<div class="eyebrow">02 / THE SAME NINE SHIFTS</div>
+<div class="bar"><h2>What does “per hour” mean?</h2>
+<label class="field">Trial target <select id="rate"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12" selected>12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option></select> per hour</label></div>
+<p class="lead">Choose a hypothetical target. Count only successful kit requests closed during the first eight hours of each shift. The target is illustrative.</p>
+<div class="verdicts" id="verdicts" aria-live="polite"></div>
+<div class="gridCompare"><span id="minuteVerdict" aria-live="polite"></span> <button class="link" id="switchRate">Compare at 1</button></div>
+<p class="detail" id="diff"></p>
+<div class="studyGrid">
+<div class="compare">
+<table aria-label="Successful closes per hour by shift"><thead><tr><th>Select</th><th>Mean</th><th>Fixed low</th><th>Rolling low</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="detail">Hours start on the shift clock. Dashed underlines mark misses. Rounding is for display only.</p>
+</div>
+<div id="labDetail" class="summary"></div>
+</div>
+<div class="legend"><span class="symbol">Scope</span><p>One lab robot, nine shifts, 1,038 kit requests. Of 1,030 eventual successes, 16 closed after eight hours. The count here is 1,014. Charging and box refills consume time but never count as kit deliveries.</p></div>
+</section>
+<section class="chapter" id="own">
+<div class="eyebrow">03 / ON THIS DEVICE</div>
+<h2>Check one shift of your own</h2>
+<p class="lead">Use three fields to find the slowest hour. Only use anonymous data you may process. Download this page first for offline use. No upload or browser storage.</p>
+<details class="format" id="format"><summary>How do I prepare the three columns?</summary>
+<p>Use one row per distinct request. Times are seconds from shift start, up to three decimal places. Use UTF-8, plain commas, the exact header and no quotes, IDs or extra fields. Use 1–24 whole hours, up to 50,000 rows and 4 MiB.</p>
+<ol>
+<li><code>release_s</code> When work became available. Include outstanding requests released before the shift with negative times.</li>
+<li><code>close_s</code> When the request closed, after zero and no earlier than release. Later closes may be recorded but do not count toward shift output. Allow up to seven days on either side.</li>
+<li><code>result</code> Use 1 for success and 0 for failure. Only use open with an empty close time for a request known to be open at shift end. Resolve gaps and unknown outcomes first.</li>
+</ol><p>A success-only export omits failures and open work. This tool cannot identify missing or duplicate requests. Check completeness first.</p>
+</details>
+<div class="work">
+<div class="entry">
+<div class="params">
+<label>Shift hours<input id="hours" type="number" min="1" max="24" step="1" value="8" autocomplete="off"></label>
+<label>Hourly target<input id="goal" type="number" min="1" max="50000" step="1" value="12" autocomplete="off"></label>
+</div>
+<div class="row">
+<label for="raw">Paste CSV</label>
+<button id="load" class="link">Open file</button><input type="file" id="file" accept=".csv,text/csv" hidden>
+</div>
+<textarea id="raw" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="4194305" placeholder="release_s,close_s,result&#10;0,180,1&#10;1080,1290,0&#10;2200,,open"></textarea>
+<div class="row actions"><button class="link" id="try">Try example</button><button class="link" id="model">CSV template ↓</button></div>
+<p class="detail exampleNote">The template uses a fictional 2-hour shift with a target of 3 per hour.</p>
+<div class="row"><button class="solid" id="run">Check shift →</button><button class="link" id="clear">Clear</button></div>
+<p id="error" role="alert" hidden></p>
+<p class="detail" id="hint" role="status">Try the example, or set the hours and target before opening a file.</p>
+</div>
+<div class="output" id="local" aria-live="polite"><div class="empty">See all three decisions, the slowest hour and the work available in it.</div></div>
+</div>
+</section>
+<section class="chapter notes" id="method">
+<h2>Method and limits</h2>
+<details><summary>How do you catch those 5.64 seconds?</summary>
+<p>A success at time t counts for starts in the interval from t minus 60 minutes inclusive to t exclusive. Sweep the boundaries of these intervals, including the last legal start. Precision is limited by the timestamps in the log.</p>
+<p>Of the seven hours of possible starts in this shift, only about 0.0224% give zero successes. This is a fraction of a time range. It cannot predict downtime or the likelihood in other shifts.</p></details>
+<details><summary>Why count available requests?</summary>
+<p>Opening backlog plus arrivals equals successes, failures and ending backlog. If even instant success on every available request would miss the target, part of that hour's gap is constrained by the number of requests. Each bound holds opening inventory fixed, which depends on earlier work.</p>
+<p>Enough requests do not imply feasibility. They could arrive late or require prerequisites. The report does not assign fault, measure equipment capacity or settle contract terms.</p></details>
+<details><summary>Data, transformations and license</summary>
+<p>Source Jan-Felix Klein (2026), <a href="https://datarepository.kth.se/records/vx0cq-w7h93" rel="noreferrer">MoRoOp v1.0.1 ↗</a>, KTH Data Repository, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. Navigation was recorded in a lab. Job arrivals and station delays were generated. <a href="https://arxiv.org/abs/2610.02428" rel="noreferrer">Paper ↗</a></p>
+<p>We removed identifiers and kept relative times and outcomes. Eight hours start at the earliest recorded job release of each shift. Derived tables, graphics and counts use CC BY 4.0. Twelve is a teaching example.</p>
+<p><a href="https://github.com/tryu-ai/robot-queue-replay/tree/main/hour" rel="noreferrer">Code, audit and caveats ↗</a> · <a href="https://github.com/tryu-ai/robot-queue-replay/blob/main/hour/data/requests.csv" rel="noreferrer">All kit requests ↗</a></p>
+</details>
+</section>
+</main>
+<footer class="wrap"><span>Independent study · No certification</span><a rel="noreferrer" href="https://tryu-ai.github.io/robot-queue-replay/deadline/#en">Late before the first move? ↗</a></footer>
+<script>// SPDX-License-Identifier: Apache-2.0
+// Use integer milliseconds. A completion on the left edge belongs to the
+// preceding interval, and a completion on the right edge counts in this one.
+"use strict";
+const HourMeter = (() => {
+  const L = 3600000,
+    M = 60000,
+    MAX = 50000;
+  const HEADER = "release_s,close_s,result";
+  function invalid(code, line = 0) {
+    throw Object.assign(new Error(code), { code, line });
+  }
+  const bounded = (x, a, b) => Number.isSafeInteger(x) && x >= a && x <= b;
+  function millis(s, line) {
+    if (!/^-?(?:0|[1-9]\d{0,6})(?:\.\d{1,3})?$/.test(s)) invalid("time", line);
+    const [whole, part = ""] = s.replace(/^-/, "").split(".");
+    return (s.startsWith("-") ? -1 : 1) * (Number(whole) * 1000 + Number(part.padEnd(3, "0")));
+  }
+  function parse(text, hours) {
+    if (!bounded(hours, 1, 24)) invalid("hours");
+    if (typeof text !== "string" || text.length > 4 * 1024 * 1024) invalid("limit");
+    const parts = text
+      .replace(/^\uFEFF/, "")
+      .replace(/\r\n/g, "\n")
+      .split("\n");
+    if (parts.at(-1) === "") parts.pop();
+    if (parts.length > MAX + 1) invalid("limit");
+    if (parts[0] !== HEADER) invalid("header");
+    if (parts.length < 2) invalid("empty");
+    return parts.slice(1).map((row, i) => {
+      const k = i + 2;
+      const fields = row.split(",");
+      if (fields.length !== 3) invalid("columns", k);
+      const [a, b, v] = fields;
+      if (!["0", "1", "open"].includes(v)) invalid("result", k);
+      const release = millis(a, k);
+      if (!bounded(release, -7 * 24 * L, hours * L)) invalid("release", k);
+      if (v === "open") {
+        if (b !== "") invalid("open", k);
+        return [release, null, null];
+      }
+      const close = millis(b, k);
+      if (!bounded(close, 1, hours * L + 7 * 24 * L) || close < release) invalid("order", k);
+      return [release, close, Number(v)];
+    });
+  }
+  function sec(ms) {
+    return (ms < 0 ? "-" : "") + (Math.abs(ms) / 1000).toFixed(3);
+  }
+  function csv(rows) {
+    return (
+      [
+        HEADER,
+        ...rows.map(([r, t, v]) =>
+          [sec(r), t === null ? "" : sec(t), t === null ? "open" : v].join(","),
+        ),
+      ].join("\n") + "\n"
+    );
+  }
+  const ascending = (a, b) => a - b;
+  function through(a, t) {
+    let lo = 0,
+      hi = a.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (a[mid] <= t) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+  function measure(rows, hours) {
+    if (!bounded(hours, 1, 24)) invalid("hours");
+    if (!Array.isArray(rows) || !rows.length || rows.length > MAX) invalid("count");
+    const horizon = hours * L,
+      last = horizon - L;
+    const starts = [],
+      ends = [],
+      success = [];
+    let later = 0,
+      open = 0;
+    for (const [a, b, v] of rows) {
+      if (!bounded(a, -7 * 24 * L, horizon)) invalid("release");
+      starts.push(a);
+      if (b === null && v === null) {
+        open++;
+        continue;
+      }
+      if (!bounded(b, 1, horizon + 7 * 24 * L) || b < a || ![0, 1].includes(v)) invalid("order");
+      if (b > horizon) later++;
+      ends.push(b);
+      if (v === 1) success.push(b);
+    }
+    for (const series of [starts, ends, success]) series.sort(ascending);
+    function windowAt(s, e = s + L) {
+      if (!bounded(s, 0, last) || !bounded(e, s + 1, horizon)) invalid("window");
+      const in0 = through(starts, s),
+        in1 = through(starts, e);
+      const out0 = through(ends, s),
+        out1 = through(ends, e);
+      const count = through(success, e) - through(success, s);
+      return {
+        s,
+        e,
+        stock: in0 - out0,
+        arrivals: in1 - in0,
+        available: in1 - out0,
+        count,
+        failed: out1 - out0 - count,
+        left: in1 - out1,
+      };
+    }
+    const fixed = Array.from({ length: hours }, (_, i) => windowAt(i * L));
+    const day = windowAt(0, horizon);
+    const minFixed = Math.min(...fixed.map((v) => v.count));
+    let grid = Infinity,
+      gridAt = 0;
+    for (let p = 0; p <= last; p += M) {
+      const n = windowAt(p).count;
+      if (n < grid) {
+        grid = n;
+        gridAt = p;
+      }
+    }
+    // A job that succeeds at t appears for start times in [t - L, t).
+    // The final legal start is a point. It can set the minimum while adding
+    // zero duration to the histogram. Keep it in the pass/fail calculation.
+    const edges = new Set([0, last]);
+    for (const t of success) {
+      if (t <= last) edges.add(t);
+      if (t >= L && t <= horizon) edges.add(t - L);
+    }
+    const sorted = Array.from(edges).sort(ascending);
+    const spans = [];
+    let min = Infinity,
+      at = 0;
+    for (let i = 0; i < sorted.length; i++) {
+      const s = sorted[i],
+        e = sorted[i + 1] ?? last;
+      const count = through(success, s + L) - through(success, s);
+      if (count < min) {
+        min = count;
+        at = s;
+      }
+      const before = spans.at(-1);
+      if (before && before.count === count) before.to = e;
+      else spans.push({ from: s, to: e, count });
+    }
+    function target(q) {
+      if (!bounded(q, 1, MAX)) invalid("target");
+      const mean = day.count >= hours * q,
+        blocks = minFixed >= q,
+        rolling = min >= q;
+      const misses = fixed.filter((r) => r.count < q);
+      let low = 0,
+        first = null;
+      for (const r of spans)
+        if (r.count < q) {
+          if (first === null) first = r.from;
+          low += r.to - r.from;
+        }
+      return {
+        q,
+        mean,
+        blocks,
+        rolling,
+        first,
+        low,
+        duration: last,
+        misses: misses.length,
+        short: misses.reduce((n, r) => n + q - r.count, 0),
+        bound: misses.reduce((n, r) => n + Math.max(0, q - r.available), 0),
+        underfed: misses.filter((r) => r.available < q).length,
+      };
+    }
+    return {
+      hours,
+      horizon,
+      last,
+      day,
+      minFixed,
+      fixed,
+      spans,
+      min,
+      at,
+      grid,
+      gridAt,
+      later,
+      open,
+      windowAt,
+      target,
+    };
+  }
+  return { parse, measure, csv, sec, L, M, HEADER, MAX };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = HourMeter;
+
+const LAB={"2026_07_27_evening":[[0,208300,1],[257960,400100,1],[499430,662010,1],[750730,964430,1],[998110,1169300,1],[1251570,1410870,1],[1512920,1689630,1],[1778120,1922320,1],[2022890,2167300,1],[2268540,2450560,1],[2520400,2683950,1],[2757650,2903530,1],[3009270,3201830,1],[3247130,3401400,1],[3498430,3661970,1],[3752250,3959330,1],[4002340,4146480,1],[4272140,4416390,1],[4505730,4710140,1],[4735390,4883220,1],[4987600,5147330,1],[5232440,5444790,1],[5496440,5640260,1],[5750440,5910500,1],[5995240,6210100,1],[6243150,6391380,1],[6491210,6639290,1],[6758790,6932490,1],[7003040,7148820,1],[7272920,7435270,1],[7532110,7709390,1],[7787890,7955900,1],[8040550,8183190,1],[8284450,8484360,1],[8529170,8672060,1],[8762770,8923220,1],[9008090,9217860,1],[9263700,9405560,1],[9513130,9676970,1],[9749370,9968340,1],[9990550,10133290,1],[10251800,10411000,1],[10505800,10686980,1],[10743440,10904270,1],[10992200,11401440,0],[11247240,11546040,1],[11501150,11693340,1],[11737380,11990520,1],[11997180,12142280,1],[12229280,12371400,1],[12474140,12671830,1],[12715430,12863010,1],[12954270,13116120,1],[13200820,13415730,1],[13453320,13620660,1],[13699650,13865480,1],[13957790,14146790,1],[14223700,14378060,1],[14490410,14637210,1],[14743390,14918100,1],[15010570,15170530,1],[15257010,15416960,1],[15525500,15698440,1],[15793200,16666720,1],[16044060,16813340,1],[16303460,16975410,1],[16568610,17269730,1],[16834620,17412390,1],[17075140,17573970,1],[17324970,17717590,1],[17580380,17999490,1],[17831740,18142530,1],[18078970,18285320,1],[18317910,18560560,1],[18565690,18723740,1],[18822880,18989230,1],[19089090,19291580,1],[19343840,19486410,1],[19605140,19769400,1],[19844460,20071300,1],[20087910,20247810,1],[20336740,20498680,1],[20586650,20805360,1],[20845890,21015020,1],[21096360,21261440,1],[21349650,21556060,1],[21603140,21750560,1],[21860110,22004820,1],[22119460,22312350,1],[22368630,22536040,1],[22614250,22757300,1],[22874170,23071480,1],[23118150,23278640,1],[23360650,23520910,1],[23594590,23815210,1],[23830880,23976170,1],[24086040,24870050,1],[24341490,25040250,1],[24572850,25336980,1],[24833890,25497810,1],[25082570,25646490,1],[25346250,25787790,1],[25589240,26060270,1],[25840510,26203420,1],[26100630,26348490,1],[26344190,26492460,1],[26594630,26774210,1],[26841340,26990430,1],[27083530,27230150,1],[27340440,27513210,1],[27600530,27745810,1],[27846860,28006620,1],[28092050,28281890,1],[28351770,28516890,1],[28603270,28767440,1]],"2026_07_27_morning":[[0,225430,1],[253970,400880,1],[491790,650670,1],[730110,928220,1],[977650,1121660,1],[1220620,1377920,1],[1491410,1674930,1],[1739910,1899800,1],[1979940,2139060,1],[2247340,2418340,1],[2496070,2643060,1],[2753100,2898730,1],[3007820,3178430,1],[3244840,3406860,1],[3490580,3637060,1],[3738200,3915860,1],[3976950,4122950,1],[4226770,4387820,1],[4474740,4682730,1],[4731180,4892630,1],[4986180,5129120,1],[5236310,5423690,1],[5487070,5645520,1],[5727480,5881720,1],[5983060,6165660,1],[6216780,6381500,1],[6475310,6619390,1],[6725110,6907950,1],[6962820,7131810,1],[7198200,7355490,1],[7459360,7665500,1],[7726520,7876090,1],[7990000,8160960,1],[8235800,8453700,1],[8495960,8653670,1],[8749450,8908270,1],[9001850,9218960,1],[9273020,9412250,1],[9530120,9673350,1],[9777390,9979460,1],[10019870,10162510,1],[10264530,10423650,1],[10517120,10726830,1],[10767320,10911000,1],[11019380,11161720,1],[11244800,11464030,1],[11513570,11677930,1],[11746640,11902140,1],[11982170,12203130,1],[12216650,12384120,1],[12475580,12635970,1],[12727020,12924780,1],[12966020,13108570,1],[13213300,13378570,1],[13451720,13672730,1],[13695440,13855370,1],[13947830,14108670,1],[14187820,14403740,1],[14431130,14592240,1],[14666010,14824950,1],[14899920,15099340,1],[15154590,15322930,1],[15403820,15545550,1],[15666040,15837650,1],[15895620,16053320,1],[16138290,16294820,1],[16384630,16572020,1],[16648190,16786010,1],[16917740,17060910,1],[17163170,17354870,1],[17406750,17568310,1],[17667530,17813980,1],[17919390,18088220,1],[18162840,18325440,1],[18412950,18555640,1],[18673190,18856330,1],[18922540,19086000,1],[19167680,19323000,1],[19429690,19645510,1],[19689800,19847710,1],[19925780,20088740,1],[20190130,20387550,1],[20444240,20585940,1],[20716410,20855830,1],[20980850,21153150,1],[21234980,21396640,1],[21481040,21623410,1],[21736210,21918860,1],[21986630,22127760,1],[22248210,22407930,1],[22496650,22725440,1],[22750600,22913140,1],[23008330,23169750,1],[23263730,23463320,1],[23521760,23680650,1],[23783490,23946470,1],[24040860,24235540,1],[24310230,24471260,1],[24575530,24739150,1],[24841330,25038380,1],[25094560,25245760,1],[25346060,25501740,1],[25594150,25772500,1],[25849400,25990700,1],[26109580,26275160,1],[26350290,26571640,1],[26589670,26754850,1],[26844730,27004370,1],[27096670,27280980,1],[27359910,28268230,1],[27610070,28428960,1],[27851710,28574480,1],[28085710,28855630,1],[28332460,28996920,1],[28593570,29150420,1]],"2026_07_28_evening":[[0,229330,1],[255320,399460,1],[491610,654630,1],[722810,946830,1],[977840,1138220,1],[1213240,1375750,1],[1470320,1674010,1],[1715380,1867510,1],[1955310,2112980,1],[2201580,2426240,1],[2446180,2601020,1],[2695590,2835710,1],[2923230,3110570,1],[3170200,3315130,1],[3413360,3553510,1],[3661740,3837210,1],[3920450,4064560,1],[4168530,4328180,1],[4398880,4616800,1],[4637820,4782240,1],[4869220,5010620,1],[5116780,5298240,1],[5378120,5521810,1],[5615610,5759040,1],[5867300,6042050,1],[6129800,6272670,1],[6383810,6528260,1],[6644780,6851130,1],[6899330,7041850,1],[7146290,7304010,1],[7401730,7605550,1],[7668020,7832890,1],[7922660,8093060,1],[8155660,8405460,1],[8428360,8590110,1],[8684910,8843950,1],[8919770,9115740,1],[9156080,9322390,1],[9394180,9537020,1],[9626700,9816270,1],[9868180,10031830,1],[10130360,10279650,1],[10392960,10566280,1],[10645270,10788730,1],[10894130,11034710,1],[11129750,11333020,1],[11376290,11523230,1],[11629230,11787910,1],[11870440,12086930,1],[12103420,12247420,1],[12374110,12543650,1],[12637940,12839270,1],[12872910,13020080,1],[13106880,13248960,1],[13340800,13529770,1],[13597190,13758860,1],[13844320,13997590,1],[14103210,14279320,1],[14350700,15268600,1],[14608830,15413670,1],[14870580,15569700,1],[15111420,15875030,1],[15358180,16021070,1],[15623160,16181680,1],[15865360,16324190,1],[16122230,16603210,1],[16392400,16749860,1],[16644800,16911950,1],[16891840,17077310,1],[17152720,17375200,1],[17396590,17538360,1],[17647980,17795180,1],[17906620,18084600,1],[18164350,18326840,1],[18417600,18577580,1],[18650230,18875220,1],[18914810,19057430,1],[19173880,19330510,1],[19411580,19626550,1],[19658830,19820600,1],[19911660,20074830,1],[20164080,20351620,1],[20419130,21323670,1],[20673060,21480650,1],[20917310,21622990,1],[21175470,21912760,1],[21445020,22052780,1],[21688910,22196630,1],[21942090,22358860,1],[22199280,22660460,1],[22449350,22824860,1],[22685690,22997910,1],[22944050,23137510,1],[23215630,23441910,1],[23469340,23628700,1],[23726630,23871360,1],[23971380,24147830,1],[24222430,24386240,1],[24455430,24615050,1],[24711400,24895680,1],[24966320,25125870,1],[25219130,25375770,1],[25476820,25687110,1],[25727150,25887220,1],[25988570,26153200,1],[26220990,26442650,1],[26468090,26613010,1],[26722400,27527900,1],[26977170,27680850,1],[27212630,27956450,1],[27469220,28098300,1],[27729230,28260430,1],[27972670,28422750,1],[28224210,28712070,1],[28465170,28869250,1],[28718320,29035510,1]],"2026_07_28_morning":[[0,239210,1],[244360,413350,1],[482250,642000,1],[729650,940020,1],[989610,1163090,1],[1246720,1406900,1],[1490730,1679280,1],[1730500,1901500,1],[1985040,2124490,1],[2258420,2428480,1],[2520910,2663940,1],[2778440,2918920,1],[3028420,3233420,1],[3289180,3450810,1],[3539880,3686300,1],[3803180,3992920,1],[4041120,4189870,1],[4291230,4440840,1],[4542480,4743910,1],[4802880,4955520,1],[5041580,5186120,1],[5302870,5488910,1],[5550100,5694670,1],[5790380,5952250,1],[6031160,6248710,1],[6302020,6464120,1],[6541090,6697920,1],[6795710,6970750,1],[7054290,7216880,1],[7304970,7465180,1],[7567730,7767750,1],[7818100,7962180,1],[8062040,8223020,1],[8314820,8510360,1],[8575570,8713180,1],[8821510,8983140,1],[9082050,9275810,1],[9321190,9480010,1],[9571900,9711840,1],[9838000,10031220,1],[10089390,10228850,1],[10336030,10492950,1],[10602600,10787320,1],[10843290,11004650,1],[11110040,11262920,1],[11368210,11554450,1],[11609500,11772800,1],[11874660,12018100,1],[12116280,12338020,1],[12361500,12510400,1],[12623180,12780820,1],[12855980,13076100,1],[13091500,13232740,1],[13344480,13506180,1],[13581250,13801420,1],[13828330,13981560,1],[14059610,14219380,1],[14323740,14518430,1],[14567240,14711570,1],[14827570,14978170,1],[15061980,15256780,1],[15305180,15479070,1],[15536730,15705790,1],[15801340,16007550,1],[16042910,16218890,1],[16306890,16450290,1],[16554270,16742720,1],[16787010,16931410,1],[17027570,17187350,1],[17268060,17460110,1],[17513880,17658670,1],[17766890,18605490,1],[18009960,18767390,1],[18266850,19057290,1],[18522190,19228630,1],[18782940,19395110,1],[19030640,19561130,1],[19280720,19841770,1],[19508300,20006050,1],[19742110,20207020,1],[19981450,20353240,1],[20215090,20630360,1],[20457140,20771490,1],[20711290,20935320,1],[20948900,21211200,1],[21196230,21369700,1],[21432710,21594810,1],[21682340,21872510,1],[21937870,22092220,1],[22194640,22353490,1],[22433400,22621390,1],[22693650,22850120,1],[22953460,23102110,1],[23205490,23388930,1],[23461130,24321630,1],[23697140,24480010,1],[23947530,24622300,1],[24203260,24913100,1],[24454550,25068310,1],[24701670,25233870,1],[24963250,25376640,1],[25237230,25658610,1],[25502430,25805280,1],[25757130,25961350,1],[26018490,26236140,1],[26278970,26440350,1],[26511430,26676150,1],[26765090,26953410,1],[27032850,27191340,1],[27288060,27469540,1],[27548610,27765470,1],[27803620,27973700,1],[28049990,28210410,1],[28301460,28506860,1],[28535830,28680960,1],[28783840,29633010,1]],"2026_07_29_evening":[[0,222230,1],[260930,405370,1],[493880,658730,1],[725680,947940,1],[977920,1141790,1],[1230410,1392890,1],[1485580,1682200,1],[1738340,1906300,1],[1985670,2148400,1],[2220860,2426870,1],[2476840,2643460,1],[2730280,2877430,1],[2996280,3195320,1],[3249900,3390430,1],[3505220,3666870,1],[3735550,3946280,1],[3999820,4158700,1],[4241920,4403750,1],[4498280,4948380,0],[4731960,5151020,1],[4986430,5302630,1],[5233150,5447820,1],[5483930,5753510,1],[5747440,5917830,1],[5997980,6167120,1],[6246830,6460380,1],[6487340,6657120,1],[6742170,6897310,1],[6995610,7172480,1],[7245670,7390030,1],[7501990,7659710,1],[7738700,7947490,1],[7981620,8146930,1],[8230100,8371650,1],[8471290,8673610,1],[8729360,8892810,1],[8978940,9132480,1],[9225520,9423160,1],[9464410,9610420,1],[9715640,9876980,1],[9980810,10176170,1],[10209570,10373400,1],[10457080,10603760,1],[10715070,10900830,1],[10958610,11103990,1],[11201410,11366470,1],[11459610,11643220,1],[11719470,11877270,1],[11966860,12130380,1],[12224470,12409190,1],[12459500,12606910,1],[12723210,12871200,1],[12989850,13162240,1],[13232080,13401970,1],[13474970,13620500,1],[13721200,13922170,1],[13981500,14124300,1],[14230970,14395690,1],[14474120,14694510,1],[14729430,14870400,1],[14965600,15108930,1],[15232200,15408680,1],[15470040,15612420,1],[15708310,15872150,1],[15971670,16165860,1],[16239200,16404990,1],[16502090,16650550,1],[16751300,16943650,1],[17009410,17168860,1],[17261980,17407510,1],[17500140,17705140,1],[17775100,17920400,1],[18031720,18196870,1],[18266400,18489190,1],[18498440,18661350,1],[18738180,18909090,1],[18992670,19201900,1],[19253230,19418770,1],[19498300,19662070,1],[19744970,19948780,1],[20000820,20157620,1],[20229500,20395470,1],[20478080,20687350,1],[20728520,20892440,1],[20977570,21123620,1],[21231960,22169500,1],[21487530,22315230,1],[21738380,22455330,1],[21977000,22595520,1],[22229300,22871060,1],[22473280,23019890,1],[22714340,23166050,1],[22960460,23308670,1],[23195540,23582230,1],[23445250,23751730,1],[23713920,23911610,1],[23953910,24192570,1],[24214130,24372060,1],[24459540,24606940,1],[24704470,24893070,1],[24953230,25118400,1],[25199320,25358730,1],[25433300,25665680,1],[25679660,25847790,1],[25926280,26089620,1],[26176320,26385730,1],[26427550,26585880,1],[26684080,26823960,1],[26928490,27838350,1],[27190510,27978740,1],[27439480,28133770,1],[27673350,28275180,1],[27923920,28561170,1],[28185700,28728710,1],[28436030,28897800,1],[28700700,29043190,1]],"2026_07_29_morning":[[0,197660,1],[249080,413770,1],[512230,650550,1],[771060,940260,1],[1019120,1158940,1],[1289980,1443120,1],[1536330,1757250,1],[1783720,1929950,1],[2044730,2187030,1],[2301340,2472580,1],[2558880,2717900,1],[2812350,2952770,1],[3059210,3258780,1],[3300650,3444200,1],[3565020,3719870,1],[3796970,3999900,1],[4042180,4182250,1],[4297580,4457530,1],[4556260,4747250,1],[4799140,4959470,1],[5062890,5205710,1],[5297020,5502520,1],[5541350,5708760,1],[5792040,5949560,1],[6060890,6240900,1],[6308890,6449870,1],[6544260,6702990,1],[6781870,6974560,1],[7034290,7198540,1],[7283640,7438590,1],[7523260,7740400,1],[7785790,7925920,1],[8054710,8216510,1],[8304130,8519090,1],[8556540,8697680,1],[8821240,8993750,1],[9065460,9277030,1],[9309680,9473730,1],[9545880,9701770,1],[9807540,9996280,1],[10081260,10225120,1],[10318280,10459070,1],[10567190,10762170,1],[10816120,10980290,1],[11046570,11200340,1],[11305970,11507020,1],[11555910,11695860,1],[11823950,11989520,1],[12065400,12283430,1],[12313810,12457640,1],[12574450,12746750,1],[12816470,13034000,1],[13049460,13189240,1],[13301060,13461130,1],[13546690,13754410,1],[13802310,13967080,1],[14061730,14204470,1],[14316270,14502570,1],[14564390,14708960,1],[14815480,14975850,1],[15078190,15253730,1],[15318810,15466540,1],[15553490,15696110,1],[15799250,15986900,1],[16052790,16215270,1],[16297320,16442970,1],[16553750,16721460,1],[16800600,16953080,1],[17052600,17201030,1],[17319900,17492210,1],[17549690,17693260,1],[17786270,17931670,1],[18038480,18238490,1],[18289570,18442920,1],[18551070,18721140,1],[18811990,19029140,1],[19056510,19215110,1],[19296690,19449360,1],[19549930,19744370,1],[19808510,19952840,1],[20051180,20211400,1],[20315260,20489150,1],[20564380,20725510,1],[20802250,20949830,1],[21035910,21253730,1],[21283220,21442280,1],[21550640,21689780,1],[21797520,21986220,1],[22048470,22206690,1],[22296860,22459190,1],[22554130,22749060,1],[22803580,22958070,1],[23060370,23200480,1],[23302250,23501740,1],[23564050,23707130,1],[23793520,23953820,1],[24039890,24232010,1],[24290370,24425740,1],[24556460,24710290,1],[24802460,24993700,1],[25065980,25230590,1],[25322280,25462870,1],[25556570,25733570,1],[25802080,25949700,1],[26050560,26192490,1],[26279220,26485010,1],[26532270,26698880,1],[26788190,26945380,1],[27038170,27220650,1],[27291080,27435250,1],[27534010,27692630,1],[27782790,27970650,1],[28020360,28161860,1],[28253630,28412950,1],[28490290,28690690,1],[28740710,28893560,1]],"2026_07_30_morning":[[0,496070,0],[356400,660360,1],[607390,819170,1],[852650,4261180,0],[1116620,4424810,1],[1377060,4566720,1],[1628800,4845510,1],[1877160,5014810,1],[2115490,5158600,1],[2370950,5306020,1],[2620210,5582790,1],[2865000,5743040,1],[3103220,5901320,1],[3353130,6056310,1],[3601310,6330920,1],[3865390,6493690,1],[4351920,6651990,1],[4599890,6808460,1],[4851110,7101200,1],[5107720,7264100,1],[5368160,7405680,1],[5621280,7557460,1],[5892910,7852020,1],[6139680,7997760,1],[6398730,8154070,1],[6637540,8316440,1],[6886980,8591200,1],[7138740,8752420,1],[7386370,8893280,1],[7643650,9055510,1],[7908980,9348240,1],[8162780,9503630,1],[8410680,9665540,1],[8667020,9804500,1],[8908730,10095370,1],[9162820,10236070,1],[9434110,10373450,1],[9681100,10534470,1],[9946720,10835050,1],[10184690,10975640,1],[10430420,11114150,1],[10667010,11270360,1],[10907570,11555660,1],[11150530,11701480,1],[11381640,11877820,1],[11613610,12020780,1],[11858370,12300650,1],[12109260,12440180,1],[12346460,12595610,1],[12592720,12750250,1],[12841960,13051240,1],[13095610,13236000,1],[13359590,13516440,1],[13598370,13824100,1],[13859550,14024470,1],[14111270,14271280,1],[14345020,14593060,1],[14607240,14749740,1],[14839040,14980560,1],[15082190,15280770,1],[15352720,15506940,1],[15602710,15747290,1],[15855950,16045760,1],[16116870,16261780,1],[16377640,17163380,1],[16637580,17322430,1],[16889900,17622020,1],[17135230,17762130,1],[17391070,17916290,1],[17654410,18074570,1],[17920680,18354530,1],[18180140,18497270,1],[18419940,18638100,1],[18667630,18951300,1],[18906400,19091740,1],[19154470,19300260,1],[19417630,19592730,1],[19677020,19844850,1],[19918350,20060940,1],[20151660,20356000,1],[20397950,20539040,1],[20634060,20806200,1],[20890180,21087540,1],[21150930,21291370,1],[21407860,21584890,1],[21666700,21863530,1],[21916540,22077840,1],[22155350,22989670,1],[22391590,23132650,1],[22631580,23418500,1],[22896290,23559860,1],[23149930,23703060,1],[23392910,23857500,1],[23632730,24155930,1],[23895290,24302620,1],[24145800,24446790,1],[24375880,24605310,1],[24629910,24900390,1],[24880800,25044440,1],[25146720,25315830,1],[25397130,25599880,1],[25645450,25805300,1],[25885250,26045890,1],[26152370,26328370,1],[26386620,26549820,1],[26640040,26784540,1],[26880050,27088050,1],[27120010,27274940,1],[27351390,27494620,1],[27581090,27792670,1],[27817400,28715540,1],[28075340,28861140,1],[28324200,29006940,1],[28584070,29172140,1]],"2026_07_31_evening":[[0,208810,1],[245160,415670,1],[494880,649260,1],[754280,936820,1],[1023550,1176360,1],[1270790,1425480,1],[1525400,1744090,1],[1781880,1950290,1],[2035020,2208130,1],[2294320,2511020,1],[2549000,2718420,1],[2789080,2946770,1],[3046260,3245990,1],[3286590,3436390,1],[3545480,3710000,1],[3801260,4009430,1],[4059900,4206750,1],[4306240,4472170,1],[4576720,4784390,1],[4836540,5005050,1],[5092940,5242080,1],[5337580,5542880,1],[5588000,5738330,1],[5843180,5996930,1],[6108270,6567570,0],[6346490,6721180,1],[6592340,6892550,1],[6848790,7058550,1],[7101200,7372210,1],[7360130,7539190,1],[7596390,7750570,1],[7847510,8052300,1],[8107820,8261200,1],[8361850,8526990,1],[8627600,8829340,1],[8865910,9016600,1],[9117420,9267830,1],[9385000,9581190,1],[9647580,9797800,1],[9912570,10083830,1],[10161560,10379680,1],[10405630,10566440,1],[10668110,10817010,1],[10925680,11127890,1],[11184650,11333330,1],[11440990,11612760,1],[11706250,11919490,1],[11960120,12120460,1],[12203880,12374670,1],[12466540,12660790,1],[12707350,12859710,1],[12965550,13117650,1],[13221800,13403610,1],[13463070,13620690,1],[13709520,13872880,1],[13948680,14185230,1],[14196210,14365380,1],[14442470,14610600,1],[14702590,14894840,1],[14946290,15116940,1],[15196530,15347730,1],[15441650,15656830,1],[15684330,15833000,1],[15948230,16099300,1],[16200890,16415640,1],[16453250,16623220,1],[16706720,16870840,1],[16937900,17164800,1],[17182660,17328120,1],[17420130,17576670,1],[17662840,17873070,1],[17919150,18072650,1],[18158060,18312320,1],[18412360,18612760,1],[18683200,18831530,1],[18915900,19084690,1],[19153670,19371240,1],[19396290,19544240,1],[19648750,19822380,1],[19917680,20126550,1],[20163840,20313520,1],[20417850,20591570,1],[20676930,20882280,1],[20904360,21078930,1],[21173340,22046790,1],[21425330,22216620,1],[21679890,22519260,1],[21923560,22673160,1],[22172110,22825840,1],[22423560,22996270,1],[22675300,23314090,1],[22924840,23478540,1],[23174140,23647550,1],[23421270,23816070,1],[23673570,24123970,1],[23921180,24276690,1],[24165240,24447250,1],[24431440,24596170,1],[24694930,24897940,1],[24946350,25112090,1],[25207770,25362060,1],[25465960,25647160,1],[25720430,25875350,1],[25971870,26122270,1],[26209970,26422180,1],[26476330,26646460,1],[26742400,26895740,1],[27003740,27190040,1],[27236220,27381820,1],[27498960,28357900,1],[27756140,28522590,1],[28009120,28824400,1],[28252370,28999730,1],[28508280,29153320,1],[28758100,29304050,1]],"2026_07_31_morning":[[0,205790,1],[239310,382240,1],[507840,671010,1],[766770,963890,1],[1016330,1180340,1],[1269050,1420610,1],[1511650,1713720,1],[1753010,1898170,1],[1991120,2156890,1],[2232410,2467820,1],[2478770,2648760,1],[2738430,2887410,1],[2977860,3207430,1],[3219050,3396650,1],[3474160,3650340,1],[3733640,3953660,1],[3979870,4156880,1],[4225420,4399910,1],[4470590,4727420,1],[4716120,4895940,1],[4960480,5121770,1],[5200460,5427790,1],[5454290,5610810,1],[5709300,5863140,1],[5969360,6173660,1],[6224160,6383480,1],[6490960,6646370,1],[6749000,6968060,1],[7010990,7167710,1],[7258410,7408140,1],[7513060,7729800,1],[7757640,7923570,1],[8007080,8183150,1],[8259580,8519060,1],[8499720,8689600,1],[8741440,8895640,1],[8985330,9196440,1],[9252920,9407220,1],[9498620,9673530,1],[9769310,10012950,1],[10017380,10177370,1],[10280580,10425230,1],[10537960,10707250,1],[10811250,10958070,1],[11063580,11220080,1],[11316060,11510110,1],[11569680,11725710,1],[11830840,11977530,1],[12093680,12279990,1],[12345680,12493000,1],[12604580,12772240,1],[12839800,13066100,1],[13080500,13245900,1],[13323910,13467880,1],[13570920,13763900,1],[13811120,13974910,1],[14074840,14242540,1],[14313280,14793930,0],[14584710,14973800,1],[14836510,15156940,1],[15085780,15315820,1],[15324510,15643190,1],[15576730,15804480,1],[15813020,15976260,1],[16041940,16304670,1],[16278880,16485480,1],[16529730,16690790,1],[16792590,16990390,1],[17043240,17215340,1],[17284880,17450420,1],[17533260,17783260,1],[17774360,17962270,1],[18019060,18179790,1],[18270320,18503100,1],[18522850,18708590,1],[18785130,18931970,1],[19034940,19225610,1],[19277190,19432820,1],[19530230,19693630,1],[19772040,19991310,1],[20019910,20159960,1],[20265370,20422910,1],[20497170,20706920,1],[20759770,20924850,1],[21005680,21149220,1],[21253090,21447790,1],[21501110,21643950,1],[21755230,21919860,1],[22007110,22197700,1],[22264260,22696550,0],[22520800,23264900,0],[22769010,23426100,1],[23033300,23584780,1],[23273950,23730460,1],[23524620,23995400,1],[23776680,24158980,1],[24006470,24322240,1],[24241890,24466700,1],[24482840,24741710,1],[24737350,24906710,1],[24971160,25143470,1],[25237040,25419620,1],[25500210,25673680,1],[25753850,25934710,1],[26009180,26240320,1],[26270040,26439930,1],[26505370,26676720,1],[26758790,26974410,1],[27017870,27167490,1],[27282590,27447500,1],[27538570,27734190,1],[27789270,27939080,1],[28033880,28199340,1],[28294070,28516360,1],[28565230,28717230,1]]};
+// SPDX-License-Identifier: Apache-2.0
+"use strict";
+const z = document.documentElement.lang.startsWith("zh");
+const t = (a, b) => (z ? a : b);
+const $ = (id) => document.getElementById(id);
+const set = (id, s) => ($(id).textContent = s);
+const el = (tag, text, cls = "") => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const action = (name, fn, cls = "link") => {
+  const b = el("button", name, cls);
+  b.type = "button";
+  b.onclick = fn;
+  return b;
+};
+const pad = (n) => String(n).padStart(2, "0");
+const time = (n) =>
+  pad(Math.floor(n / 3600000)) +
+  ":" +
+  pad(Math.floor(n / 60000) % 60) +
+  ":" +
+  pad(Math.floor(n / 1000) % 60) +
+  "." +
+  String(n % 1000).padStart(3, "0");
+const interval = (r) => time(r.s) + " → " + time(r.e);
+const fmt = (n) => String(Math.round(n * 1000) / 1000);
+const A = HourMeter;
+const home = "https://tryu-ai.github.io/robot-queue-replay/hour/";
+const url = home + (z ? "zh/" : "");
+function save(file, bytes, mime = "text/csv;charset=utf-8") {
+  const a = el("a");
+  a.href = URL.createObjectURL(new Blob([bytes], { type: mime }));
+  a.download = file;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+}
+const stamp = (k) =>
+  k.slice(5, 10).replace("_", "/") + " " + (k.endsWith("morning") ? t("早班", "AM") : t("晚班", "PM"));
+const lab = Object.fromEntries(Object.entries(LAB).map(([k, v]) => [k, A.measure(v, 8)]));
+const july = "2026_07_30_morning";
+const list = Object.keys(lab).sort(
+  (a, b) => a.slice(0, 10).localeCompare(b.slice(0, 10)) || b.localeCompare(a),
+);
+let active = july;
+function paintStory() {
+  const v = $("sec").valueAsNumber,
+    s = 780000 + v,
+    r = lab[july].windowAt(s);
+  set("chosen", interval(r));
+  set("n", r.count);
+  $("sec").setAttribute(
+    "aria-valuetext",
+    interval(r) + t("，成功 " + r.count + " 次", ", " + r.count + " successful"),
+  );
+  $("rail").style.setProperty("--p", v / 600 + "%");
+  document.querySelector(".hero").classList.toggle("hit", r.count > 0);
+  for (const b of document.querySelectorAll("[data-start]"))
+    b.setAttribute("aria-pressed", String(+b.dataset.start === v));
+  const cells = [
+    [t("新请求", "Arrivals"), r.arrivals],
+    [t("失败", "Failed"), r.failed],
+    [t("终点未结", "Open at end"), r.left],
+  ];
+  $("flow").replaceChildren(
+    ...cells.map(([name, value]) => {
+      const n = el("div");
+      n.append(el("span", name), el("b", value));
+      return n;
+    }),
+  );
+  const first = 819170 - s,
+    second = 4424810 - r.e;
+  const status = (id, diff, before) => {
+    const inside = before ? diff > 0 : diff <= 0;
+    $(id).classList.toggle("on", inside);
+    const seconds = fmt(Math.abs(diff) / 1000);
+    let msg;
+    if (before)
+      msg =
+        diff === 0
+          ? t("与起点重合", "At the left edge")
+          : diff > 0
+            ? t("起点后 " + seconds + " 秒", seconds + " s after start")
+            : t("起点前 " + seconds + " 秒", seconds + " s before start");
+    else
+      msg =
+        diff === 0
+          ? t("与终点重合", "At the right edge")
+          : diff > 0
+            ? t("终点后 " + seconds + " 秒", seconds + " s after end")
+            : t("终点前 " + seconds + " 秒", seconds + " s before end");
+    set(id, (inside ? t("计入", "Included") : t("不计", "Excluded")) + " · " + msg);
+  };
+  status("before", first, true);
+  status("after", second, false);
+}
+$("sec").oninput = paintStory;
+for (const b of document.querySelectorAll("[data-start]"))
+  b.onclick = () => {
+    $("sec").value = b.dataset.start;
+    paintStory();
+  };
+function labCSV(k) {
+  save("moroop-" + k + ".csv", A.csv(LAB[k]));
+}
+$("exampleCsv").onclick = () => labCSV(july);
+const namedRules = () => [
+  t("整班平均", "Shift mean"),
+  t("每个整点小时", "Every fixed hour"),
+  t("任意连续一小时", "Any rolling hour"),
+];
+function votes(r, q) {
+  return [r.day.count >= r.hours * q, r.minFixed >= q, r.min >= q];
+}
+function exposure(a) {
+  const { duration, low, rolling } = a;
+  if (!duration) return t("只有一个合法起点。", "Only one legal start.");
+  if (rolling) return t("所有合法起点都达标。", "Every legal start meets the target.");
+  if (!low)
+    return t(
+      "只有最后一个合法起点未达标，持续长度为零。",
+      "Only the final start misses. It has zero duration.",
+    );
+  const pct = (100 * low) / duration;
+  const share = pct < 0.01 ? "<0.01%" : pct > 99.99 && pct < 100 ? ">99.99%" : fmt(pct) + "%";
+  return t(
+    "看所有可选起点，未达标区间共 " +
+      fmt(low / 1000) +
+      " 秒，占起点范围的 " +
+      share +
+      "。这不是停机时长。",
+    "Starts below target span " +
+      fmt(low / 1000) +
+      " s, " +
+      share +
+      " of the possible start-time range. This is not downtime.",
+  );
+}
+function assess(block, w, q, rolling) {
+  const shortage = Math.max(0, q - w.count),
+    impossible = Math.max(0, q - w.available);
+  block.replaceChildren();
+  const head = el(
+    "strong",
+    rolling
+      ? t("最少的一小时 · 首次出现", "First slowest hour")
+      : t("第 " + (1 + w.s / A.L) + " 小时", "Hour " + (1 + w.s / A.L)),
+  );
+  block.append(head, el("span", interval(w), "mono"));
+  block.append(
+    el(
+      "p",
+      t(
+        "期初有 " +
+          w.stock +
+          " 单，加新到 " +
+          w.arrivals +
+          " 单，共 " +
+          w.available +
+          " 单。成功 " +
+          w.count +
+          "，失败 " +
+          w.failed +
+          "，终点还有 " +
+          w.left +
+          " 单未结。",
+        w.stock +
+          " open at start + " +
+          w.arrivals +
+          " arrivals = " +
+          w.available +
+          " available. " +
+          w.count +
+          " succeeded, " +
+          w.failed +
+          " failed and " +
+          w.left +
+          " remained open.",
+      ),
+    ),
+  );
+  const finding = !shortage
+    ? t("达到 " + q + " 单门槛。", "Meets the target of " + q + ".")
+    : impossible
+      ? t(
+          "少 " +
+            shortage +
+            " 单。按起点在手量和实际到达量，即便全部成功也至少少 " +
+            impossible +
+            " 单。",
+          "Short by " +
+            shortage +
+            ". Even instant completion of all available requests leaves a gap of " +
+            impossible +
+            ".",
+        )
+      : t(
+          "少 " + shortage + " 单。可用请求数量足够，尚不能判断是否来得及完成或应由谁负责。",
+          "Short by " +
+            shortage +
+            ". The count of available requests does not tell us if they could finish in time or who was responsible.",
+        );
+  block.append(el("p", finding));
+}
+function summary(node, r, q, key) {
+  const labMode = !!key,
+    stats = r.target(q);
+  node.replaceChildren();
+  const heading = el("div", undefined, "smallrow");
+  const title = labMode ? stamp(key) : t("本机结果", "Local results");
+  heading.append(el("h3", title));
+  if (labMode) heading.append(action(t("本班 CSV ↓", "Shift CSV ↓"), () => labCSV(key)));
+  else heading.append(action(t("导出复核表 ↓", "Export review ↓"), () => exportSummary(r, q)));
+  node.append(heading);
+  if (!labMode) {
+    const labels = namedRules(),
+      out = votes(r, q);
+    node.append(
+      el(
+        "p",
+        labels.map((s, i) => s + " " + (out[i] ? t("通过", "pass") : t("未过", "miss"))).join(" · "),
+      ),
+    );
+  }
+  const detail = t(
+    "平均 " +
+      fmt(r.day.count / r.hours) +
+      " 单，整点最低 " +
+      r.minFixed +
+      "，滑动最低 " +
+      r.min +
+      "。每分钟查一次得到的最低数是 " +
+      r.grid +
+      "。",
+    "Mean " +
+      fmt(r.day.count / r.hours) +
+      " per hour. Fixed low " +
+      r.minFixed +
+      ", rolling low " +
+      r.min +
+      ". Checking every minute gives a low of " +
+      r.grid +
+      ".",
+  );
+  node.append(
+    el("p", detail),
+    el("p", t("逐小时成功数 · 选一格检查", "Successful closes by hour · select a cell"), "note"),
+  );
+  const strip = el("div", undefined, "bars"),
+    box = el("div", undefined, "focusbox");
+  const live = el("div");
+  live.setAttribute("aria-live", "polite");
+  const worst = action(t("回到最少的一小时", "Show the slowest hour"), () => pick(-1));
+  const pick = (idx) => {
+    const restore = idx === -1 && document.activeElement === worst;
+    for (const [i, b] of [...strip.children].entries())
+      b.setAttribute("aria-pressed", String(idx === i));
+    worst.hidden = idx === -1;
+    assess(live, idx === -1 ? r.windowAt(r.at) : r.fixed[idx], q, idx === -1);
+    if (restore) live.focus();
+  };
+  for (const [i, w] of r.fixed.entries()) {
+    const b = action(undefined, () => pick(i), w.count < q ? "miss" : "");
+    b.append(
+      el("small", pad(i) + t(" 时", " h")),
+      el("span", String(w.count)),
+      el(
+        "span",
+        w.count >= q
+          ? t(" 单，达标", " successful, meets target")
+          : t(" 单，未达标", " successful, below target"),
+        "sr",
+      ),
+    );
+    strip.append(b);
+  }
+  live.tabIndex = -1;
+  box.append(live, worst);
+  node.append(strip, box);
+  pick(-1);
+  node.append(el("p", exposure(stats), "note"));
+  const spans = el("details", undefined, "ranges");
+  spans.append(
+    el("summary", t("具体哪些起点低于门槛？", "Which start times miss?")),
+    el(
+      "p",
+      stats.first === null
+        ? t("没有低于门槛的起点。", "No start misses this target.")
+        : t("第一个未达标窗口为 ", "The first miss is ") +
+            interval(r.windowAt(stats.first)) +
+            t(
+              "，成功 " + r.windowAt(stats.first).count + " 单。",
+              " with " + r.windowAt(stats.first).count + " successful.",
+            ),
+      "note",
+    ),
+    el(
+      "p",
+      t(
+        "下表按成功数不变的起点区间分行。左端均计入，仅最后一行计入右端。重叠窗口的缺口不能相加。",
+        "In the CSV, each row spans starts with the same number of successes. Left endpoints count. Only the final row includes its right endpoint. Gaps in overlapping windows cannot be summed.",
+      ),
+      "note",
+    ),
+    action(t("导出全部起点区间 ↓", "Export start ranges ↓"), () =>
+      exportRanges(r, q, labMode ? key : null),
+    ),
+  );
+  node.append(spans);
+  const tail = t(
+    "班内成功 " + r.day.count + "，失败 " + r.day.failed + "，班末未结 " + r.day.left + "。",
+    "The shift had " +
+      r.day.count +
+      " successful, " +
+      r.day.failed +
+      " failed and " +
+      r.day.left +
+      " open at end.",
+  );
+  node.append(el("p", tail, "note"));
+  if (!labMode)
+    node.append(
+      el(
+        "p",
+        t(
+          "导出文件包含计数、相对时间和门槛，请妥善保管。",
+          "The export contains counts, relative times and the target. Keep it private.",
+        ),
+        "note",
+      ),
+    );
+}
+function redraw() {
+  const q = +$("rate").value;
+  const ns = [0, 0, 0];
+  const labels = namedRules();
+  const info = [
+    t("总成功数 ÷ 8", "Successful closes ÷ 8"),
+    t("按班次起点切成 8 段", "Eight hours on the shift clock"),
+    t("检查所有能放下的窗口", "Check every possible start"),
+  ];
+  const rows = [];
+  let misses = 0,
+    shortJobs = 0;
+  for (const k of list) {
+    const r = lab[k],
+      v = votes(r, q),
+      x = r.target(q);
+    misses += x.misses;
+    shortJobs += x.underfed;
+    const row = el("tr"),
+      col = el("td");
+    const b = action(
+      stamp(k),
+      () => {
+        active = k;
+        for (const tr of $("cases").children) {
+          const btn = tr.querySelector("button");
+          tr.classList.toggle("active", btn === b);
+          btn.setAttribute("aria-pressed", String(btn === b));
+        }
+        summary($("labDetail"), r, q, k);
+        if (matchMedia("(max-width:820px)").matches) $("labDetail").scrollIntoView({ block: "start" });
+      },
+      "",
+    );
+    b.setAttribute("aria-pressed", String(k === active));
+    b.setAttribute("aria-controls", "labDetail");
+    col.append(b);
+    row.append(col);
+    row.classList.toggle("active", k === active);
+    for (const [i, num] of [r.day.count / r.hours, r.minFixed, r.min].entries()) {
+      if (v[i]) ns[i]++;
+      const td = el("td", fmt(num), v[i] ? "" : "low");
+      if (!v[i]) td.append(el("span", t(" 未过", " miss"), "sr"));
+      row.append(td);
+    }
+    rows.push(row);
+  }
+  $("cases").replaceChildren(...rows);
+  $("verdicts").replaceChildren(
+    ...ns.map((n, i) => {
+      const d = el("div");
+      d.append(el("span", labels[i]), el("b", n + " / 9"), el("small", info[i]));
+      return d;
+    }),
+  );
+  const gridPass = Object.values(lab).filter((r) => r.grid >= q).length;
+  set(
+    "minuteVerdict",
+    t(
+      "门槛为 " +
+        q +
+        " 时，按整分钟滑动有 " +
+        gridPass +
+        " 班通过，检查全部起点有 " +
+        ns[2] +
+        " 班通过。" +
+        (gridPass === ns[2] ? "开头的遗漏不改变此门槛的通过数。" : "7 月 30 日早班的判定发生了变化。"),
+      "At " +
+        q +
+        " per hour, " +
+        gridPass +
+        " shifts pass on a one-minute grid and " +
+        ns[2] +
+        " pass at every start. " +
+        (gridPass === ns[2]
+          ? "The opening example does not change this decision."
+          : "The July 30 AM decision changes."),
+    ),
+  );
+  set("switchRate", q === 1 ? t("对比门槛 12", "Compare at 12") : t("对比门槛 1", "Compare at 1"));
+  set(
+    "diff",
+    t(
+      "整点小时共 72 个，" +
+        misses +
+        " 个未达标。其中 " +
+        shortJobs +
+        " 个即使把在手和新来的请求都做完，数量也不够。上方反例固定为 7 月 30 日早班。",
+      "Of 72 fixed hours, " +
+        misses +
+        " missed. In " +
+        shortJobs +
+        " of these, even completing every available request would have been insufficient. The opening example always uses July 30 AM.",
+    ),
+  );
+  summary($("labDetail"), lab[active], q, active);
+}
+$("rate").onchange = redraw;
+$("switchRate").onclick = () => {
+  $("rate").value = $("rate").value === "1" ? "12" : "1";
+  redraw();
+};
+function exportRanges(r, q, example) {
+  const out = ["start_from_s,start_to_s,right_inclusive,duration_s,successes_in_60min,target,below"];
+  for (const [i, x] of r.spans.entries())
+    out.push(
+      [
+        A.sec(x.from),
+        A.sec(x.to),
+        +(i === r.spans.length - 1),
+        A.sec(x.to - x.from),
+        x.count,
+        q,
+        +(x.count < q),
+      ].join(","),
+    );
+  save((example ? "moroop-" + example : "local") + "-ranges.csv", out.join("\n") + "\n");
+}
+function exportSummary(r, q) {
+  const a = r.target(q);
+  const fixed = r.fixed.map((w, i) => ["fixed", i + 1, w]);
+  const rows = [
+    ["shift", 0, r.day],
+    ...fixed,
+    ["first_slowest", 0, r.windowAt(r.at)],
+    ["minute_check_low", 0, r.windowAt(r.gridAt)],
+  ];
+  const header =
+    "kind,hour,start_exclusive_s,end_inclusive_s,opening,arrivals,available,successes,failures,closing,target,shortfall,quantity_bound,starts_under_target_s,range_s";
+  const buf =
+    [
+      header,
+      ...rows.map(([type, i, w]) => {
+        const goal = type === "shift" ? q * r.hours : q;
+        return [
+          type,
+          i,
+          A.sec(w.s),
+          A.sec(w.e),
+          w.stock,
+          w.arrivals,
+          w.available,
+          w.count,
+          w.failed,
+          w.left,
+          goal,
+          Math.max(0, goal - w.count),
+          Math.max(0, goal - w.available),
+          type === "first_slowest" ? A.sec(a.low) : "",
+          type === "first_slowest" ? A.sec(a.duration) : "",
+        ].join(",");
+      }),
+    ].join("\n") + "\n";
+  save("shift-review.csv", buf);
+}
+const invented = [
+  [-13000, 12000, 1],
+  [900000, 1920000, 1],
+  [2420000, 3240000, 1],
+  [3150000, 3940000, 0],
+  [3480000, 4200000, 1],
+  [4900000, 4910000, 1],
+  [5600000, 6500000, 1],
+  [6900000, null, null],
+];
+const demo = A.csv(invented),
+  empty = $("local").firstElementChild.textContent;
+let version = 0,
+  loading = false,
+  source = "empty";
+const messages = {
+  limit: t("最多 4 MiB、50,000 行。", "Limit of 4 MiB and 50,000 rows."),
+  hours: t("班次时长须为 1 到 24 个整小时。", "Shift length must be 1 to 24 whole hours."),
+  target: t("每小时门槛须为 1 至 50,000 的整数。", "Enter a whole target from 1 to 50,000."),
+  time: t(
+    "时间填秒数，最多三位小数，去掉多余的前导零和空格。",
+    "Use seconds with up to 3 decimals, no padding or spaces.",
+  ),
+  result: t("结果填 1、0 或 open。", "Use 1, 0 or open."),
+  open: t("open 的第二列必须为空。", "Leave the close time empty for open."),
+  order: t(
+    "结单时间须大于零、不早于请求且不超出七天范围。",
+    "Close after zero, on or after release and within the seven-day extension.",
+  ),
+  release: t(
+    "请求不能晚于班末或早于班前七天。",
+    "Release must be no more than seven days before the shift and no later than shift end.",
+  ),
+  columns: t("每行应有三个字段，不能有空行。", "Exactly three fields per row, with no blank lines."),
+  header: t("首行必须是 ", "First line must be ") + A.HEADER,
+  empty: t("还没有数据行。", "No data rows."),
+  read: t(
+    "无法读入。请检查 UTF-8 编码和文件。",
+    "Could not read the file. Check UTF-8 encoding and file format.",
+  ),
+};
+function invalidate() {
+  version++;
+  loading = false;
+  $("run").disabled = false;
+  $("local").replaceChildren(el("div", empty, "empty"));
+  $("error").hidden = true;
+  set("error", "");
+  set("hint", t("修改后请重新复核。", "Recheck after editing."));
+}
+function errorView(e) {
+  invalidate();
+  $("error").hidden = false;
+  set(
+    "error",
+    (e.line ? t("第 " + e.line + " 行 · ", "Line " + e.line + " · ") : "") +
+      (messages[e.code] || messages.read),
+  );
+  set("hint", t("没有生成报告。", "No report generated."));
+}
+function evaluateShift() {
+  if (loading) return;
+  invalidate();
+  try {
+    const h = $("hours").valueAsNumber,
+      q = $("goal").valueAsNumber;
+    const raw = $("raw").value;
+    if (new TextEncoder().encode(raw).length > 4 * 1024 * 1024) throw { code: "limit" };
+    const records = A.parse(raw, h),
+      r = A.measure(records, h);
+    r.target(q);
+    summary($("local"), r, q, null);
+    set(
+      "hint",
+      (source === "example" ? t("虚构示例", "Fictional example") : t("本机输入", "Local input")) +
+        " · " +
+        records.length +
+        t(
+          " 个请求。已按输入计算，未检查漏单或重复。",
+          " total. Missing or duplicate requests cannot be detected.",
+        ),
+    );
+  } catch (e) {
+    errorView(e);
+  }
+}
+$("try").onclick = () => {
+  invalidate();
+  $("hours").value = 2;
+  $("goal").value = 3;
+  $("raw").value = demo;
+  source = "example";
+  evaluateShift();
+};
+$("model").onclick = () => save("example-2h-3-per-hour.csv", demo);
+$("load").onclick = () => $("file").click();
+$("run").onclick = evaluateShift;
+$("clear").onclick = () => {
+  invalidate();
+  $("raw").value = "";
+  $("file").value = "";
+  $("hours").value = 8;
+  $("goal").value = 12;
+  source = "empty";
+  set("hint", t("已清空本页输入和结果。", "Inputs and results cleared."));
+  $("raw").focus();
+};
+for (const id of ["raw", "hours", "goal"])
+  $(id).oninput = () => {
+    if (id === "raw") source = "text";
+    invalidate();
+  };
+$("file").onchange = async () => {
+  const f = $("file").files[0];
+  $("file").value = "";
+  if (!f) return;
+  invalidate();
+  source = "local";
+  $("raw").value = "";
+  loading = true;
+  set("hint", t("正在本机读取…", "Reading locally…"));
+  $("run").disabled = true;
+  const job = version;
+  try {
+    if (f.size > 4 * 1024 * 1024) throw { code: "limit" };
+    const buf = await f.arrayBuffer();
+    if (job !== version) return;
+    const s = new TextDecoder("utf-8", { fatal: true }).decode(buf);
+    const records = A.parse(s, $("hours").valueAsNumber);
+    $("raw").value = A.csv(records);
+    loading = false;
+    evaluateShift();
+  } catch (e) {
+    if (job === version) errorView(e);
+  }
+};
+window.addEventListener("dragover", (e) => e.preventDefault());
+window.addEventListener("drop", (e) => e.preventDefault());
+if (location.protocol === "file:") {
+  $("offline").hidden = true;
+  $("other").href = z ? home : home + "zh/";
+  $("other").append(" ↗");
+}
+paintStory();
+redraw();
+
+const BARCODE=["00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00001111111010101100111110010011111110000","00001000001010110100001001111010000010000","00001011101000100001110110001010111010000","00001011101011101011100010111010111010000","00001011101000101110010010000010111010000","00001000001001100010010110101010000010000","00001111111010101010101010101011111110000","00000000000010100000010010110000000000000","00001011011101011010110111010010010110000","00000010110111010010101110011011011110000","00001010011110000010110010011011110110000","00000100100111111111001100101111010000000","00001101011111001000001100100100110000000","00000111100100001100101001001001000100000","00001001011010011101111000101011110000000","00001000100100100100101111101110111000000","00000011011110001111001111011110111000000","00000001110010011111010011111010110010000","00001000101110011011010000100101101100000","00000001100100001101000000110110100110000","00001111001111000010001101010000011010000","00001000110111100111011000110111011010000","00000010001011010110110001110111000110000","00000101000110001000101010101101110110000","00001000011101011111110110111111110000000","00000000000010000111110100001000110000000","00001111111011110010000110011010100100000","00001000001010110100100001111000111000000","00001011101000010101010111111111101110000","00001011101010100110011000001001010010000","00001011101010111100010000101111011000000","00001000001000111011111110111011100010000","00001111111010110011110101010100101000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000","00000000000000000000000000000000000000000"];
+// SPDX-License-Identifier: Apache-2.0
+// Fixed public case only. Never draw local submissions or the current input.
+function drawCard(square) {
+  const canvas = el("canvas"),
+    w = (canvas.width = 1200),
+    h = (canvas.height = square ? 1440 : 630);
+  const g = canvas.getContext("2d");
+  const dark = "#0e302d",
+    white = "#fffef9",
+    mint = "#a7ebcb",
+    coral = "#ff9867",
+    pale = "#c0d9d0";
+  const sans = "'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif";
+  const mono = "'SF Mono',Menlo,Consolas,monospace";
+  const rect = (x, y, a, b, c) => {
+    g.fillStyle = c;
+    g.fillRect(x, y, a, b);
+  };
+  const text = (s, x, y, max, sz, color = white, weight = 650, align = "left", fam = sans) => {
+    g.font = weight + " " + sz + "px " + fam;
+    const width = g.measureText(s).width;
+    if (width > max) g.font = weight + " " + (sz * max) / width + "px " + fam;
+    g.fillStyle = color;
+    g.textAlign = align;
+    g.fillText(s, x, y, max);
+  };
+  function code(x, y, pix) {
+    const bits = BARCODE;
+    for (let a = 0; a < bits.length; a++)
+      for (let b = 0; b < bits.length; b++)
+        rect(x + pix * b, y + pix * a, pix, pix, bits[a][b] === "1" ? dark : "#fff");
+  }
+  rect(0, 0, w, h, dark);
+  rect(62, 55, 9, 24, coral);
+  rect(77, 43, 9, 36, mint);
+  rect(92, 51, 9, 28, mint);
+  text("Robot Queue Replay", 118, 78, 440, 35, white);
+  text(
+    t("7 月 30 日早班   /   单台实验室机器人", "JUL 30 AM   /   ONE LAB ROBOT"),
+    1138,
+    74,
+    560,
+    24,
+    mint,
+    650,
+    "right",
+  );
+  if (square) {
+    text(t("每分钟查一次，", "Check every minute."), 60, 216, 1080, 91);
+    text(t("还会漏掉整整一小时？", "Still miss a full hour?"), 60, 325, 1080, 89);
+    text(
+      t(
+        "从班次起点开始，每个整分钟都向后看 60 分钟。",
+        "At each whole minute, look forward 60 minutes.",
+      ),
+      63,
+      407,
+      1070,
+      38,
+      pale,
+      510,
+    );
+    text(
+      t("421 次检查，每次都至少有一单成功。", "All 421 checks see at least one successful close."),
+      63,
+      463,
+      1070,
+      38,
+      pale,
+      510,
+    );
+    rect(62, 522, 1076, 2, "#38655c");
+    text(
+      t("起点只挪几十秒   /   三个等长窗口", "Three equal windows. Only the start moves."),
+      63,
+      598,
+      1070,
+      32,
+      mint,
+      600,
+    );
+  } else {
+    text(
+      t("每分钟查一次，怎么还会漏掉一小时？", "How can a check every minute miss a whole hour?"),
+      60,
+      180,
+      1080,
+      66,
+    );
+    text(
+      t(
+        "421 次整分钟检查，每次向后看 60 分钟，都能看到成功结单。",
+        "All 421 hour-long checks made on the minute see a successful close.",
+      ),
+      62,
+      244,
+      1070,
+      33,
+      pale,
+      530,
+    );
+  }
+  const ypos = square ? 658 : 296;
+  const cases = [
+    ["00:13:00.000", "01:13:00.000", 1],
+    ["00:13:39.170", "01:13:39.170", 0],
+    ["00:14:00.000", "01:14:00.000", 1],
+  ];
+  for (const [i, [a, b, count]] of cases.entries()) {
+    const mid = i === 1,
+      y = ypos + i * (square ? 99 : 67),
+      tone = mid ? coral : mint;
+    if (mid) rect(61, y - 9, 1077, square ? 88 : 62, "#254741");
+    text(a, 84, y + (square ? 48 : 34), 355, square ? 38 : 33, white, 600, "left", mono);
+    text("→", 429, y + (square ? 48 : 35), 86, 38, pale);
+    text(b, 521, y + (square ? 48 : 34), 349, square ? 38 : 33, white, 600, "left", mono);
+    text(
+      count + t(" 次成功", count ? " success" : " successes"),
+      1100,
+      y + (square ? 50 : 35),
+      220,
+      square ? 43 : 37,
+      tone,
+      720,
+      "right",
+    );
+  }
+  if (square) {
+    rect(62, 964, 1076, 2, "#38655c");
+    text(t("相邻两次成功结单相隔", "Time between the two successes"), 63, 1046, 790, 36, pale, 530);
+    text(t("60 分 05.640 秒", "60 min 05.640 s"), 59, 1152, 817, 92, coral);
+    text(
+      t("没有成功结单，不能据此认定停机。", "Zero successes alone cannot establish downtime."),
+      63,
+      1229,
+      818,
+      34,
+      white,
+      520,
+    );
+    code(1138 - 5 * BARCODE.length, 1034, 5);
+    text(t("扫码拖动时间窗", "Try the timeline"), 1138, 1283, 270, 24, mint, 600, "right");
+    text(
+      t(
+        "左开右闭 · 实验室导航，程序生成请求。起点按班次相对时间表示。",
+        "Start excluded, end included. Generated requests, measured lab navigation.",
+      ),
+      62,
+      1333,
+      1072,
+      26,
+      pale,
+      500,
+    );
+    text(
+      "Jan-Felix Klein · MoRoOp 1.0.1 · doi.org/10.71775/kth.vx0cq-w7h93 · CC BY 4.0",
+      62,
+      1382,
+      1070,
+      24,
+      pale,
+      550,
+    );
+  } else {
+    text(
+      t(
+        "相邻两次成功结单相隔 60 分 05.640 秒 · 左开右闭",
+        "60 min 05.640 s between successes · Start excluded, end included",
+      ),
+      63,
+      553,
+      1074,
+      33,
+      coral,
+    );
+    text(
+      "Jan-Felix Klein · MoRoOp 1.0.1 · doi.org/10.71775/kth.vx0cq-w7h93 · CC BY 4.0",
+      63,
+      600,
+      1072,
+      22,
+      pale,
+      550,
+    );
+  }
+  return canvas;
+}
+$("card").onclick = () => {
+  drawCard(true).toBlob((blob) => {
+    if (!blob) {
+      set("notice", t("图片创建失败。", "Could not create the image."));
+      return;
+    }
+    save("one-hour-" + (z ? "zh" : "en") + ".png", blob, "image/png");
+  }, "image/png");
+};
+</script>
+</body>
+</html>

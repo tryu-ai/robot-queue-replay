@@ -58,6 +58,8 @@ function localize(){
  put('language',T('中文','English'));
  put('deadline',T('Also try · 99.2% successful but only 80.9% on time →','另一项实验 · 成功率 99.2%，为什么准时成功率只有 80.9%？→'));
  $('deadline').href='deadline/index.html'+(zh?'#zh':'#en');
+ put('hour',T('Every minute checked. One whole hour missed? →','每分钟查一次，怎么还会漏掉一小时？ →'));
+ $('hour').href='hour/'+(zh?'zh/':'')+'index.html';
  put('fleet',T('12 vs 16 · Replay both fleets on the same orders →','12 台对 16 台 · 同一批订单，两支车队并排回放 →'));
  $('fleet').href='fleet/index.html'+(zh?'#zh':'#en');
  $('modes').setAttribute('aria-label',T('Data source','数据来源'));

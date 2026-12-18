@@ -1,0 +1,2308 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kXGRUhC4ZNyIaht4YKY69+N9yYRJbO20Z++KZOdCp6s='; img-src data:; style-src 'sha256-Zrv1AAKnAf8NqNZRRn1qh4yylFGLLBp7+IyX9/TVdWo='; worker-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-queue-replay/carts/">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-queue-replay/carts/">
+<link rel="alternate" hreflang="zh" href="https://tryu-ai.github.io/robot-queue-replay/carts/zh/">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Can 219 successful placements tell you how many carts had no exceptions? Move the flags, then check a pair of local CSVs.">
+<meta property="og:title" content="Fifteen Carts · 219 successes, two different outcomes">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-queue-replay/carts/cover.png">
+<title>Fifteen Carts · A puzzle from the Atlas factory trial</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #102f38;
+  --sub: #395865;
+  --paper: #f6f6ef;
+  --warm: #fffef7;
+  --edge: #b0c4c0;
+  --red: #b72930;
+  --ochre: #f28a12;
+  --blue: #11465c;
+  --mint: #12614e;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --sans:
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC",
+    "Microsoft YaHei", Arial, sans-serif;
+  color-scheme: light;
+}
+body {
+  background: var(--paper);
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.52 var(--sans);
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+a,
+.textlinks button {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  font-weight: 650;
+}
+a:hover,
+.textlinks button:hover {
+  color: #005faf;
+}
+button,
+input {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.scroller:focus-visible {
+  outline: 3px solid #2865c7;
+  outline-offset: 4px;
+  z-index: 3;
+}
+h1:focus,
+h2:focus {
+  outline: none;
+}
+.sheet {
+  width: min(1160px, 93%);
+  margin-inline: auto;
+}
+.top,
+.brand,
+nav,
+footer,
+.register,
+.legend,
+.slip,
+.textlinks,
+.eyebrow,
+.reporthead {
+  display: flex;
+  align-items: center;
+}
+.top {
+  height: 70px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ink);
+}
+.brand {
+  gap: 10px;
+  letter-spacing: -0.045em;
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  color: #0b303b;
+}
+:lang(zh-CN) .brand {
+  letter-spacing: 0.05em;
+  font-size: 20px;
+}
+.brand svg {
+  fill: currentColor;
+}
+nav {
+  gap: 26px;
+  font-size: 15px;
+}
+nav a {
+  padding: 9px 0;
+}
+#language {
+  font: 700 14px/1.25 var(--mono);
+  text-decoration: none;
+  border: 1px solid var(--sub);
+  padding: 8px 11px;
+  border-radius: 4px;
+}
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: end;
+  margin: clamp(24px, 3.6vw, 54px) 0 26px;
+}
+.eyebrow,
+.register,
+#kind {
+  font: 700 12px/1.4 var(--mono);
+  letter-spacing: 0.065em;
+  color: var(--sub);
+  text-transform: uppercase;
+}
+.rule {
+  width: 35px;
+  height: 11px;
+  background: repeating-linear-gradient(
+    115deg,
+    #d86b18 0 4px,
+    transparent 4px 7px
+  );
+  margin-right: 10px;
+  flex: none;
+}
+.slash {
+  margin: 0 9px;
+  color: #829894;
+}
+h1 {
+  font-size: clamp(39px, 4.45vw, 62px);
+  line-height: 1.01;
+  font-weight: 770;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  margin-top: 11px;
+}
+:lang(zh-CN) h1 {
+  font-size: clamp(37px, 4.35vw, 58px);
+  line-height: 1.14;
+  letter-spacing: -0.038em;
+}
+:lang(zh-CN) .eyebrow {
+  letter-spacing: 0.1em;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.intro {
+  max-width: 485px;
+  font-size: 18px;
+  line-height: 1.52;
+  padding-bottom: 3px;
+  color: #224454;
+}
+.intro a {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 15px;
+}
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(271px, 25vw, 310px);
+  grid-template-areas: "rack seat";
+  background: var(--warm);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #17353b17;
+}
+.rail {
+  grid-area: seat;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 26px 25px;
+  justify-content: center;
+  border-left: 1px solid var(--ink);
+  min-width: 0;
+}
+.score > p {
+  font-size: 16px;
+  font-weight: 660;
+  letter-spacing: -0.01em;
+}
+#score {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  font: 700 21px/1.03 var(--mono);
+  padding: 4px 0 10px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+#n {
+  font-size: clamp(64px, 6.5vw, 92px);
+  font-weight: 750;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: -0.07em;
+  font-family: var(--sans);
+}
+#dots {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  margin-bottom: 3px;
+}
+#dots span {
+  height: 11px;
+  background: #d6e0df;
+  border-radius: 1px;
+  border: 1px solid #bacdc9;
+}
+#dots span.on {
+  background: #11745c;
+  border-color: #0b5847;
+}
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+.actions button,
+.cases button {
+  border: 1px solid var(--edge);
+  background: var(--warm);
+  border-radius: 5px;
+  min-height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.actions .try {
+  grid-column: 1/-1;
+  min-height: 50px;
+  color: var(--warm);
+  background: #103d50;
+  border-color: #14343d;
+  font-size: 17px;
+}
+.actions button:enabled:hover,
+.cases button:hover {
+  background: #e1eaea;
+}
+.actions .try:enabled:hover,
+.goto:hover {
+  background: #185973;
+  color: white;
+}
+#tip {
+  min-height: 114px;
+  color: var(--sub);
+}
+#guide {
+  font-size: 16px;
+  font-weight: 500;
+}
+#challenge {
+  font-size: 14px;
+  margin-top: 9px;
+  color: var(--mint);
+  font-weight: 650;
+}
+.dock {
+  grid-area: rack;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px 0 0 5px;
+  background: #dee8e9;
+}
+.register {
+  justify-content: space-between;
+  gap: 5px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #afc4c9;
+  color: #204755;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+:lang(zh-CN) .register {
+  font-size: 14px;
+  font-family: var(--sans);
+}
+#board {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  place-items: center;
+  gap: clamp(6px, 1vw, 16px) 6px;
+  padding: clamp(10px, 1.5vw, 24px) clamp(8px, 1.15vw, 19px);
+  background: radial-gradient(#849ea53d 0.75px, transparent 1px) 0 0 /14px 14px;
+}
+.cart {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 177px;
+  padding: 1px;
+  border: 1.5px solid transparent;
+  border-radius: 5px;
+  line-height: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+@media (hover: hover) {
+  .cart:hover {
+    background: #f9fffee6;
+    border-color: #92adb0;
+  }
+  .cart.can:hover {
+    border-color: #10634f;
+    background: #effff9;
+  }
+}
+.cart:active {
+  transform: translateY(1px);
+}
+.cart.picking {
+  border-color: var(--blue);
+  background: #fff4ce;
+  box-shadow: 0 0 0 1.5px var(--blue);
+}
+.cart.can {
+  background: #f4fcfaab;
+  border: 1.5px dashed #4f8e8d;
+}
+.cart.blocked {
+  opacity: 0.52;
+}
+.legend {
+  flex-wrap: wrap;
+  padding: 14px 15px;
+  gap: 10px 24px;
+  border-top: 1px solid #afc4c9;
+  justify-content: center;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+i {
+  display: inline-block;
+  font-style: normal;
+}
+i.flag {
+  background: #ff9e26;
+  width: 11px;
+  height: 16px;
+  border: 1px solid #904200;
+  border-radius: 2px;
+  box-shadow: inset 0 -3px #ba5903;
+}
+i.cross,
+i.good {
+  background: var(--red);
+  color: white;
+  border-radius: 3px;
+  text-align: center;
+  font: 800 16px/17px var(--sans);
+  width: 16px;
+  height: 17px;
+}
+i.good {
+  background: #10634e;
+  font-size: 14px;
+}
+.slip {
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 16px;
+  padding: 15px 0 0;
+}
+.subline {
+  font-weight: 600;
+}
+.textlinks {
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+.textlinks button {
+  font-size: 14px;
+  min-height: 34px;
+}
+.slip .textlinks {
+  flex-shrink: 0;
+}
+article {
+  display: grid;
+  grid-template-columns: 1fr 1.96fr;
+  gap: 5%;
+  padding: 39px 0 50px;
+  border-top: 1px solid var(--edge);
+}
+#source {
+  margin-top: 52px;
+  scroll-margin-top: 24px;
+}
+.sectionhead {
+  align-self: start;
+}
+h2 {
+  font-size: clamp(27px, 2.8vw, 35px);
+  letter-spacing: -0.04em;
+  font-weight: 740;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.sectionhead h2 {
+  margin-top: 10px;
+}
+h3 {
+  font-size: 18px;
+}
+.copy,
+.spec {
+  line-height: 1.65;
+}
+.copy > p {
+  margin: 0 0 1.02em;
+}
+.copy > p:last-child {
+  margin-bottom: 0;
+}
+details {
+  border-top: 1px solid var(--edge);
+}
+details:last-of-type {
+  border-bottom: 1px solid var(--edge);
+}
+summary {
+  cursor: pointer;
+  line-height: 1.48;
+  font-weight: 650;
+  padding: 13px 0;
+}
+details p {
+  margin: 0 0 1em;
+  color: #314f5a;
+}
+.goto {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  min-height: 46px;
+  background: #103d50;
+  color: white;
+  text-decoration: none;
+  padding: 8px 19px;
+  font-size: 16px;
+  border-radius: 5px;
+}
+table {
+  text-align: left;
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--edge);
+}
+th {
+  font-weight: 610;
+}
+thead th {
+  border-top: 1px solid var(--ink);
+  background: #dfe9e7;
+}
+.real {
+  margin-bottom: 1.25em;
+}
+.real th:first-child {
+  width: 49%;
+}
+.real td {
+  white-space: nowrap;
+}
+footer {
+  border-top: 1px solid #9db3b4;
+  padding: 21px 0 38px;
+  gap: 15px 30px;
+  color: var(--sub);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+footer span {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.forprint {
+  display: none;
+}
+
+#files {
+  padding-bottom: 40px;
+}
+.loadarea,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2%;
+}
+.loadarea > div {
+  padding: 24px 25px 17px;
+  background: var(--warm);
+  border: 1px solid #a0b6b6;
+  border-radius: 5px;
+}
+.loadarea > div:first-child {
+  background: #dfe9e7;
+}
+.loadarea h2,
+.reporthead h2 {
+  font-size: 28px;
+}
+.loadarea p {
+  margin: 11px 0 16px;
+  color: var(--sub);
+  font-size: 16px;
+}
+.cases,
+.inputs {
+  display: flex;
+  column-gap: 8px;
+  row-gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+.inputs {
+  flex-direction: column;
+}
+.inputs label {
+  display: grid;
+  grid-template-columns: 67px minmax(0, 1fr);
+  align-items: center;
+  font-size: 15px;
+  font-weight: 650;
+}
+input[type="file"] {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink);
+  min-width: 0;
+  width: 100%;
+}
+input[type="file"]::file-selector-button {
+  background: var(--ink);
+  color: white;
+  cursor: pointer;
+  border: none;
+  padding: 8px 11px;
+  min-height: 34px;
+  margin-right: 9px;
+  border-radius: 4px;
+}
+.cases button {
+  padding-inline: 14px;
+  border-color: #86a5a6;
+}
+.cases button.chosen {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.spec {
+  margin-top: 27px;
+}
+.columns > div {
+  padding: 12px 0;
+  min-width: 0;
+}
+pre {
+  padding: 17px 18px;
+  overflow: auto;
+  font: 15px/1.47 var(--mono);
+  background: #e2ebe9;
+  margin: 12px 0;
+}
+code {
+  font: 15px var(--mono);
+  background: #e2ebe9;
+}
+#msg,
+#issues {
+  max-width: 75ch;
+  margin-top: 18px;
+}
+#issues:not(:empty) {
+  color: var(--red);
+  border-left: 4px solid currentColor;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+#report {
+  padding-top: 14px;
+}
+.reporthead {
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.count {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin: 17px 0 16px;
+}
+.count div {
+  padding: 10px 17px 15px;
+  background: #e6e8d9;
+  border-top: 3px solid #667270;
+  line-height: 1.28;
+}
+.count strong,
+.count span {
+  display: block;
+}
+.count strong {
+  font-size: 39px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
+}
+.count div:first-child {
+  background: #e0ece3;
+  border-color: var(--mint);
+}
+.count div:nth-child(2) {
+  background: #f7ead7;
+  border-color: #b76a04;
+}
+#report .textlinks {
+  margin-top: 12px;
+}
+.fine {
+  font-size: 15px;
+  color: var(--sub);
+  margin: 10px 0;
+}
+.scroller {
+  max-width: 100%;
+  overflow-x: auto;
+}
+#record {
+  min-width: 610px;
+}
+#record td:first-child {
+  max-width: 210px;
+  overflow-wrap: anywhere;
+  font: 14px var(--mono);
+}
+#record tr[data-status="bad"] td:nth-child(2) {
+  color: #8a4600;
+  font-weight: 650;
+}
+#record tr[data-status="clear"] td:nth-child(2) {
+  color: var(--mint);
+  font-weight: 650;
+}
+@media (max-width: 1080px) {
+  .rail {
+    padding: 22px 18px;
+    gap: 13px;
+  }
+  .intro {
+    font-size: 17px;
+  }
+  #guide {
+    font-size: 15px;
+  }
+  #tip {
+    min-height: 106px;
+  }
+  .slip {
+    font-size: 15px;
+  }
+  h1 {
+    font-size: 4.34vw;
+  }
+}
+@media (max-width: 935px) {
+  .work {
+    display: flex;
+    flex-direction: column;
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: minmax(125px, 0.66fr) minmax(165px, 1fr) 1.7fr;
+    gap: 20px;
+    align-items: center;
+    border: 0;
+    border-bottom: 1px solid var(--ink);
+    padding: 15px 18px;
+  }
+  #tip {
+    min-height: 0;
+  }
+  .dock {
+    border-radius: 0 0 5px 5px;
+  }
+  #score {
+    font-size: 17px;
+  }
+  #n {
+    font-size: 52px;
+  }
+  #dots span {
+    height: 7px;
+  }
+  .actions .try {
+    min-height: 43px;
+  }
+  .actions button {
+    min-height: 35px;
+  }
+  #challenge {
+    margin-top: 6px;
+  }
+  #guide {
+    font-size: 15px;
+  }
+  .intro {
+    font-size: 16px;
+  }
+  .lead {
+    gap: 3%;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 4.6vw;
+  }
+  #board {
+    gap: 6px;
+    padding: 10px;
+  }
+  .slip {
+    flex-wrap: wrap;
+  }
+  .legend {
+    font-size: 13px;
+    gap: 10px 25px;
+    padding: 12px 11px;
+  }
+  article {
+    grid-template-columns: 1fr 2.3fr;
+    gap: 4%;
+  }
+}
+@media (max-width: 740px) {
+  .sheet {
+    width: min(93%, 650px);
+  }
+  .lead {
+    display: block;
+    margin: 23px 0 17px;
+  }
+  .top {
+    height: 60px;
+  }
+  .brand,
+  :lang(zh-CN) .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 33px;
+  }
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  #language {
+    padding: 7px 9px;
+  }
+  h1,
+  :lang(zh-CN) h1 {
+    font-size: clamp(33px, 7.3vw, 43px);
+    margin-top: 7px;
+  }
+  .intro {
+    font-size: 15px;
+    max-width: none;
+    line-height: 1.46;
+    margin-top: 12px;
+    padding: 0;
+  }
+  .intro > p {
+    display: inline;
+  }
+  .intro a {
+    margin: 0 0 0 5px;
+    font-size: 14px;
+  }
+  .rail {
+    grid-template-columns: minmax(0, 1fr) minmax(148px, 1.7fr);
+    gap: 10px 16px;
+    padding: 13px 16px;
+  }
+  #tip {
+    grid-column: 1/-1;
+    line-height: 1.42;
+    min-height: 40px;
+  }
+  #guide {
+    font-size: 14px;
+    display: inline;
+  }
+  #challenge {
+    display: inline;
+    margin-left: 0.12em;
+    font-size: 14px;
+  }
+  #n {
+    font-size: 46px;
+  }
+  .score > p {
+    font-size: 14px;
+  }
+  #score {
+    font-size: 15px;
+    padding-bottom: 6px;
+  }
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 5px;
+  }
+  .actions .try {
+    min-height: 39px;
+    font-size: 15px;
+  }
+  .actions button {
+    min-height: 34px;
+    font-size: 14px;
+  }
+  .register,
+  :lang(zh-CN) .register {
+    padding: 8px 12px;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+  #board {
+    padding: 9px 6px;
+    gap: 4px;
+  }
+  .cart {
+    padding: 0;
+  }
+  .legend {
+    gap: 8px 16px;
+    font-size: 12px;
+  }
+  .slip {
+    gap: 3px;
+    padding-top: 12px;
+    line-height: 1.4;
+  }
+  #source {
+    margin-top: 28px;
+  }
+  article,
+  .columns,
+  .loadarea {
+    display: block;
+    padding: 27px 0;
+  }
+  .sectionhead {
+    margin-bottom: 17px;
+  }
+  .sectionhead h2 {
+    margin-top: 6px;
+  }
+  .copy,
+  .spec,
+  #report {
+    font-size: 16px;
+  }
+  .loadarea {
+    padding: 0;
+  }
+  .loadarea > div {
+    padding: 18px 15px 12px;
+    margin-top: 12px;
+  }
+  #record td:first-child {
+    max-width: 145px;
+  }
+  #report .count {
+    gap: 6px;
+  }
+  .count div {
+    padding: 8px 8px 12px;
+    font-size: 15px;
+  }
+  .count strong {
+    font-size: 29px;
+  }
+  .fine {
+    font-size: 14px;
+  }
+  .columns {
+    padding: 0;
+  }
+  .real {
+    font-size: 14px;
+  }
+  th,
+  td {
+    padding: 9px 5px;
+  }
+}
+@media (max-width: 565px) {
+  #board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 3px;
+  }
+  .cart {
+    max-width: 142px;
+  }
+  .legend {
+    column-gap: 12px;
+  }
+  .legend span {
+    gap: 4px;
+  }
+  footer {
+    gap: 15px 19px;
+  }
+}
+@media (max-width: 410px) {
+  .brand,
+  :lang(zh-CN) .brand {
+    font-size: 16px;
+  }
+  nav {
+    gap: 9px;
+    font-size: 13px;
+  }
+  #language {
+    padding: 6px;
+    font-size: 13px;
+  }
+  .brand svg {
+    width: 26px;
+  }
+  .intro {
+    font-size: 14px;
+  }
+  .legend {
+    font-size: 11px;
+    column-gap: 9px;
+    padding: 10px 5px;
+  }
+  :lang(zh-CN) .legend {
+    font-size: 12px;
+  }
+  #n {
+    font-size: 40px;
+  }
+  .rail {
+    padding: 11px 11px 10px;
+    gap: 9px 14px;
+    grid-template-columns: minmax(92px, 0.9fr) minmax(138px, 1.5fr);
+  }
+  #score {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .eyebrow,
+  :lang(zh-CN) .eyebrow {
+    font-size: 11px;
+  }
+  .real th:first-child {
+    width: 43%;
+  }
+}
+@media (max-width: 360px) {
+  .brand,
+  :lang(zh-CN) .brand {
+    font-size: 15px;
+  }
+  .brand svg {
+    display: none;
+  }
+  h1,
+  :lang(zh-CN) h1 {
+    font-size: 30px;
+  }
+  .legend,
+  :lang(zh-CN) .legend {
+    font-size: 10px;
+  }
+  .register,
+  :lang(zh-CN) .register {
+    font-size: 11px;
+  }
+  .count strong {
+    font-size: 25px;
+  }
+  .count div {
+    font-size: 13px;
+  }
+  .real {
+    font-size: 13px;
+  }
+}
+@media print {
+  @page {
+    size: portrait;
+    margin: 13mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    background: white;
+    font-size: 11pt;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 180mm;
+  }
+  .top {
+    height: 12mm;
+  }
+  .brand svg {
+    display: block;
+  }
+  .top nav,
+  .intro a,
+  #tip,
+  .actions,
+  .slip .textlinks,
+  article,
+  footer,
+  #files,
+  .eyebrow,
+  #dots {
+    display: none !important;
+  }
+  .lead {
+    display: block;
+    margin: 6mm 0;
+  }
+  h1,
+  :lang(zh-CN) h1 {
+    font-size: 22pt;
+  }
+  .intro {
+    font-size: 12pt;
+    max-width: none;
+    margin-top: 3mm;
+  }
+  .work {
+    display: flex;
+    flex-direction: column-reverse;
+    break-inside: avoid;
+  }
+  .rail {
+    display: block;
+    padding: 3mm;
+    border: 0;
+  }
+  .score {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  #score {
+    padding: 0;
+    gap: 3mm;
+    font-size: 15pt;
+  }
+  #n {
+    font-size: 25pt;
+  }
+  #board {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2mm 0;
+    padding: 2mm;
+  }
+  .cart {
+    max-width: 33mm;
+    opacity: 1 !important;
+    background: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  .slip {
+    font-size: 11pt;
+  }
+  .forprint {
+    display: block;
+    border-top: 1px solid var(--ink);
+    font-size: 9pt;
+    margin-top: 5mm;
+    padding-top: 3mm;
+  }
+  .exercise {
+    display: block;
+    font: 500 10.5pt/1.43 var(--sans);
+    margin-bottom: 6mm;
+  }
+  .exercise p {
+    border-bottom: 1px dotted #819298;
+    padding-bottom: 7mm;
+    margin-bottom: 4mm;
+  }
+  .exercise b {
+    font-family: var(--mono);
+    margin-right: 4mm;
+  }
+  #play[hidden] + #files {
+    display: block !important;
+  }
+  #files .loadarea,
+  #files .spec,
+  #files .scroller,
+  #files .textlinks,
+  #files #issues,
+  #files .fine,
+  #files #msg {
+    display: none;
+  }
+}
+.register b {
+  display: inline-block;
+  font-size: 0.94em;
+  font-family: var(--mono);
+  margin-inline-start: 0.6em;
+  color: #264d5b;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+#score > span {
+  white-space: nowrap;
+}
+.intro p {
+  text-wrap: pretty;
+}
+@media screen and (max-width: 455px) {
+  .register b {
+    display: block;
+    margin-left: 0;
+  }
+  .register span {
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+  }
+  .register span:last-child {
+    align-items: end;
+  }
+  .register span:nth-child(2) {
+    align-items: center;
+  }
+  .register {
+    align-items: center;
+  }
+  .intro a {
+    margin: 3px 0 0;
+    display: block;
+  }
+}
+@media screen and (max-width: 565px) {
+  .top {
+    height: 51px;
+  }
+  .lead {
+    margin: 16px 0 13px;
+  }
+  .intro {
+    margin-top: 8px;
+  }
+  #board {
+    gap: 1px 4px;
+    padding: 6px;
+  }
+  .cart {
+    max-width: 112px;
+  }
+  .rail {
+    padding-block: 10px;
+  }
+  .legend {
+    padding-block: 10px;
+  }
+}
+@media screen and (min-width: 456px) and (max-width: 565px) {
+  .cart {
+    max-width: 134px;
+  }
+}
+#share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+  gap: 8px 18px;
+  font-size: 15px;
+}
+#address {
+  border: 1px solid #9eb3b8;
+  background: #fff;
+  padding: 10px 12px;
+  min-width: 0;
+  flex: 1 1 510px;
+  font: 14px/1.4 var(--mono);
+}
+@media screen and (max-width: 920px) {
+  .slip .textlinks {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+}
+@media print {
+  #share {
+    display: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="top">
+<a class="brand" href="#play"><svg viewBox="0 0 46 36" width="42" height="33" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M1 5h6v21h36M8 21h33V8"/><path stroke="currentColor" stroke-width="4" d="M14 2v19M21 2v19M28 2v19M35 2v19"/><circle cx="14" cy="31" r="3.6"/><circle cx="36" cy="31" r="3.6"/></svg><span>Fifteen Carts</span></a>
+<nav><a href="#files" id="switch">Check a manifest</a><a href="zh/index.html" id="language" lang="zh-CN">中文</a></nav>
+</header>
+<noscript>Enable JavaScript to move labels and check files locally.</noscript>
+<main>
+<section id="play">
+<div class="lead">
+<div><div class="eyebrow"><span class="rule"></span> Puzzle<span class="slash">/</span>Example</div>
+<h1 tabindex="-1" id="title">219 parts in place.<br>How many clean carts?</h1></div>
+<div class="intro">
+<p>A clean cart has every part in place and no flags. Red marks a miss. Orange means right slot, but flagged.</p>
+<a href="#source">See the Atlas trial <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<div class="work">
+<div class="rail">
+  <div class="score">
+    <p>Clean carts</p>
+    <output id="score" aria-live="polite" aria-atomic="true"><strong id="n">0</strong><span> / 15</span></output>
+    <div id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="try" id="other"><svg width="24" height="20" viewBox="0 0 25 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5M23 14H2m5 5-5-5 5-5"/></svg><span id="moveLabel">Group flags</span></button>
+    <button id="undo" disabled type="button">Undo</button>
+    <button id="restart" type="button">Reset</button>
+  </div>
+  <div id="tip">
+    <p id="guide" role="status">Tap two carts to move one orange tag. Red stays. Three marks max per cart.</p>
+    <p class="small" id="challenge">Can you reach eight?</p>
+  </div>
+</div>
+<div class="dock">
+  <div class="register"><span>222 slots</span><span>219 correct<b>98.6%</b></span><span>21 flagged<b>9.5%</b></span></div>
+  <div id="board" role="group" aria-label="Fifteen carts, select a source and a target"></div>
+  <div class="legend">
+    <span><i class="flag"></i>18 flagged, correct</span>
+    <span><i class="cross">×</i>3 misses</span>
+    <span><i class="good">✓</i>Clean</span>
+  </div>
+</div>
+</div>
+<div class="slip">
+<p class="subline" id="interpret">12 carts have every part. All 15 have at least one flag.</p>
+<div class="textlinks"><button type="button" id="useBoard">Check this layout</button><button type="button" id="link" aria-expanded="false" aria-controls="share">Link to this layout</button><button type="button" id="print">Print</button></div>
+</div>
+<div id="share" hidden><label for="address">A link to the 15 example carts only. Local files stay private.</label><input id="address" readonly spellcheck="false" type="text"></div>
+<div class="forprint"><div class="exercise"><p><b>01</b>The three misses stay where they are. Move the 18 other flags. Each cart can hold at most three marks in all. What is the fewest possible number of clean carts? The most? Show a layout for each.</p><p><b>02</b>Which column would you ask for to find out how many carts actually had exceptions? What would you still need to estimate a person’s time?</p></div>Illustration only. The flag assignments and three-flag cap are invented. Inspired by Boston Dynamics, Actions and Agents for Long-Horizon Work, Orbit display for Oct 14–15, 2026. tryu-ai.github.io/robot-queue-replay/carts/</div>
+
+<article id="source">
+<div class="sectionhead"><span class="eyebrow">The factory trial</span><h2>What happened on the floor?</h2></div>
+<div class="copy">
+<p>We can’t tell. Boston Dynamics tested Atlas on automotive trim at Hyundai’s plant in Georgia. The <a href="https://bostondynamics.com/wp-content/uploads/2026/12/image-49ca0ea6-1024x681.png">Orbit screen for the last two days</a> shows 219 successes, a 98.6% success rate, a 9.5% exception rate and 15 completed sessions.</p>
+<p>If each rate counts distinct tasks in the same pool and rounds to the nearest tenth of a percent, there is one fit. 219 of 222 succeeded and 21 of 222 had an exception. We don’t know how those flags were distributed.</p>
+<p>We made each session a cart and each task one slot. We put all three misses inside the 21 flags and capped each cart at three flags. Those choices are ours.</p>
+<details><summary>Why stop at eight?</summary>
+<p>At three flags per cart, 21 flags need at least seven carts. That leaves eight. If each cart can carry only two flags, you need eleven carts, leaving four. You can also spread one flag to every cart in either case.</p>
+<p>If all three misses fell <em>outside</em> the 21 flagged tasks, we would have 24 distinct slots to review. With at most three of those per cart, at most seven carts would be clear.</p>
+</details>
+<details><summary>Did more carts get through clean?</summary>
+<p>Here is one possible earlier period. Put 38 flags on 14 carts. Twelve carts get three, one gets two, the last one gets none. That gives <strong>one</strong> clean cart. Of 191 tasks, 178 succeed. All 13 misses have flags.</p>
+<p>Part success climbs from 93.2% to 98.6% and exceptions drop from 19.9% to 9.5%. Start from that same one clean cart. The next period can end up with <strong>zero</strong> or <strong>eight</strong>.</p>
+<p>These earlier counts fit the changes printed on the screen if changes use unrounded rates. They’re an example. No per-cart log was published there.</p>
+</details>
+<details><summary>How many carts can one person supervise?</summary>
+<p>The <a href="https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work">week-long pilot</a> report also gives 9.5% for interventions, about one every 20 minutes or one per full cart on average. Most were spoken prompts. Did each cart need help once? An average can’t tell us. To plan a shift, match each request with a response and end time, and find out who watches in between.</p>
+<p>The display also shows 29.3 tasks per hour and 2.2 minutes per task. Multiply them and you get 64.46 minutes in an hour. Even at the lower rounding limits you get 62.89. Check the clocks and denominators before drawing a serial timeline.</p></details>
+</div></article>
+
+<article>
+<div class="sectionhead"><span class="eyebrow">Separate data</span><h2>A kettle and a box of tissues</h2></div>
+<div class="copy">
+<p>In a collection chosen for human intervention, a robot spent a smaller share of its recorded time under human control while pouring tea. But every tea attempt had at least one takeover.</p>
+<table class="real">
+<thead><tr><th scope="col">Record</th><th scope="col">Tea</th><th scope="col">Tissues</th></tr></thead>
+<tbody>
+<tr><th scope="row">Human-controlled frames</th><td>7.97%</td><td>8.71%</td></tr>
+<tr><th scope="row">Attempts with help</th><td>177 / 177</td><td>350 / 509</td></tr>
+<tr><th scope="row">Human seconds per attempt</th><td>16.31 s</td><td>3.71 s</td></tr>
+</tbody></table>
+<p>We counted attempts, then frames, in <a href="https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset/blob/9290f5a96dc91ea58256e81d9ce2dd9621890b51/README.md">BodenAI’s RW-RL-HIL</a>. A retained frame is 1/15 second. The files don’t say whether the task succeeded. Across all nine activities, 13 pairs swap order when you switch from share of time to share of attempts with a takeover. Another 13 keep their order and 10 have a tie.</p>
+<p class="fine">Derived from retained intervention intervals, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/tryu-ai/robot-queue-replay/blob/main/carts/NOTICE">Credit and changes</a></p>
+<p>Keep the planned list. Then count both the rows and the batches that needed attention.</p>
+<a class="goto" href="#files">Try a missing record <span aria-hidden="true">→</span></a>
+</div></article>
+</section>
+<section id="files" hidden>
+<div class="lead checklead">
+<div><div class="eyebrow"><span class="rule"></span> Local files<span class="slash">/</span>CSV</div>
+<h1 id="filetitle" tabindex="-1">Check whole carts</h1></div>
+<div class="intro">
+<p>Start with every planned slot. A missing result can leave a cart undecided. This page reads files on this device only.</p>
+<a href="#play">Back to the carts <span aria-hidden="true">↩</span></a>
+</div></div>
+<section class="loadarea">
+  <div>
+    <h2>Try a sample</h2>
+    <p>Take the same eight clean carts. Remove the last line for cart C15 and run the check again.</p>
+    <div class="cases">
+     <button data-mode="packed" type="button">All 222 rows</button>
+     <button data-mode="gap" type="button">Last row missing</button>
+     <button data-mode="board" type="button">My layout</button>
+    </div>
+    <div class="textlinks"><button id="samplePlan">Sample plan ↓</button><button id="sampleResults">Sample results ↓</button></div>
+  </div>
+  <div>
+   <h2>Use two files</h2>
+   <p>One final status per planned slot. Use anonymous codes. Select both files to load.</p>
+   <div class="inputs">
+    <label>Plan<input type="file" id="plan" accept=".csv,text/csv"></label>
+    <label>Results<input type="file" id="actual" accept=".csv,text/csv"></label>
+   </div>
+   <div class="textlinks"><button id="clear" type="button">Clear files & report</button></div>
+  </div>
+</section>
+<details class="spec">
+<summary>Columns, accepted values and decisions</summary>
+<div class="columns"><div>
+<h3>Plan</h3>
+<pre>cart,slot
+A,01
+A,02
+B,01</pre>
+<p>List every expected slot exactly once. Use a different cart ID for each trip. A cart missing from the plan and the results is invisible.</p>
+</div><div>
+<h3>Final results</h3>
+<pre>cart,slot,ok,flag
+A,01,1,0
+A,02,1,1
+B,01,?,0</pre>
+<p>Use 1 for yes, 0 for no, ? or blank for unknown. <code>ok</code> means correct at the end. <code>flag</code> means any exception during the task.</p>
+</div></div>
+<p>A is flagged. B needs more evidence. Clean requires every planned slot to have <code>ok=1</code> and <code>flag=0</code>. One known miss or flag puts a cart in review even if other rows are missing. Otherwise any gap leaves it unknown.</p>
+<p>Use UTF-8 comma-separated files with the exact headers shown. Up to 100,000 rows and 8 MiB per file. Codes are case sensitive, 1–64 letters or digits, with dots, underscores, colons or hyphens allowed after the first character. No spaces. Keep leading zeros. Duplicate keys and results outside the plan stop the check. No cap on flags in a real file.</p>
+</details>
+<div id="msg" role="status"></div>
+<div id="issues" role="alert"></div>
+<section id="report" hidden>
+  <div class="reporthead"><h2 id="reportTitle" tabindex="-1">By cart</h2><span id="kind"></span></div>
+  <div id="count" class="count"></div>
+  <p id="detail1"></p><p id="detail2"></p>
+  <div class="textlinks"><button id="totals" type="button">Cart summaries ↓</button><button id="rows" type="button">Slots to review ↓</button></div>
+  <p class="fine">Downloads contain the identifiers you used. “Unknown” and “Review” are separate. Only the first 30 carts appear below.</p>
+  <div class="scroller" tabindex="0" role="region" aria-label="Cart summaries"><table id="record"><thead><tr>
+  <th>Cart</th><th>Status</th><th>Correct / planned</th><th>Flagged</th><th>Missing rows</th><th>Incomplete¹</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="fine">¹ Slots with missing rows or unknown fields. A partial row can already prove an exception.</p>
+</section>
+</section>
+</main>
+<footer><a href="https://github.com/tryu-ai/robot-queue-replay/tree/main/carts">Methods & code ↗</a><a href="https://tryu-ai.github.io/robot-queue-replay/#en">One operator, six robots? ↗</a><span>tryu-ai</span></footer>
+</div>
+<script>/* Apache-2.0. All inputs are strings. Shared by the offline page and the CLI. */
+"use strict";
+const Manifest = (() => {
+  const LIMIT = 8 * 1024 * 1024;
+  const ROW_LIMIT = 100000;
+  const id = /^[\p{L}0-9][\p{L}0-9._:-]{0,63}$/u;
+  const valid = new Set(["0", "1", "?", ""]);
+  function problem(file, code, line = 0) {
+    const e = new Error([file, code, line || ""].join(" ").trim());
+    e.file = file;
+    e.code = code;
+    e.line = line;
+    e.isSheetError = true;
+    throw e;
+  }
+  function decode(bytes, kind) {
+    if (bytes.byteLength > LIMIT) problem(kind, "size");
+    try {
+      return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    } catch {
+      problem(kind, "encoding");
+    }
+  }
+  function records(text, kind, header, onRow) {
+    if (typeof text !== "string") problem(kind, "encoding");
+    if (
+      text.length > LIMIT ||
+      new TextEncoder().encode(text).byteLength > LIMIT
+    )
+      problem(kind, "size");
+    const lines = text.replace(/^\uFEFF/, "").split(/\r\n?|\n/, ROW_LIMIT + 3);
+    if (lines.at(-1) === "") lines.pop();
+    if (lines.length > ROW_LIMIT + 1) problem(kind, "size");
+    const labels = header.split(",");
+    // Restricted CSV: no embedded delimiters, multi-line values, or escapes.
+    // Never trim or translate identifiers. Only a complete pair of enclosing
+    // quotes around a single field is accepted.
+    function cols(line, n) {
+      if (line.length > 180) problem(kind, "width", n);
+      const cells = line.split(",");
+      if (cells.length !== labels.length) problem(kind, "width", n);
+      return cells.map((v) =>
+        v.length >= 2 && v.startsWith('"') && v.endsWith('"')
+          ? v.slice(1, -1)
+          : v,
+      );
+    }
+    if (!lines[0] || cols(lines[0], 1).join(",") !== header)
+      problem(kind, "header", 1);
+    for (let i = 1; i < lines.length; i++) {
+      const t = cols(lines[i], i + 1);
+      if (!id.test(t[0]) || !id.test(t[1])) problem(kind, "id", i + 1);
+      onRow(t, i + 1);
+    }
+  }
+  function fresh() {
+    return {
+      slots: 0,
+      seen: 0,
+      passed: 0,
+      failed: 0,
+      flagged: 0,
+      flaggedPass: 0,
+      unflagged: 0,
+      clear: 0,
+      bad: 0,
+      unknown: 0,
+      absent: 0,
+      uncertain: 0,
+    };
+  }
+  function audit(plan, outcomes) {
+    const carts = new Map();
+    records(plan, "plan", "cart,slot", ([cart, slot], row) => {
+      if (!carts.has(cart)) carts.set(cart, new Map());
+      const part = carts.get(cart);
+      if (part.has(slot)) problem("plan", "duplicate", row);
+      part.set(slot, null);
+    });
+    if (!carts.size) problem("plan", "noPlan");
+    records(
+      outcomes,
+      "results",
+      "cart,slot,ok,flag",
+      ([cart, slot, ok, flag], row) => {
+        if (!valid.has(ok) || !valid.has(flag))
+          problem("results", "value", row);
+        const items = carts.get(cart);
+        if (!items?.has(slot)) problem("results", "outside", row);
+        if (items.get(slot) !== null) problem("results", "duplicate", row);
+        items.set(slot, [ok, flag]);
+      },
+    );
+    const total = fresh();
+    const byCart = [];
+    const tally = {
+      clear: 0,
+      bad: 0,
+      unknown: 0,
+      allPassed: 0,
+      anyFlag: 0,
+      anyFail: 0,
+      passedWithFlags: 0,
+      incomplete: 0,
+    };
+    const exceptions = [];
+    for (const [cart, slots] of carts) {
+      const row = fresh();
+      for (const [slot, obs] of slots) {
+        row.slots++;
+        const [ok, flag] = obs || ["?", "?"];
+        if (obs) row.seen++;
+        else row.absent++;
+        if (ok === "1") row.passed++;
+        if (ok === "0") row.failed++;
+        if (flag === "1") row.flagged++;
+        if (flag === "0") row.unflagged++;
+        if (ok === "1" && flag === "1") row.flaggedPass++;
+        if (!["0", "1"].includes(ok) || !["0", "1"].includes(flag))
+          row.uncertain++;
+        const status =
+          ok === "1" && flag === "0"
+            ? "clear"
+            : ok === "0" || flag === "1"
+              ? "bad"
+              : "unknown";
+        row[status]++;
+        if (status !== "clear")
+          exceptions.push({
+            cart,
+            slot,
+            ok: ok || "?",
+            flag: flag || "?",
+            recorded: !!obs,
+            status,
+          });
+      }
+      for (const k of Object.keys(total)) total[k] += row[k];
+      const status = row.bad ? "bad" : row.unknown ? "unknown" : "clear";
+      tally[status]++;
+      if (row.flagged) tally.anyFlag++;
+      if (row.failed) tally.anyFail++;
+      if (row.uncertain) tally.incomplete++;
+      if (row.passed === row.slots) {
+        tally.allPassed++;
+        if (row.flagged) tally.passedWithFlags++;
+      }
+      byCart.push({ cart, ...row, status });
+    }
+    return { n: carts.size, tally, total, byCart, exceptions };
+  }
+  function csv(rows, columns) {
+    // Only export the validated fields emitted by audit(), never free text.
+    const data = [columns.join(",")];
+    for (const r of rows) {
+      const items = columns.map((k) => String(r[k]));
+      if (items.some((v) => !id.test(v) && v !== "?")) problem("results", "id");
+      data.push(items.join(","));
+    }
+    return data.join("\n") + "\n";
+  }
+  function cartCSV(r) {
+    return csv(r.byCart, [
+      "cart",
+      "slots",
+      "passed",
+      "failed",
+      "flagged",
+      "flaggedPass",
+      "absent",
+      "uncertain",
+      "clear",
+      "bad",
+      "unknown",
+      "status",
+    ]);
+  }
+  function attentionCSV(r) {
+    return csv(r.exceptions, [
+      "cart",
+      "slot",
+      "ok",
+      "flag",
+      "recorded",
+      "status",
+    ]);
+  }
+  return { audit, cartCSV, attentionCSV, decode, problem, LIMIT, ROW_LIMIT };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Manifest;
+
+/* Apache-2.0. Synthetic cart arrangements. Slot outcomes never move. */
+"use strict";
+const Bench = (() => {
+  const sizes = Object.freeze(
+    Array.from({ length: 15 }, (_, i) => (i < 12 ? 15 : 14)),
+  );
+  const fixed = Object.freeze([6, 0, 0, 8, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const start = Object.freeze([1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 1, 1, 1, 2, 1]);
+  const packed = Object.freeze([3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0]);
+  const min = (i) => (fixed[i] ? 1 : 0);
+  const canGive = (s, i) => i >= 0 && i < 15 && s[i] > min(i);
+  const canTake = (s, i, j) =>
+    i !== j && canGive(s, i) && s[j] < 3 && j >= 0 && j < 15;
+  function transfer(s, i, j) {
+    if (!canTake(s, i, j)) throw new RangeError("Move");
+    const next = s.slice();
+    next[i]--;
+    next[j]++;
+    return next;
+  }
+  function layout(s, i) {
+    const slots = sizes[i];
+    const order = Array.from(
+      { length: slots },
+      (_, j) => (((i + 1) * 3 + j * 11 + 1) % slots) + 1,
+    );
+    if (fixed[i]) order.unshift(order.splice(order.indexOf(fixed[i]), 1)[0]);
+    const marked = order.slice(0, s[i]);
+    return Array.from({ length: slots }, (_, j) =>
+      fixed[i] === j + 1 ? "fail" : marked.includes(j + 1) ? "flag" : "pass",
+    );
+  }
+  function toCSV(s) {
+    let plan = "cart,slot\n",
+      result = "cart,slot,ok,flag\n";
+    for (let i = 0; i < sizes.length; i++) {
+      layout(s, i).forEach((v, j) => {
+        const key = "C" + String(i + 1).padStart(2, "0") + "," + (j + 1);
+        plan += key + "\n";
+        result +=
+          key +
+          "," +
+          (v === "fail" ? 0 : 1) +
+          "," +
+          (v === "pass" ? 0 : 1) +
+          "\n";
+      });
+    }
+    return { plan, result };
+  }
+  function parse(fragment) {
+    const hit = /^#c=([0-3]{15})$/.exec(fragment);
+    if (!hit) return null;
+    const counts = Array.from(hit[1], Number);
+    return counts.reduce((s, v) => s + v, 0) === 21 &&
+      counts.every((v, i) => v >= min(i))
+      ? counts
+      : null;
+  }
+  return {
+    parse,
+    sizes,
+    fixed,
+    start,
+    packed,
+    min,
+    canGive,
+    canTake,
+    transfer,
+    layout,
+    toCSV,
+  };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = Bench;
+
+"use strict";
+(() => {
+  const Z = document.documentElement.lang === "zh-CN";
+  const L = (en, zh) => (Z ? zh : en);
+  const el = (id) => document.getElementById(id);
+  function text(id, t) {
+    el(id).textContent = t;
+  }
+  function node(tag, content) {
+    const result = document.createElement(tag);
+    if (content !== undefined) result.textContent = content;
+    return result;
+  }
+  const code = (i) => "C" + String(i + 1).padStart(2, "0");
+  const desc = Object.freeze({
+    clear: L("Clean", "全程顺利"),
+    bad: L("Review", "需复查"),
+    unknown: L("Unknown", "信息不足"),
+  });
+  // All shapes are calculated from the finite demonstration state.
+  // CSV values are handled separately, as text nodes only.
+  function drawing(s, i) {
+    const items = Bench.layout(s, i);
+    const clean = s[i] === 0;
+    const ink = clean ? "#104f43" : "#163948";
+    const parts = items
+      .map((mark, j) => {
+        const x = 13 + j * 9 + (15 - items.length) * 4.5;
+        const height = [0, 3, 1, 4, 2][(i + j * 3) % 5];
+        let shape =
+          '<path d="M1.1 2 L2.3 0 H6.4 L7.5 3 V39 H1.1 Z" fill="#52849b" stroke="#153b4b" stroke-width=".9"/>' +
+          '<path d="M2.6 2v34M3.1 4h2.6" stroke="#cbe3e9" stroke-width="1.1" fill="none"/>' +
+          '<path d="M6 6v29" stroke="#2c5b72" stroke-width="1.3"/>';
+        if (mark === "flag") {
+          shape =
+            '<path d="M0 -5 L2 -8 H8 V39 H0 Z" fill="#ff9f26" stroke="#813500" stroke-width="1.1"/>' +
+            '<path d="M2 -4V32M3 1h3" fill="none" stroke="#ffe5a4" stroke-width="1.8"/>' +
+            '<path d="M5.8 8v28" stroke="#ce5500" stroke-width="1.8"/>' +
+            '<circle cx="4" cy="-4.5" r="1.1" fill="#683800"/>';
+        } else if (mark === "fail") {
+          shape =
+            '<rect x="0" y="1" width="8" height="38" fill="#8e2731" rx="1"/>' +
+            '<path stroke="#fcf3df" stroke-width="1.2" d="M2 4l4 5m-4 3 4 5m-4 3 4 5m-4 3 4 5"/>';
+        }
+        return (
+          '<g transform="translate(' +
+          x +
+          " " +
+          (22 - height) +
+          ')">' +
+          shape +
+          "</g>"
+        );
+      })
+      .join("");
+    const px = 13 + (Bench.fixed[i] - 1) * 9 + (15 - items.length) * 4.5 + 4;
+    const cross = Bench.fixed[i]
+      ? '<g transform="translate(' +
+        px +
+        ' 14)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#ad1e2a" stroke="#621c2b"/><path d="M-4 -4l8 8M4 -4l-8 8" stroke="white" stroke-width="2.5" stroke-linecap="round"/></g>'
+      : "";
+    const id = code(i);
+    const label = clean
+      ? '<path d="M93 69l5.5 5 10-11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<rect x="86" y="60" width="28" height="18" rx="2" fill="' +
+        (Bench.fixed[i] ? "#ffe2d3" : "#ffe5b7") +
+        '"/><text x="100" y="75" fill="#693710" text-anchor="middle">' +
+        s[i] +
+        "</text>";
+    return (
+      '<svg viewBox="0 0 162 100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
+      '<ellipse cx="81" cy="92" rx="72" ry="4.2" fill="#88a0a9" opacity=".37"/>' +
+      '<path d="M9 52h144v8H9z" fill="#b3d2d6"/>' +
+      '<path d="M11 60V31H4v-8h6M151 60V34h5" fill="none" stroke="' +
+      ink +
+      '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M3 21h8v4H3z" fill="#456979"/>' +
+      parts +
+      cross +
+      '<path fill="' +
+      ink +
+      '" d="M7 55h148v25H7zM14 77h15v10H14zM132 77h14v10h-14z"/>' +
+      '<path fill="#98c0ca" d="M7 55h148v3H7z"/>' +
+      '<path fill="#244e59" d="M14 78h134v4H14z"/>' +
+      '<circle cx="22" cy="87" r="7.1" fill="#103340"/><circle cx="22" cy="87" r="3.2" fill="#b9cfd1"/>' +
+      '<circle cx="139" cy="87" r="7.1" fill="#103340"/><circle cx="139" cy="87" r="3.2" fill="#b9cfd1"/>' +
+      '<g fill="#edf9f9" opacity=".72"><circle cx="14" cy="68" r="2"/><circle cx="148" cy="68" r="2"/>' +
+      '<path stroke="#d4ebeb" stroke-width="2" d="M122 74l6-10m1 10 6-10m1 10 6-10"/></g>' +
+      '<g font-family="Menlo, Consolas, monospace" font-size="18" font-weight="700"><text x="30" y="75" fill="white">' +
+      id +
+      "</text>" +
+      label +
+      "</g></svg>"
+    );
+  }
+  let state = Bench.start,
+    source = -1;
+  const prior = [];
+  const carts = [];
+  const tutorial = el("guide").textContent;
+  const challenge = el("challenge").textContent;
+  const cleanCount = () => state.filter((v) => !v).length;
+  function guide(msg) {
+    text("guide", msg || tutorial);
+    const win = cleanCount() === 8;
+    text(
+      "challenge",
+      win
+        ? L("You reached the limit of eight.", "21 个标记刚好占七车。")
+        : source >= 0
+          ? ""
+          : challenge,
+    );
+  }
+  const layoutFragment = () => "#c=" + state.join("");
+  function linkToView() {
+    const section =
+      location.hash === "#files"
+        ? "#files"
+        : location.hash === "#source"
+          ? "#source"
+          : layoutFragment();
+    el("language").setAttribute(
+      "href",
+      (Z ? "../" : "zh/") + "index.html" + section,
+    );
+    const destination =
+      "https://tryu-ai.github.io/robot-queue-replay/carts/" +
+      (Z ? "zh/" : "") +
+      layoutFragment();
+    el("address").value = destination;
+  }
+  el("link").onclick = () => {
+    el("share").hidden = !el("share").hidden;
+    el("link").setAttribute("aria-expanded", String(!el("share").hidden));
+    if (!el("share").hidden) {
+      linkToView();
+      el("address").focus();
+      el("address").select();
+    }
+  };
+  el("address").onclick = () => el("address").select();
+  function render(msg = "") {
+    linkToView();
+    const k = cleanCount();
+    text("n", k);
+    el("score").setAttribute(
+      "aria-label",
+      L(
+        k + (k === 1 ? " clean cart" : " clean carts") + " out of 15",
+        "全程顺利 " + k + " 车，共 15 车",
+      ),
+    );
+    el("undo").disabled = !prior.length;
+    text(
+      "moveLabel",
+      k === 8 ? L("Spread flags", "分开放") : L("Group flags", "尽量集中"),
+    );
+    text(
+      "interpret",
+      L(
+        "12 carts have every slot correct. " +
+          (k === 0
+            ? "All 15 have at least one flag."
+            : 12 - k + " of those 12 have flags."),
+        "12 车每件都放对了，" +
+          (k === 0
+            ? "15 车都有异常。"
+            : "这 12 车里有 " + (12 - k) + " 车曾报过异常。"),
+      ),
+    );
+    for (const [i, b] of carts.entries()) {
+      const count = state[i];
+      if (b.dataset.num !== String(count)) {
+        b.dataset.num = count;
+        b.innerHTML = drawing(state, i);
+      }
+      const selected = source === i;
+      const free = Bench.canGive(state, i);
+      const dest = source !== -1 && Bench.canTake(state, source, i);
+      b.classList.toggle("picking", selected);
+      b.classList.toggle("can", dest);
+      b.classList.toggle("blocked", source >= 0 && !selected && !dest);
+      b.setAttribute("aria-pressed", String(selected));
+      const r = Bench.fixed[i];
+      const meaning =
+        code(i) +
+        L(
+          ", " +
+            Bench.sizes[i] +
+            " slots, " +
+            count +
+            " flagged" +
+            (r ? ", missed slot " + r : ""),
+          "，共 " +
+            Bench.sizes[i] +
+            " 格，" +
+            count +
+            " 个标记" +
+            (r ? "，第 " + r + " 格没放对" : ""),
+        );
+      const hint = selected
+        ? L("Cancel", "取消选择")
+        : dest
+          ? L("Move here", "移到这里")
+          : source >= 0
+            ? L("Full", "标记已满")
+            : free
+              ? L("Move a tag", "移走橙签")
+              : L("No removable tags", "没有可移动的橙签");
+      b.setAttribute("aria-label", meaning + L(". ", "。") + hint);
+      b.title = b.getAttribute("aria-label");
+      el("dots").children[i].classList.toggle("on", count === 0);
+    }
+    guide(msg);
+  }
+  function choose(i) {
+    if (source === i) {
+      source = -1;
+      render();
+      return;
+    }
+    if (source < 0) {
+      if (!Bench.canGive(state, i)) {
+        guide(
+          Bench.fixed[i]
+            ? L(
+                "The red mark stays. Pick a cart with an orange tag.",
+                "红叉不能移动。请选有橙签的车。",
+              )
+            : L(
+                "No orange tags here. Pick a different cart.",
+                "这车没有橙签，换一辆试试。",
+              ),
+        );
+        return;
+      }
+      source = i;
+      render(
+        L(
+          "From " +
+            code(i) +
+            ". Pick a cart with room, or tap " +
+            code(i) +
+            " to cancel.",
+          "已选 " +
+            code(i) +
+            "。点虚线框里的车接收橙签，再点 " +
+            code(i) +
+            " 可取消。",
+        ),
+      );
+      return;
+    }
+    if (!Bench.canTake(state, source, i)) {
+      guide(
+        L(
+          "Already three flags here. Pick another cart or tap " +
+            code(source) +
+            " to cancel.",
+          "这车已有三个标记，换一辆。点 " + code(source) + " 可取消。",
+        ),
+      );
+      return;
+    }
+    const old = source;
+    change(
+      Bench.transfer(state, old, i),
+      L(
+        code(old) +
+          " → " +
+          code(i) +
+          ". One tag moved. Pick two more carts to move another.",
+        code(old) + " → " + code(i) + "，移了一个橙签。再点两车可继续。",
+      ),
+    );
+  }
+  function change(next, msg) {
+    prior.push(state);
+    if (prior.length > 80) prior.shift();
+    state = next;
+    source = -1;
+    render(msg);
+  }
+  for (let i = 0; i < 15; i++) {
+    const b = node("button");
+    b.className = "cart";
+    b.type = "button";
+    b.addEventListener("click", () => choose(i));
+    el("board").append(b);
+    carts.push(b);
+    el("dots").append(node("span"));
+  }
+  el("other").onclick = () =>
+    cleanCount() === 8
+      ? change(Bench.start, tutorial)
+      : change(
+          Bench.packed,
+          L(
+            "Seven carts now carry all the flags. The same three slots still missed.",
+            "没放对的还是原来三格。八辆车全程顺利，已经是上限。",
+          ),
+        );
+  el("undo").onclick = () => {
+    if (!prior.length) return;
+    state = prior.pop();
+    source = -1;
+    render();
+  };
+  el("restart").onclick = () => {
+    state = Bench.start;
+    source = -1;
+    prior.length = 0;
+    render();
+  };
+  el("print").onclick = () => window.print();
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && source >= 0) {
+      source = -1;
+      render();
+    }
+  });
+  render();
+  let report = null,
+    cycle = 0;
+  const modes = [...document.querySelectorAll("button[data-mode]")];
+  const planFile = el("plan"),
+    resultFile = el("actual");
+  function forget(resetInputs = true) {
+    cycle++;
+    report = null;
+    el("report").hidden = true;
+    el("count").replaceChildren();
+    for (const name of ["issues", "msg", "detail1", "detail2", "kind"])
+      text(name, "");
+    document.querySelector("#record tbody").replaceChildren();
+    modes.forEach((b) => {
+      b.classList.remove("chosen");
+      b.setAttribute("aria-pressed", "false");
+    });
+    if (resetInputs) {
+      planFile.value = "";
+      resultFile.value = "";
+    }
+  }
+  function reportText(report, label) {
+    const { n, total: r, tally: g, byCart } = report;
+    text("kind", label);
+    const target = el("count");
+    for (const key of ["clear", "bad", "unknown"]) {
+      const box = node("div");
+      box.append(node("strong", g[key]), node("span", desc[key]));
+      target.append(box);
+    }
+    text(
+      "msg",
+      L(
+        "Carts checked: " +
+          n +
+          ". Results received: " +
+          r.seen +
+          " / " +
+          r.slots +
+          " planned positions.",
+        "共核对 " +
+          n +
+          " 车，计划 " +
+          r.slots +
+          " 格，收到 " +
+          r.seen +
+          " 行结果。",
+      ),
+    );
+    text(
+      "detail1",
+      L(
+        "Carts with every slot correct: " +
+          g.allPassed +
+          " (" +
+          g.passedWithFlags +
+          " flagged). Misses: " +
+          r.failed +
+          ". Flagged slots: " +
+          r.flagged +
+          ". A slot can be both.",
+        "共 " +
+          g.allPassed +
+          " 车每件都确认放对，其中 " +
+          g.passedWithFlags +
+          " 车有异常。没放对的有 " +
+          r.failed +
+          " 格，报过异常的有 " +
+          r.flagged +
+          " 格，两者可重叠。",
+      ),
+    );
+    text(
+      "detail2",
+      L(
+        "Incomplete slots: " +
+          r.uncertain +
+          ". Missing rows: " +
+          r.absent +
+          ". Carts affected: " +
+          g.incomplete +
+          ". A known problem takes priority over a gap.",
+        g.incomplete +
+          " 车共有 " +
+          r.uncertain +
+          " 格记录不全，含 " +
+          r.absent +
+          " 格整行没收到。已有明确问题的车优先算需复查。",
+      ),
+    );
+    const tbody = document.querySelector("#record tbody");
+    for (const r of byCart.slice(0, 30)) {
+      const line = node("tr");
+      line.dataset.status = r.status;
+      for (const v of [
+        r.cart,
+        desc[r.status],
+        r.passed + " / " + r.slots,
+        r.flagged,
+        r.absent,
+        r.uncertain,
+      ])
+        line.append(node("td", v));
+      tbody.append(line);
+    }
+    el("report").hidden = false;
+  }
+  function sample(name) {
+    forget();
+    const entry = modes.find((b) => b.dataset.mode === name);
+    const { plan, result } = Bench.toCSV(
+      name === "board" ? state : Bench.packed,
+    );
+    const results =
+      name === "gap"
+        ? result.trimEnd().split("\n").slice(0, -1).join("\n") + "\n"
+        : result;
+    report = Manifest.audit(plan, results);
+    entry.classList.add("chosen");
+    entry.setAttribute("aria-pressed", "true");
+    reportText(report, L("Example · ", "示例 · ") + entry.textContent);
+  }
+  modes.forEach((b) => {
+    b.addEventListener("click", () => {
+      sample(b.dataset.mode);
+      el("reportTitle").focus({ preventScroll: true });
+      el("msg").scrollIntoView({ block: "nearest" });
+      if (el("count").getBoundingClientRect().bottom > innerHeight - 5)
+        el("msg").scrollIntoView({ block: "start" });
+    });
+  });
+  function explain(e) {
+    const t = {
+      size: L(
+        "Limit 8 MiB and 100,000 rows per file.",
+        "每份上限 8 MiB 和十万行。",
+      ),
+      id: L(
+        "Check the codes. Preserve leading zeros and remove any surrounding spaces.",
+        "核对编号，保留开头的 0，不加空格。",
+      ),
+      noPlan: L(
+        "Provide at least one planned position.",
+        "请至少列出一个计划位置。",
+      ),
+      duplicate: L(
+        "This pair occurs twice. Keep one final record per position.",
+        "同一车次、位置重复。每个位置只留一行。",
+      ),
+      outside: L(
+        "This position is absent from the plan. Check both codes.",
+        "计划中没有这个位置。请核对车次和格号。",
+      ),
+      header: L("Use the exact headers shown above.", "请按上方示例填写表头。"),
+      width: L(
+        "Check the number of columns, row length and commas. Remove any empty rows.",
+        "请查列数、行长和英文逗号，并去掉空行。",
+      ),
+      encoding: L("Save as UTF-8 CSV.", "请存为 UTF-8 CSV 文件。"),
+      value: L(
+        "Use 1, 0, ? or blank for both status fields.",
+        "状态栏只用 1、0、? 或留空。",
+      ),
+    };
+    if (!e?.isSheetError)
+      return L(
+        "Could not read the selection. Choose the files again.",
+        "读取失败，请重新选取文件。",
+      );
+    return (
+      (e.file === "plan" ? L("Plan", "计划表") : L("Results", "结果表")) +
+      (e.line ? L(", line " + e.line, "第 " + e.line + " 行") : "") +
+      L(". ", "。") +
+      t[e.code]
+    );
+  }
+  async function input() {
+    forget(false);
+    const run = cycle;
+    const p = planFile.files[0],
+      r = resultFile.files[0];
+    if (!p || !r) {
+      if (p || r)
+        text(
+          "msg",
+          p
+            ? L("Select the results file.", "还需要选择结果表。")
+            : L("Select the plan.", "还需要选择计划表。"),
+        );
+      return;
+    }
+    try {
+      if (p.size > Manifest.LIMIT) Manifest.problem("plan", "size");
+      if (r.size > Manifest.LIMIT) Manifest.problem("results", "size");
+      text("msg", L("Reading on this device…", "正在本机读取…"));
+      const [a, b] = await Promise.all([p.arrayBuffer(), r.arrayBuffer()]);
+      if (cycle !== run) return;
+      report = Manifest.audit(
+        Manifest.decode(a, "plan"),
+        Manifest.decode(b, "results"),
+      );
+      reportText(report, L("Local files", "本机文件"));
+    } catch (e) {
+      if (cycle !== run) return;
+      text("msg", "");
+      text("issues", explain(e));
+    }
+  }
+  for (const b of [planFile, resultFile]) b.addEventListener("change", input);
+  el("clear").onclick = () => forget();
+  function save(name, csv) {
+    const a = node("a");
+    const url = URL.createObjectURL(
+      new Blob([csv], { type: "text/csv;charset=utf-8" }),
+    );
+    a.href = url;
+    a.download = name;
+    a.hidden = true;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  el("samplePlan").onclick = () =>
+    save("example-plan.csv", Bench.toCSV(Bench.packed).plan);
+  el("sampleResults").onclick = () =>
+    save("example-results.csv", Bench.toCSV(Bench.packed).result);
+  el("totals").onclick = () => {
+    if (report) save("carts-summary.csv", Manifest.cartCSV(report));
+  };
+  el("rows").onclick = () => {
+    if (report) save("slots-review.csv", Manifest.attentionCSV(report));
+  };
+  let use = false;
+  el("useBoard").onclick = () => {
+    use = true;
+    location.hash = "files";
+  };
+  function route(initial = false) {
+    const files = location.hash === "#files";
+    el("play").hidden = files;
+    el("files").hidden = !files;
+    text(
+      "switch",
+      files
+        ? L("Try the puzzle", "摆一摆")
+        : L("Check a manifest", "核对装车单"),
+    );
+    el("switch").setAttribute("href", files ? "#play" : "#files");
+    const fromLink = Bench.parse(location.hash);
+    if (fromLink) {
+      source = -1;
+      prior.length = 0;
+      state = fromLink;
+      render();
+    }
+    linkToView();
+    if (!files) forget();
+    if (files && use) sample("board");
+    use = false;
+    if (location.hash === "#source") {
+      el("source").scrollIntoView({ block: "start" });
+      return;
+    }
+    if (!initial)
+      el(files ? "filetitle" : "title").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", () => route(false));
+  window.addEventListener("pagehide", () => forget());
+  forget();
+  route(true);
+})();
+</script>
+</body>
+</html>

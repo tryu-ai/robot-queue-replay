@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="[[en|zh-CN]]" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%hash%%'; img-src data:; style-src 'sha256-%%stylehash%%'; worker-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="canonical" href="https://tryu-ai.github.io/robot-queue-replay/carts/[[|zh/]]">
+<link rel="alternate" hreflang="en" href="https://tryu-ai.github.io/robot-queue-replay/carts/">
+<link rel="alternate" hreflang="zh" href="https://tryu-ai.github.io/robot-queue-replay/carts/zh/">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="[[Can 219 successful placements tell you how many carts had no exceptions? Move the flags, then check a pair of local CSVs.|219 件零件放对了，能看出几车全程顺利吗？动手安排 21 个标记，也能拿自己的计划单和结果表在本地核对。]]">
+<meta property="og:title" content="[[Fifteen Carts · 219 successes, two different outcomes|十五车零件 · 219 件放对了，哪几车全程顺利？]]">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tryu-ai.github.io/robot-queue-replay/carts/cover[[|-zh]].png">
+<title>[[Fifteen Carts · A puzzle from the Atlas factory trial|十五车零件 · 从 Atlas 工厂试验里来的装车题]]</title>
+<style>%%style%%</style>
+</head>
+<body>
+<div class="sheet">
+<header class="top">
+<a class="brand" href="#play"><svg viewBox="0 0 46 36" width="42" height="33" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M1 5h6v21h36M8 21h33V8"/><path stroke="currentColor" stroke-width="4" d="M14 2v19M21 2v19M28 2v19M35 2v19"/><circle cx="14" cy="31" r="3.6"/><circle cx="36" cy="31" r="3.6"/></svg><span>[[Fifteen Carts|十五车零件]]</span></a>
+<nav><a href="#files" id="switch">[[Check a manifest|核对装车单]]</a><a href="[[zh/|../]]index.html" id="language" lang="[[zh-CN|en]]">[[中文|EN]]</a></nav>
+</header>
+<noscript>[[Enable JavaScript to move labels and check files locally.|移动标记、在本地核对文件需要开启 JavaScript。]]</noscript>
+<main>
+<section id="play">
+<div class="lead">
+<div><div class="eyebrow"><span class="rule"></span> [[Puzzle|装车练习]]<span class="slash">/</span>[[Example|模拟摆法]]</div>
+<h1 tabindex="-1" id="title">[[219 parts in place.<br>How many clean carts?|219 件放对了。<br>哪几车全程顺利？]]</h1></div>
+<div class="intro">
+<p>[[A clean cart has every part in place and no flags. Red marks a miss. Orange means right slot, but flagged.|全车放对、没报过异常才算顺利。红叉是没放对的，橙签是放对了但报过异常的。]]</p>
+<a href="#source">[[See the Atlas trial|看 Atlas 试验数字]] <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<div class="work">
+<div class="rail">
+  <div class="score">
+    <p>[[Clean carts|全程顺利]]</p>
+    <output id="score" aria-live="polite" aria-atomic="true"><strong id="n">0</strong><span> / 15[[| 车]]</span></output>
+    <div id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="actions">
+    <button type="button" class="try" id="other"><svg width="24" height="20" viewBox="0 0 25 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5M23 14H2m5 5-5-5 5-5"/></svg><span id="moveLabel">[[Group flags|尽量集中]]</span></button>
+    <button id="undo" disabled type="button">[[Undo|撤销]]</button>
+    <button id="restart" type="button">[[Reset|重置]]</button>
+  </div>
+  <div id="tip">
+    <p id="guide" role="status">[[Tap two carts to move one orange tag. Red stays. Three marks max per cart.|先点有橙签的车，再点另一车，移走一个橙签。红叉不动，每车最多三个标记。]]</p>
+    <p class="small" id="challenge">[[Can you reach eight?|能摆到八车吗？]]</p>
+  </div>
+</div>
+<div class="dock">
+  <div class="register"><span>[[222 slots|222 个位置]]</span><span>[[219 correct|219 件放对]]<b>98.6%</b></span><span>[[21 flagged|21 件异常]]<b>9.5%</b></span></div>
+  <div id="board" role="group" aria-label="[[Fifteen carts, select a source and a target|十五辆车，依次选择来源和去处]]"></div>
+  <div class="legend">
+    <span><i class="flag"></i>[[18 flagged, correct|18 件放对但有异常]]</span>
+    <span><i class="cross">×</i>[[3 misses|3 件没放对]]</span>
+    <span><i class="good">✓</i>[[Clean|全程顺利]]</span>
+  </div>
+</div>
+</div>
+<div class="slip">
+<p class="subline" id="interpret">[[12 carts have every part. All 15 have at least one flag.|12 车每件都放对了，15 车都有异常。]]</p>
+<div class="textlinks"><button type="button" id="useBoard">[[Check this layout|核对当前排法]]</button><button type="button" id="link" aria-expanded="false" aria-controls="share">[[Link to this layout|排法链接]]</button><button type="button" id="print">[[Print|打印]]</button></div>
+</div>
+<div id="share" hidden><label for="address">[[A link to the 15 example carts only. Local files stay private.|链接只记住示例里十五辆车各有几个标记。]]</label><input id="address" readonly spellcheck="false" type="text"></div>
+<div class="forprint"><div class="exercise"><p><b>01</b>[[The three misses stay where they are. Move the 18 other flags. Each cart can hold at most three marks in all. What is the fewest possible number of clean carts? The most? Show a layout for each.|红叉不动。重新摆 18 个橙签，连红叉算在内每车最多三个标记。全程顺利的车最少、最多各几辆？分别写出一种安排。]]</p><p><b>02</b>[[Which column would you ask for to find out how many carts actually had exceptions? What would you still need to estimate a person’s time?|要知道究竟哪几辆车发生过异常，你会要哪一列记录？若还要估算人花了多久，又缺什么？]]</p></div>[[Illustration only. The flag assignments and three-flag cap are invented. Inspired by Boston Dynamics, Actions and Agents for Long-Horizon Work, Orbit display for Oct 14–15, 2026.|教学示例。每车至多三个标记和每一件的位置均为假设。题目取材于波士顿动力公布的 2026 年 10 月 14–15 日 Orbit 统计图。]] tryu-ai.github.io/robot-queue-replay/carts/</div>
+
+<article id="source">
+<div class="sectionhead"><span class="eyebrow">[[The factory trial|工厂试验]]</span><h2>[[What happened on the floor?|现场究竟是哪种？]]</h2></div>
+<div class="copy">
+<p>[[We can’t tell. Boston Dynamics tested Atlas on automotive trim at Hyundai’s plant in Georgia. The|从图里看不出来。波士顿动力在现代汽车位于美国佐治亚州的工厂试验，让 Atlas 按顺序摆放内饰件。]][[ |]]<a href="%%image%%">[[Orbit screen for the last two days|最后两天的统计图]]</a>[[ shows 219 successes, a 98.6% success rate, a 9.5% exception rate and 15 completed sessions.|上写着 219 次成功，任务成功率 98.6%，任务异常率 9.5%，完成了 15 个会话。]]</p>
+<p>[[If each rate counts distinct tasks in the same pool and rounds to the nearest tenth of a percent, there is one fit. 219 of 222 succeeded and 21 of 222 had an exception. We don’t know how those flags were distributed.|假设两项比率按同一批任务计数，每项对每次任务最多记一次，百分数四舍五入到一位小数，只有一组整数吻合。222 次里成功 219 次，出现异常的有 21 次。它们具体怎么分布，图里没写。]]</p>
+<p>[[We made each session a cart and each task one slot. We put all three misses inside the 21 flags and capped each cart at three flags. Those choices are ours.|这里假设一次会话装一车，一次任务占一格，三个没放对的位置都报过异常。每车最多三个标记也是游戏规则。]]</p>
+<details><summary>[[Why stop at eight?|为什么最多八车？]]</summary>
+<p>[[At three flags per cart, 21 flags need at least seven carts. That leaves eight. If each cart can carry only two flags, you need eleven carts, leaving four. You can also spread one flag to every cart in either case.|每车最多三个，21 个标记至少占用七辆车，还剩八辆。改成每车最多两个，至少占用十一辆，只剩四辆。无论哪种上限，也都能让每车分到至少一个。]]</p>
+<p>[[If all three misses fell <em>outside</em> the 21 flagged tasks, we would have 24 distinct slots to review. With at most three of those per cart, at most seven carts would be clear.|如果三个没放对的位置都在这 21 个标记以外，需复查的位置就有 24 个。若每车最多三个位置要复查，全程顺利的车最多七辆。]]</p>
+</details>
+<details><summary>[[Did more carts get through clean?|单件成绩好了，整车也会进步吗？]]</summary>
+<p>[[Here is one possible earlier period. Put 38 flags on 14 carts. Twelve carts get three, one gets two, the last one gets none. That gives <strong>one</strong> clean cart. Of 191 tasks, 178 succeed. All 13 misses have flags.|假设上一轮有 14 车、38 件异常。12 车各三件，一车两件，剩下的一车全程顺利。191 件里有 178 件放对了，没放对的 13 件全在异常里。]]</p>
+<p>[[Part success climbs from 93.2% to 98.6% and exceptions drop from 19.9% to 9.5%. Start from that same one clean cart. The next period can end up with <strong>zero</strong> or <strong>eight</strong>.|单件成功率从 93.2% 涨到 98.6%，异常率从 19.9% 降到 9.5%。上一轮都是一车全程顺利，下一轮却可能变成 <strong>零车</strong> 或 <strong>八车</strong>。]]</p>
+<p>[[These earlier counts fit the changes printed on the screen if changes use unrounded rates. They’re an example. No per-cart log was published there.|假如用未舍入的比率计算变化，再把变化舍入显示，这组上一轮数字就符合图里各项变化。图上没有逐车明细，这依然是推算。]]</p>
+</details>
+<details><summary>[[How many carts can one person supervise?|一个人能照看几辆车？]]</summary>
+<p>[[The|在]][[ |]]<a href="%%source%%">[[week-long pilot|这次为期一周的试验]]</a>[[ report also gives 9.5% for interventions, about one every 20 minutes or one per full cart on average. Most were spoken prompts. Did each cart need help once? An average can’t tell us. To plan a shift, match each request with a response and end time, and find out who watches in between.|中，团队给出的人工介入率也恰好是 9.5%。平均约二十分钟一次，差不多一车一次，多数靠语言提示。那就每辆车都要帮一次吗？只看平均数答不出来。要排班，得记下每次求助、响应和结束的时间，还得知道两次之间谁在盯。]]</p>
+<p>[[The display also shows 29.3 tasks per hour and 2.2 minutes per task. Multiply them and you get 64.46 minutes in an hour. Even at the lower rounding limits you get 62.89. Check the clocks and denominators before drawing a serial timeline.|图里还有每小时 29.3 次任务和平均每次 2.2 分钟。直接相乘得 64.46 分钟。即使按两数的舍入下界算，也约有 62.89 分钟。得先弄清两项用了什么时钟和分母，才能排出一条串行时间线。]]</p></details>
+</div></article>
+
+<article>
+<div class="sectionhead"><span class="eyebrow">[[Separate data|另一批记录]]</span><h2>[[A kettle and a box of tissues|倒茶，换纸巾]]</h2></div>
+<div class="copy">
+<p>[[In a collection chosen for human intervention, a robot spent a smaller share of its recorded time under human control while pouring tea. But every tea attempt had at least one takeover.|在一组专门收集人机接管的记录里，机器人倒茶时，人控制的时间占比更低。可是，倒茶的每一次尝试里都有人接手过。]]</p>
+<table class="real">
+<thead><tr><th scope="col">[[Record|记录]]</th><th scope="col">[[Tea|倒茶]]</th><th scope="col">[[Tissues|换纸巾]]</th></tr></thead>
+<tbody>
+<tr><th scope="row">[[Human-controlled frames|人控帧占比]]</th><td>7.97%</td><td>8.71%</td></tr>
+<tr><th scope="row">[[Attempts with help|有人接手的尝试]]</th><td>177 / 177</td><td>350 / 509</td></tr>
+<tr><th scope="row">[[Human seconds per attempt|每次平均人控时长]]</th><td>16.31 s</td><td>3.71 s</td></tr>
+</tbody></table>
+<p>[[We counted attempts, then frames, in|数据来自]][[ |]]<a href="%%boden%%">[[BodenAI’s RW-RL-HIL|BodenAI 的 RW-RL-HIL]]</a>[[. A retained frame is 1/15 second. The files don’t say whether the task succeeded. Across all nine activities, 13 pairs swap order when you switch from share of time to share of attempts with a takeover. Another 13 keep their order and 10 have a tie.|。每个保留帧按 1/15 秒算，没有成败标注。逐次重数后，九种操作组成的 36 对里，13 对从人控时间占比改按有人接手的尝试占比排列，次序对调了。另有 13 对次序保持，10 对有平手。]]</p>
+<p class="fine">[[Derived from retained intervention intervals,|按保留的接管区间重新汇总，]] <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/tryu-ai/robot-queue-replay/blob/main/carts/NOTICE">[[Credit and changes|数据署名与改动]]</a></p>
+<p>[[Keep the planned list. Then count both the rows and the batches that needed attention.|留好原始计划表。出了状况，既数涉及多少格，也数牵涉多少车。]]</p>
+<a class="goto" href="#files">[[Try a missing record|试试少一行会怎样]] <span aria-hidden="true">→</span></a>
+</div></article>
+</section>
+<section id="files" hidden>
+<div class="lead checklead">
+<div><div class="eyebrow"><span class="rule"></span> [[Local files|本机核对]]<span class="slash">/</span>CSV</div>
+<h1 id="filetitle" tabindex="-1">[[Check whole carts|核对整车]]</h1></div>
+<div class="intro">
+<p>[[Start with every planned slot. A missing result can leave a cart undecided. This page reads files on this device only.|从计划中的每个位置查起。少了一行记录，就可能无法判断整车是否顺利。文件只在本机读取。]]</p>
+<a href="#play">[[Back to the carts|回到十五车零件]] <span aria-hidden="true">↩</span></a>
+</div></div>
+<section class="loadarea">
+  <div>
+    <h2>[[Try a sample|拿示例试试]]</h2>
+    <p>[[Take the same eight clean carts. Remove the last line for cart C15 and run the check again.|同一批车，原先有八车全程顺利。拿掉 C15 的最后一行结果，再算一次。]]</p>
+    <div class="cases">
+     <button data-mode="packed" type="button">[[All 222 rows|完整 222 行]]</button>
+     <button data-mode="gap" type="button">[[Last row missing|少最后一行]]</button>
+     <button data-mode="board" type="button">[[My layout|我摆的车]]</button>
+    </div>
+    <div class="textlinks"><button id="samplePlan">[[Sample plan|计划表示例]] ↓</button><button id="sampleResults">[[Sample results|完整结果示例]] ↓</button></div>
+  </div>
+  <div>
+   <h2>[[Use two files|用自己的两张表]]</h2>
+   <p>[[One final status per planned slot. Use anonymous codes. Select both files to load.|按格子留最终结果，每格一行。用代号，选好两张表就会自动核对。]]</p>
+   <div class="inputs">
+    <label>[[Plan|计划]]<input type="file" id="plan" accept=".csv,text/csv"></label>
+    <label>[[Results|结果]]<input type="file" id="actual" accept=".csv,text/csv"></label>
+   </div>
+   <div class="textlinks"><button id="clear" type="button">[[Clear files & report|清空选择与报告]]</button></div>
+  </div>
+</section>
+<details class="spec">
+<summary>[[Columns, accepted values and decisions|表头怎么写，结果怎么算]]</summary>
+<div class="columns"><div>
+<h3>[[Plan|计划表]]</h3>
+<pre>cart,slot
+A,01
+A,02
+B,01</pre>
+<p>[[List every expected slot exactly once. Use a different cart ID for each trip. A cart missing from the plan and the results is invisible.|每个计划位置列一次。每趟车使用不同编号。两份表都漏掉的车查不出来。]]</p>
+</div><div>
+<h3>[[Final results|最终结果]]</h3>
+<pre>cart,slot,ok,flag
+A,01,1,0
+A,02,1,1
+B,01,?,0</pre>
+<p>[[Use 1 for yes, 0 for no, ? or blank for unknown. <code>ok</code> means correct at the end. <code>flag</code> means any exception during the task.|1 是，0 否，问号 ? 或空白表示未知。<code>ok</code> 记最终是否放对。<code>flag</code> 记途中是否有过异常。]]</p>
+</div></div>
+<p>[[A is flagged. B needs more evidence. Clean requires every planned slot to have <code>ok=1</code> and <code>flag=0</code>. One known miss or flag puts a cart in review even if other rows are missing. Otherwise any gap leaves it unknown.|示例中 A 有异常，B 信息不足。全车所有计划位置均为 <code>ok=1</code> 和 <code>flag=0</code> 才算全程顺利。任一位置确认有异常或没放对，就归为需复查，其他位置缺行也一样。余下有缺失的车归为信息不足。]]</p>
+<p>[[Use UTF-8 comma-separated files with the exact headers shown. Up to 100,000 rows and 8 MiB per file. Codes are case sensitive, 1–64 letters or digits, with dots, underscores, colons or hyphens allowed after the first character. No spaces. Keep leading zeros. Duplicate keys and results outside the plan stop the check. No cap on flags in a real file.|请用 UTF-8 编码，英文逗号分列，表头如上。每份最多十万行、8 MiB。代号区分大小写，1 至 64 位字母、汉字或数字，首位之后可用英文句点、冒号、下划线和短横线。不要空格，保留开头的 0。出现重复位置或计划外结果就停下。真实数据不限制标记数。]]</p>
+</details>
+<div id="msg" role="status"></div>
+<div id="issues" role="alert"></div>
+<section id="report" hidden>
+  <div class="reporthead"><h2 id="reportTitle" tabindex="-1">[[By cart|整车结果]]</h2><span id="kind"></span></div>
+  <div id="count" class="count"></div>
+  <p id="detail1"></p><p id="detail2"></p>
+  <div class="textlinks"><button id="totals" type="button">[[Cart summaries|逐车汇总]] ↓</button><button id="rows" type="button">[[Slots to review|待核位置]] ↓</button></div>
+  <p class="fine">[[Downloads contain the identifiers you used. “Unknown” and “Review” are separate. Only the first 30 carts appear below.|下载的文件含表中使用的代号。信息不足和需复查两栏不重复。下表最多显示三十车。]]</p>
+  <div class="scroller" tabindex="0" role="region" aria-label="[[Cart summaries|逐车汇总]]"><table id="record"><thead><tr>
+  <th>[[Cart|车次]]</th><th>[[Status|结果]]</th><th>[[Correct / planned|放对 / 计划]]</th><th>[[Flagged|异常]]</th><th>[[Missing rows|缺行]]</th><th>[[Incomplete¹|不全¹]]</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="fine">[[¹ Slots with missing rows or unknown fields. A partial row can already prove an exception.|¹ 记录不全的位置，包括缺行或状态未知。一项未知时，另一项仍可证实有异常。]]</p>
+</section>
+</section>
+</main>
+<footer><a href="https://github.com/tryu-ai/robot-queue-replay/[[tree/main/carts|blob/main/carts/README.zh.md]]">[[Methods & code|算法和源码]] ↗</a><a href="https://tryu-ai.github.io/robot-queue-replay/#[[en|zh]]">[[One operator, six robots?|一人能看六台机器人吗？]] ↗</a><span>tryu-ai</span></footer>
+</div>
+<script>%%script%%</script>
+</body>
+</html>

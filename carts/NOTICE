@@ -1,0 +1,25 @@
+Fifteen Carts
+Original code, examples, writing and diagrams by tryu-ai, 2026.
+Apache License, Version 2.0, as in the repository root, with the data credits below.
+
+Inspiration and published totals
+Boston Dynamics, Actions and Agents for Long-Horizon Work
+https://bostondynamics.com/blog/actions-and-agents-for-long-horizon-work
+Orbit screenshot (14–15 October 2026)
+https://bostondynamics.com/wp-content/uploads/2026/12/image-49ca0ea6-1024x681.png
+The two allocations and the illustrative earlier period are original examples.
+No factory job logs or third-party images are included. Independent project.
+
+Source of the separate human control study
+BodenAI (2026). RW-RL-HIL-Dataset: Real-World Reinforcement Learning
+Dataset With Human Intervention.
+https://huggingface.co/datasets/BodenAI/RW-RL-HIL-Dataset/tree/9290f5a96dc91ea58256e81d9ce2dd9621890b51
+Boden Intelligence, Junpu Innovation Center and MINT Lab (SJTU) (2026).
+RW-RL Dataset: Real-World Reinforcement Learning Dataset.
+https://huggingface.co/datasets/MINT-SJTU/RW-RL-Dataset
+The human control data summaries in CONTROL.md and the two HTML editions,
+and the data derived by recount.py, are provided under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Changes include shortening and translating labels, counting runs, grouping by
+attempt, using the retained 15 Hz time base and comparing pairs of activities.
+The published human intervention subset has no task success field.

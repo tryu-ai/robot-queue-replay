@@ -6,6 +6,8 @@
 
 [![六条模拟作业线的人手比较](preview.png)](https://tryu-ai.github.io/robot-queue-replay/#zh)
 
+**[219 件放对了。哪几车全程顺利？](https://tryu-ai.github.io/robot-queue-replay/carts/zh/)** 从 C03 摘下一张橙签，挂到 C01 上。还是十二车每件都放对了，复查台却少来一车。[拿自己的两张表查](https://tryu-ai.github.io/robot-queue-replay/carts/zh/#files) · [数字从哪来](carts/README.zh.md)
+
 **[每分钟查一次，怎么还会漏掉一小时？](https://tryu-ai.github.io/robot-queue-replay/hour/zh/)** 一台实验室机器人的记录里，421 次整分钟检查都能看到成功结单。起点挪到两次检查之间，却有整整一小时零成功。用三列 CSV 离线对照整班平均、分小时和任意一小时的结果。[数据与复算](hour/README.zh.md)
 
 **[还没开工，就已超期？→](https://tryu-ai.github.io/robot-queue-replay/deadline/#zh)** 另一份实验室记录里，一台移动机器人执行 1,038 个套件请求，成功率 99.2%，按程序生成的期限算，准时成功率只有 80.9%。试着把每单执行时间减半，再把验收终点从整单完成切到装配工位。[方法与出处](deadline/STUDY.md) · [离线试算](deadline/index.html)

@@ -6,6 +6,8 @@ Average demand fits on paper. What happens when six lanes need help at the same 
 
 [![One versus two helpers across six simulated work lanes. Recorded interventions, hypothetical timing.](preview.png)](https://tryu-ai.github.io/robot-queue-replay/#en)
 
+**[219 parts in place. How many clean carts?](https://tryu-ai.github.io/robot-queue-replay/carts/)** Move a tag from one cart to another. Twelve carts still have every part in place. What changes at the inspection desk? [Check a pair of CSVs](https://tryu-ai.github.io/robot-queue-replay/carts/#files) · [Where the numbers come from](carts/README.md)
+
 **[Can a check every minute miss a whole hour?](https://tryu-ai.github.io/robot-queue-replay/hour/)** All 421 checks on the minute see a successful close in one lab shift. Slide the start and an entire hour has none. Compare a shift mean, fixed hours and rolling windows on a three-column CSV offline. [Data and replay](hour/README.md).
 
 **[Did the job miss its deadline before it started? →](https://tryu-ai.github.io/robot-queue-replay/deadline/#en)** In a separate lab study, one AMR finished 99.2% of 1,038 kit requests successfully, yet only 80.9% were on time. Try shorter runs at fixed starts or switch the finish line. [Data, caveats and offline CSV tool](deadline/README.md).
